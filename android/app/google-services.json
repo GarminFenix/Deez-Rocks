@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "52551928265",
+    "project_id": "deez-rocks",
+    "storage_bucket": "deez-rocks.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:52551928265:android:f874c0a288bd518ca8c018",
+        "android_client_info": {
+          "package_name": "com.example.deez_nuts_build_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCME_LM8X_Dwk_Q7dKocRUAUkkG-6-uWdQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
