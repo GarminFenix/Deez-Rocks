@@ -30,13 +30,17 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  firebase_core: ^2.32.0
+  firebase_auth: ^4.6.0
+  cloud_firestore: ^4.5.0
+  firebase_storage: ^11.0.16
+  firebase_analytics: ^10.10.7
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   image: ^3.0.1
-  firebase_core: ^3.12.1
-  firebase_analytics: ^11.4.4
+  
 
 dev_dependencies:
   flutter_test:
@@ -66,7 +70,7 @@ flutter:
     - assets/images/deez_rocks.png
     - assets/images/large_back_boulder.png
     - assets/images/rock_dollar_currency_symbol.png
-
+    - assets/images/homerock.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
