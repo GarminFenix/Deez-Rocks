@@ -1,9 +1,9 @@
+import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:deez_nuts_build_1/screen3.dart';
 import 'package:deez_nuts_build_1/screen4.dart';
-import 'package:flutter/material.dart';
 import 'screen2.dart';
 import 'screen7.dart';
-import 'package:firebase_core/firebase_core.dart'; // Import Firebase core package
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      home: LandScreen(),
+      home: const LandScreen(),
     );
   }
 }
@@ -46,8 +46,8 @@ class LandScreen extends StatelessWidget {
             alignment: Alignment(-2.4, -1.0),
             child: Stack(
               children: [
-                Image.asset(    
-                  'assets/images/boulder_link_sc1.png',  
+                Image.asset(
+                  'assets/images/boulder_link_sc1.png',
                   width: 301.6,
                   height: 301.6,
                 ),
@@ -62,24 +62,24 @@ class LandScreen extends StatelessWidget {
                         MaterialPageRoute(builder: (context) => const Screen2()),
                       );
                     },
-                  child: Text(
-                    "Rules",
-                    style: TextStyle(
-                      fontFamily: 'KyivTypeTitling',
-                      color: const Color.fromARGB(255, 255, 255, 255),
-                      fontSize: 36,
-                      fontWeight: FontWeight.bold,
-                      // drop shadow effect
-                      shadows: [                       
-                        Shadow(    
-                          offset: Offset(2.0, 2.0),
-                          blurRadius: 3.0,
-                          color: Color.fromARGB(255, 0, 0, 0),
-                        ),
-                      ],
+                    child: Text(
+                      "Rules",
+                      style: TextStyle(
+                        fontFamily: 'KyivTypeTitling',
+                        color: const Color.fromARGB(255, 255, 255, 255),
+                        fontSize: 36,
+                        fontWeight: FontWeight.bold,
+                        // drop shadow effect
+                        shadows: [
+                          Shadow(
+                            offset: Offset(2.0, 2.0),
+                            blurRadius: 3.0,
+                            color: Color.fromARGB(255, 0, 0, 0),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
                 ),
               ],
             ),
@@ -91,7 +91,7 @@ class LandScreen extends StatelessWidget {
             child: Stack(
               children: [
                 Image.asset(
-                  'assets/images/boulder_link_sc1.png', 
+                  'assets/images/boulder_link_sc1.png',
                   width: 301.6,
                   height: 301.6,
                 ),
@@ -106,23 +106,23 @@ class LandScreen extends StatelessWidget {
                         MaterialPageRoute(builder: (context) => const Screen7()),
                       );
                     },
-                  child: Text(
-                    "Spools",
-                    style: TextStyle(
-                      fontFamily: 'KyivTypeTitling',
-                      color: const Color.fromARGB(255, 255, 255, 255),
-                      fontSize: 36,
-                      fontWeight: FontWeight.bold,
-                      // drop shadow effect
-                      shadows: [
-                        Shadow(
-                          offset: Offset(2.0, 2.0),
-                          blurRadius: 3.0,
-                          color: Color.fromARGB(255, 0, 0, 0),
-                        ),
-                      ],
+                    child: Text(
+                      "Spools",
+                      style: TextStyle(
+                        fontFamily: 'KyivTypeTitling',
+                        color: const Color.fromARGB(255, 255, 255, 255),
+                        fontSize: 36,
+                        fontWeight: FontWeight.bold,
+                        // drop shadow effect
+                        shadows: [
+                          Shadow(
+                            offset: Offset(2.0, 2.0),
+                            blurRadius: 3.0,
+                            color: Color.fromARGB(255, 0, 0, 0),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
                   ),
                 ),
               ],
@@ -150,23 +150,23 @@ class LandScreen extends StatelessWidget {
                         MaterialPageRoute(builder: (context) => const Screen4()),
                       );
                     },
-                  child: Text(
-                    "Login",
-                    style: TextStyle(
-                      fontFamily: 'KyivTypeTitling',
-                      color: const Color.fromARGB(255, 255, 255, 255),
-                      fontSize: 36,
-                      fontWeight: FontWeight.bold,
-                      // drop shadow effect
-                      shadows: [
-                        Shadow(
-                          offset: Offset(2.0, 2.0),
-                          blurRadius: 3.0,
-                          color: Color.fromARGB(255, 0, 0, 0),
-                        ),
-                      ],
+                    child: Text(
+                      "Login",
+                      style: TextStyle(
+                        fontFamily: 'KyivTypeTitling',
+                        color: const Color.fromARGB(255, 255, 255, 255),
+                        fontSize: 36,
+                        fontWeight: FontWeight.bold,
+                        // drop shadow effect
+                        shadows: [
+                          Shadow(
+                            offset: Offset(2.0, 2.0),
+                            blurRadius: 3.0,
+                            color: Color.fromARGB(255, 0, 0, 0),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
                   ),
                 ),
               ],
@@ -194,23 +194,23 @@ class LandScreen extends StatelessWidget {
                         MaterialPageRoute(builder: (context) => Screen3()),
                       );
                     },
-                  child: Text(
-                    "Register",
-                    style: TextStyle(
-                      fontFamily: 'KyivTypeTitling',
-                      color: const Color.fromARGB(255, 255, 255, 255),
-                      fontSize: 36,
-                      fontWeight: FontWeight.bold,
-                      // drop shadow effect
-                      shadows: [
-                        Shadow(
-                          offset: Offset(2.0, 2.0),
-                          blurRadius: 3.0,
-                          color: Color.fromARGB(255, 0, 0, 0),
-                        ),
-                      ],
+                    child: Text(
+                      "Register",
+                      style: TextStyle(
+                        fontFamily: 'KyivTypeTitling',
+                        color: const Color.fromARGB(255, 255, 255, 255),
+                        fontSize: 36,
+                        fontWeight: FontWeight.bold,
+                        // drop shadow effect
+                        shadows: [
+                          Shadow(
+                            offset: Offset(2.0, 2.0),
+                            blurRadius: 3.0,
+                            color: Color.fromARGB(255, 0, 0, 0),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
                   ),
                 ),
               ],
