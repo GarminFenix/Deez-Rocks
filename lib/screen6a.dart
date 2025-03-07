@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:file_picker/file_picker.dart';
 import 'screen5.dart';
 import 'dart:io';
 
@@ -9,53 +8,6 @@ import 'dart:io';
 class Screen6a extends StatelessWidget {
   const Screen6a({super.key});
 
-  Future<void> _uploadVideo() async {
-    // Pick a video file
-    FilePickerResult? result = await FilePicker.platform.pickFiles(
-      type: FileType.video,
-      allowMultiple: false,
-    );
-
-    if (result != null) {
-      final file = result.files.single;
-
-      // Check video duration (assuming it's in seconds)
-      // Add your logic to ensure the video is 30 seconds long
-
-      // Get the Firebase Storage reference
-      final storageRef = FirebaseStorage.instance.ref().child('videos/${file.name}');
-
-      // Upload the file
-      final uploadTask = storageRef.putFile(File(file.path!));
-
-      // Monitor the upload process
-      uploadTask.snapshotEvents.listen((event) {
-        switch (event.state) {
-          case TaskState.running:
-            print('Upload is running...');
-            break;
-          case TaskState.paused:
-            print('Upload is paused.');
-            break;
-          case TaskState.success:
-            print('Upload completed successfully.');
-            break;
-          case TaskState.canceled:
-            print('Upload canceled.');
-            break;
-          case TaskState.error:
-            print('Upload encountered an error.');
-            break;
-        }
-      });
-
-      // Wait for the upload to complete
-      await uploadTask;
-    } else {
-      // User canceled the picker
-      print('No file selected.');
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -104,32 +56,7 @@ class Screen6a extends StatelessWidget {
             ),
           ),
 
-          // Upload button positioned on top of the rock frame
-          Positioned(
-            top: 200,
-            left: 120.5,
-            child: ElevatedButton(
-              onPressed: _uploadVideo,
-              child: Text(
-                "Upload Video",
-                style: TextStyle(
-                  fontFamily: 'KyivTypeTitling',
-                  color: const Color.fromARGB(255, 255, 255, 255),
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.black,
-                padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                shadowColor: Color.fromARGB(255, 0, 0, 0),
-              ),
-            ),
-          ),
-
+         
           // Cancel boulder, text and link to screen 5 (home)
           Align(
             alignment: Alignment(-1.0, 0.85),
