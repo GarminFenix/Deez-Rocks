@@ -65,6 +65,8 @@ flutter:
     - assets/images/boulder_link_sc1.png
     - assets/images/deez_rocks.png
     - assets/images/large_back_boulder.png
+    - assets/images/rock_dollar_currency_symbol.png
+
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

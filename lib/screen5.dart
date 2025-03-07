@@ -15,6 +15,27 @@ class Screen5 extends StatelessWidget {
       body: Stack(
         children: [
 
+          // Rock dollar currency widget
+          Container(
+            alignment: Alignment.topLeft,
+            width: 115,
+            height: 72.5,
+            margin: EdgeInsets.all(15),
+            decoration: BoxDecoration(
+              color: const Color(0xFFA0A9B2),
+              borderRadius: BorderRadius.circular(15)),
+
+              child: Image.asset(
+                'assets/images/rock_dollar_currency_symbol.png',
+                  height: 65, 
+                  width: 65,
+                  fit: BoxFit.contain,
+                  
+                  ),
+                ),
+              
+    
+
           // large background boulder
           Align(
             alignment: Alignment(1.0, -0.8),
@@ -27,31 +48,31 @@ class Screen5 extends StatelessWidget {
               ),
             ),
           ),
-          // "Home" text
-          Positioned(
-            top: 140, 
-            left: 160, 
-            child: Text(
-              "Home",
+          
+
+          Align(
+            alignment: Alignment(0.0, -0.77),
+            child: Container(
+              width:430,
+              height: 125,
+              alignment: Alignment.center,
+              margin: EdgeInsets.all(15),
+              decoration: BoxDecoration(
+              color: const Color(0xFFD9D9D9),
+              borderRadius: BorderRadius.circular(12)),
+              child: Text('Home',
               style: TextStyle(
                 fontFamily: 'KyivTypeTitling',
-                color: const Color.fromARGB(255, 255, 255, 255),
-                fontSize: 48,
-                fontWeight: FontWeight.bold,
+                color: const Color(0xFF000000),
+                fontSize: 36,
+                //fontWeight: FontWeight.bold,
                 decoration: TextDecoration.underline,
-                decorationColor: Color.fromARGB(255, 255, 255, 255),
                 decorationThickness: 1.0,
-                // drop shadow effect
-                shadows: [
-                  Shadow(
-                    offset: Offset(2.0, 2.0),
-                    blurRadius: 3.0,
-                    color: Color.fromARGB(255, 0, 0, 0),
-                  ),
-                ],
+
+               ),
               ),
+             ),
             ),
-          ),
 
 
          // Spools boulder, text and link
