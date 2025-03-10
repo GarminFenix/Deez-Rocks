@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screen6a.dart';
 import 'screen5.dart';
 
 // screen 7 is the Spools screen!!!
@@ -95,7 +96,7 @@ class Screen7 extends StatelessWidget {
             ),
           ),
 
-          // Verify boulder, text and NEEDS TO LINK TO NEXT SPOOL
+          // Verify boulder, text and NEEDS TO LINK TO NEXT SPOOL. linked for now to screen 6a for access
           Positioned(
             right: -13.0,
             bottom: 20.0,
@@ -109,15 +110,15 @@ class Screen7 extends StatelessWidget {
                 Positioned(
                   top: 75,
                   left: 75,
-                  // link to verify which is just to the next video!!!!
-                  // child: GestureDetector(
-                  //   onTap: () {
-                  //     Navigator.push(
-                  //       context,
-                  //       MaterialPageRoute(builder: (context) => const Screen5()), // Ensure it navigates back to LandScreen
-                  //     );
-                  //   },
-                  // ),
+                  // link to verify which is just to the next video. Linked just now to 6a
+                   child: GestureDetector(
+                     onTap: () {
+                       Navigator.push(
+                         context,
+                         MaterialPageRoute(builder: (context) => const Screen6a()), // Ensure it navigates back to LandScreen
+                       );
+                     },
+
                   child: Text(
                     "Verify",
                     style: TextStyle(
@@ -136,8 +137,9 @@ class Screen7 extends StatelessWidget {
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
+          ),
           ),
 
           // Home rock, text and link
