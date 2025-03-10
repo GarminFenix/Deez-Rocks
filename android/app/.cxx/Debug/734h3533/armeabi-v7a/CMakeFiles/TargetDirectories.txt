@@ -1,2 +1,0 @@
-C:/Users/user/deez-rocks/android/app/.cxx/Debug/734h3533/armeabi-v7a/CMakeFiles/edit_cache.dir
-C:/Users/user/deez-rocks/android/app/.cxx/Debug/734h3533/armeabi-v7a/CMakeFiles/rebuild_cache.dir
