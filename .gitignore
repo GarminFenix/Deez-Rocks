@@ -11,6 +11,10 @@
 .svn/
 .swiftpm/
 migrate_working_dir/
+*.bin
+*.json
+*.log
+*.txt
 
 # IntelliJ related
 *.iml
@@ -43,3 +47,14 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+
+# Ignore Android CMake/NDK build files
+android/app/.cxx/
+android/.gradle/
+android/app/build/
+
+# Ignore Flutter-generated plugin files (macOS & Windows)
+macos/Flutter/GeneratedPluginRegistrant.swift
+windows/flutter/generated_plugin_registrant.cc
+windows/flutter/generated_plugins.cmake
