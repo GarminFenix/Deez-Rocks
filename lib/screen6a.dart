@@ -4,6 +4,7 @@ import 'screen5.dart';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart'; 
 
 class Screen6a extends StatefulWidget {
   const Screen6a({super.key});
@@ -24,35 +25,35 @@ class _Screen6aState extends State<Screen6a> {
         children: [
           // rockframe positioned at the top
           Positioned(
-            top: -40.0,
-            left: 0.0,
-            right: 0.0,
+            top: -85.0.h,
+            left: 0.0.w,
+            right: 0.0.w,
             child: Image.asset(
-              'assets/images/rockframe.png',
-              width: 645,
-              height: 998,
-              fit: BoxFit.contain,
+              'assets/images/rockframe3.png',
+              width: 645.w,
+              height: 900.h,
+              
             ),
           ),
 
           // "Forfeit" text
           Positioned(
-            top: 145,
-            left: 120.5,
+            top: 145.h,
+            left: 120.5.w,
             child: Text(
               "Forfeit",
               style: TextStyle(
                 fontFamily: 'KyivTypeTitling',
                 color: const Color.fromARGB(255, 255, 255, 255),
-                fontSize: 48,
+                fontSize: 48.sp,
                 fontWeight: FontWeight.bold,
                 decoration: TextDecoration.underline,
                 decorationColor: Color.fromARGB(255, 255, 255, 255),
-                decorationThickness: 1.0,
+                decorationThickness: 1.0.sp,
                 shadows: [
                   Shadow(
-                    offset: Offset(2.0, 2.0),
-                    blurRadius: 3.0,
+                    offset: Offset(2.0.w, 2.0.h),
+                    blurRadius: 3.0.sp,
                     color: Color.fromARGB(255, 0, 0, 0),
                   ),
                 ],
@@ -62,19 +63,18 @@ class _Screen6aState extends State<Screen6a> {
 
           // Button to open camera and capture an image
           Positioned(
-            top:300.0,
-            left: 120.5,
-            child:
-          ElevatedButton(
-            onPressed: cameraFile, 
-            child: Text('Open Camera'),
-          ),
+            top: 300.0.h,
+            left: 120.5.w,
+            child: ElevatedButton(
+              onPressed: cameraFile, 
+              child: Text('Open Camera'),
+            ),
           ),
 
           // Buttons to select and upload files
           /*Positioned(
-            top: 400.0,
-            left: 120.5,
+            top: 400.0.h,
+            left: 120.5.w,
             child: Column(
               children: [
                 if (pickedFile != null)
@@ -88,12 +88,12 @@ class _Screen6aState extends State<Screen6a> {
                   onPressed: selectFile,
                   child: const Text('Select File'),
                 ),
-                const SizedBox(height: 32),
+                SizedBox(height: 32.h),
                 ElevatedButton(
                   onPressed: uploadFile,
                   child: const Text('Upload File'),
                 ),
-                const SizedBox(height: 32),
+                SizedBox(height: 32.h),
                 if (uploadTask != null) buildProgress(),
               ],
             ),
@@ -101,18 +101,19 @@ class _Screen6aState extends State<Screen6a> {
           */
 
           // Cancel boulder, text and link to screen 5 (home)
-          Align(
-            alignment: Alignment(-1.0, 0.85),
+          Positioned(
+            bottom: 32.h,
+            left: 0.w,
             child: Stack(
               children: [
                 Image.asset(
                   'assets/images/boulder_link_sc1.png',
-                  width: 184.0,
-                  height: 184.0,
+                  width: 180.0.w,
+                  height: 180.0.h,
                 ),
                 Positioned(
-                  top: 75,
-                  left: 70,
+                  top: 75.h,
+                  left: 65.w,
                   child: GestureDetector(
                     onTap: () {
                       Navigator.push(
@@ -125,12 +126,12 @@ class _Screen6aState extends State<Screen6a> {
                       style: TextStyle(
                         fontFamily: 'KyivTypeTitling',
                         color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 24,
+                        fontSize: 24.sp,
                         fontWeight: FontWeight.bold,
                         shadows: [
                           Shadow(
-                            offset: Offset(2.0, 2.0),
-                            blurRadius: 3.0,
+                            offset: Offset(2.0.w, 2.0.h),
+                            blurRadius: 3.0.sp,
                             color: Color.fromARGB(255, 0, 0, 0),
                           ),
                         ],
@@ -143,29 +144,30 @@ class _Screen6aState extends State<Screen6a> {
           ),
 
           // Continue boulder, text. Can only continue when uploaded!
-          Align(
-            alignment: Alignment(0.75, 0.85),
+          Positioned(
+            bottom: 32.h,
+            right: 30.w,
             child: Stack(
               children: [
                 Image.asset(
                   'assets/images/boulder_link_sc1.png',
-                  width: 184.0,
-                  height: 184.0,
+                  width: 180.0.w,
+                  height: 180.0.h,
                 ),
                 Positioned(
-                  top: 75,
-                  left: 50,
+                  top: 75.h,
+                  left: 50.w,
                   child: Text(
                     "Continue",
                     style: TextStyle(
                       fontFamily: 'KyivTypeTitling',
                       color: const Color.fromARGB(255, 255, 255, 255),
-                      fontSize: 24,
+                      fontSize: 24.sp,
                       fontWeight: FontWeight.bold,
                       shadows: [
                         Shadow(
-                          offset: Offset(2.0, 2.0),
-                          blurRadius: 3.0,
+                          offset: Offset(2.0.w, 2.0.h),
+                          blurRadius: 3.0.sp,
                           color: Color.fromARGB(255, 0, 0, 0),
                         ),
                       ],
@@ -180,7 +182,6 @@ class _Screen6aState extends State<Screen6a> {
     );
   }
 
-
   // custom method to capture video from camera and upload it
   Future<void> cameraFile() async {
     final picker = ImagePicker();
@@ -189,8 +190,8 @@ class _Screen6aState extends State<Screen6a> {
       maxDuration: Duration(seconds: 60));              // limits duration of video to 60 seconds
     if (pickedFile == null) return;
 
-    final filePath = 'testfolder/${pickedFile!.name}';
-    final file = File(pickedFile!.path!);
+    final filePath = 'testfolder/${pickedFile.name}';
+    final file = File(pickedFile.path);
 
     final ref = FirebaseStorage.instance.ref().child(filePath);
     setState(() {
@@ -202,35 +203,6 @@ class _Screen6aState extends State<Screen6a> {
         ),
       );
     });
-
-
-  // custom method to pick the file
-  //Future<void> selectFile() async {
-    //final result = await FilePicker.platform.pickFiles();
-    //if (result == null) return;
-
-    //setState(() {
-      //pickedFile = result.files.first;
-    //});
-  //}
-
-  // custom method to upload the file to firebase
-  //Future<void> uploadFile() async {
-    //if (pickedFile == null) return;
-
-    //final filePath = 'testfolder/${pickedFile!.name}';
-    //final file = File(pickedFile!.path!);
-
-    //final ref = FirebaseStorage.instance.ref().child(filePath);
-    //setState(() {
-      //uploadTask = ref.putFile(
-        //file,
-        //SettableMetadata(
-          //cacheControl: 'public, max-age=3600',
-          //contentType: 'video/mp4',
-        //),
-      //);
-    //});
 
     final snapshot = await uploadTask!.whenComplete(() {});
     final urlDownload = await snapshot.ref.getDownloadURL();
@@ -271,7 +243,7 @@ class _Screen6aState extends State<Screen6a> {
             final data = snapshot.data!;
             double progress = data.bytesTransferred / data.totalBytes;
             return SizedBox(
-              height: 50,
+              height: 50.h,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -290,7 +262,7 @@ class _Screen6aState extends State<Screen6a> {
               ),
             );
           } else {
-            return const SizedBox(height: 50);
+            return SizedBox(height: 50.h);
           }
         },
       );

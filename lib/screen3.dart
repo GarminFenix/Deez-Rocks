@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart'; // Import flutter_screenutil
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'landscreen.dart';
@@ -56,37 +57,41 @@ class _Screen3State extends State<Screen3> {
       backgroundColor: Color.fromRGBO(13, 169, 253, 1.0),
       body: Stack(
         children: [
-          // large background boulder
-          Align(
-            alignment: Alignment(1.0, -0.8),
-            child: SizedBox(
-              width: 482,
-              height: 785,
+          
+          // Large background boulder
+          Positioned(
+            top: -50.h,
+            left: -50.w,
+            child: Container(
+              width: 1.sw + 100.w, 
+              height: 700.h,
               child: Image.asset(
                 'assets/images/large_back_boulder.png',
-                fit: BoxFit.contain,
+                
               ),
             ),
           ),
+
+
           // "Register" text
           Positioned(
-            top: 140,
-            left: 160,
+            top: 140.h,
+            left: 160.w,
             child: Text(
               "Register",
               style: TextStyle(
                 fontFamily: 'KyivTypeTitling',
                 color: const Color.fromARGB(255, 255, 255, 255),
-                fontSize: 48,
+                fontSize: 48.sp,
                 fontWeight: FontWeight.bold,
                 decoration: TextDecoration.underline,
                 decorationColor: Color.fromARGB(255, 255, 255, 255),
-                decorationThickness: 1.0,
+                decorationThickness: 1.0.sp,
                 // drop shadow effect
                 shadows: [
                   Shadow(
-                    offset: Offset(2.0, 2.0),
-                    blurRadius: 3.0,
+                    offset: Offset(2.0.w, 2.0.h),
+                    blurRadius: 3.0.sp,
                     color: Color.fromARGB(255, 0, 0, 0),
                   ),
                 ],
@@ -98,16 +103,19 @@ class _Screen3State extends State<Screen3> {
           Align(
             alignment: Alignment(1.0, -0.8),
             child: Container(
-              width: 400,
-              height: 400,
-              padding: EdgeInsets.all(16.0),
+              width: 400.w,
+              height: 400.h,
+              padding: EdgeInsets.all(16.0.w),
               child: Form(
                 key: _formKey,
                 child: Column(
                   children: <Widget>[
                     TextFormField(
                       controller: _emailController,
-                      decoration: InputDecoration(labelText: 'Email'),
+                      decoration: InputDecoration(
+                        labelText: 'Email',
+                        labelStyle: TextStyle(fontSize: 16.sp),
+                      ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return 'Please enter your email';
@@ -117,7 +125,10 @@ class _Screen3State extends State<Screen3> {
                     ),
                     TextFormField(
                       controller: _passwordController,
-                      decoration: InputDecoration(labelText: 'Password'),
+                      decoration: InputDecoration(
+                        labelText: 'Password',
+                        labelStyle: TextStyle(fontSize: 16.sp),
+                      ),
                       obscureText: true,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
@@ -126,7 +137,7 @@ class _Screen3State extends State<Screen3> {
                         return null;
                       },
                     ),
-                    SizedBox(height: 20),
+                    SizedBox(height: 20.h),
                     ElevatedButton(
                       onPressed: () async {
                         UserCredential? userCredential = await _signUp();
@@ -139,7 +150,7 @@ class _Screen3State extends State<Screen3> {
                           );
                         }
                       },
-                      child: Text('Sign Up'),
+                      child: Text('Sign Up', style: TextStyle(fontSize: 16.sp)),
                     ),
                   ],
                 ),
@@ -148,18 +159,19 @@ class _Screen3State extends State<Screen3> {
           ),
 
           // Back boulder, text and link
-          Align(
-            alignment: Alignment(-0.1, 1.0),
+          Positioned(
+            bottom: -20.h,
+            left: 100.w,
             child: Stack(
               children: [
                 Image.asset(
                   'assets/images/boulder_link_sc1.png',
-                  width: 184.0,
-                  height: 184.0,
+                  width: 184.0.w,
+                  height: 184.0.h,
                 ),
                 Positioned(
-                  top: 75,
-                  left: 75,
+                  top: 75.h,
+                  left: 75.w,
                   // link to take to back to main/ LandScreen
                   child: GestureDetector(
                     onTap: () {
@@ -174,13 +186,13 @@ class _Screen3State extends State<Screen3> {
                       style: TextStyle(
                         fontFamily: 'KyivTypeTitling',
                         color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 24,
+                        fontSize: 24.sp,
                         fontWeight: FontWeight.bold,
                         // drop shadow effect
                         shadows: [
                           Shadow(
-                            offset: Offset(2.0, 2.0),
-                            blurRadius: 3.0,
+                            offset: Offset(2.0.w, 2.0.h),
+                            blurRadius: 3.0.sp,
                             color: Color.fromARGB(255, 0, 0, 0),
                           ),
                         ],
