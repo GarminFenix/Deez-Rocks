@@ -1,5 +1,6 @@
-import 'package:deez_nuts_build_1/screen7.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart'; // Import flutter_screenutil
+import 'package:deez_nuts_build_1/screen7.dart';
 
 import 'screen6.dart';
 
@@ -15,37 +16,38 @@ class Screen5 extends StatelessWidget {
       body: Stack(
         children: [
 
-          // large background boulder
-          Align(
-            alignment: Alignment(1.0, -0.8),
-            child: SizedBox(
-              width: 482, 
-              height: 785, 
+          // Large background boulder
+          Positioned(
+            top: -60.h,
+            left: -50.w,
+            child: Container(
+              width: 1.sw + 100.w, 
+              height: 700.h,
               child: Image.asset(
                 'assets/images/large_back_boulder.png',
-                fit: BoxFit.contain, 
+                
               ),
             ),
           ),
           // "Home" text
           Positioned(
-            top: 140, 
-            left: 160, 
+            top: 80.h, 
+            left: 140.w, 
             child: Text(
               "Home",
               style: TextStyle(
                 fontFamily: 'KyivTypeTitling',
                 color: const Color.fromARGB(255, 255, 255, 255),
-                fontSize: 48,
+                fontSize: 48.sp,
                 fontWeight: FontWeight.bold,
                 decoration: TextDecoration.underline,
                 decorationColor: Color.fromARGB(255, 255, 255, 255),
-                decorationThickness: 1.0,
+                decorationThickness: 1.0.sp,
                 // drop shadow effect
                 shadows: [
                   Shadow(
-                    offset: Offset(2.0, 2.0),
-                    blurRadius: 3.0,
+                    offset: Offset(2.0.w, 2.0.h),
+                    blurRadius: 3.0.sp,
                     color: Color.fromARGB(255, 0, 0, 0),
                   ),
                 ],
@@ -56,17 +58,17 @@ class Screen5 extends StatelessWidget {
 
          // Spools boulder, text and link
           Align(
-            alignment: Alignment(-1.25, 1.0),
+            alignment: Alignment(-1.30, 1.05),
             child: Stack(
               children: [
                 Image.asset(
                   'assets/images/boulder_link_sc1.png',
-                  width: 184.0,
-                  height: 184.0,
+                  width: 184.0.w,
+                  height: 184.0.h,
                 ),
                 Positioned(
-                  top: 75,
-                  left: 75,
+                  top: 75.h,
+                  left: 68.w,
                   // link to take to spools, screen 7
                   child: GestureDetector(
                     onTap: () {
@@ -80,13 +82,13 @@ class Screen5 extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: 'KyivTypeTitling',
                         color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 24,
+                        fontSize: 24.sp,
                         fontWeight: FontWeight.bold,
                         // drop shadow effect
                         shadows: [
                           Shadow(
-                            offset: Offset(2.0, 2.0),
-                            blurRadius: 3.0,
+                            offset: Offset(2.0.w, 2.0.h),
+                            blurRadius: 3.0.sp,
                             color: Color.fromARGB(255, 0, 0, 0),
                           ),
                         ],
@@ -101,17 +103,17 @@ class Screen5 extends StatelessWidget {
 
           // Play boulder, text and link
           Align(
-            alignment: Alignment(1.0, 1.0),
+            alignment: Alignment(1.0, 1.05),
             child: Stack(
               children: [
                 Image.asset(
                   'assets/images/boulder_link_sc1.png',
-                  width: 184.0,
-                  height: 184.0,
+                  width: 184.0.w,
+                  height: 184.0.h,
                 ),
                 Positioned(
-                  top: 75,
-                  left: 75,
+                  top: 75.h,
+                  left: 75.w,
                   // link to game play, screen 6
                   child: GestureDetector(
                     onTap: () {
@@ -125,13 +127,13 @@ class Screen5 extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: 'KyivTypeTitling',
                         color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 24,
+                        fontSize: 24.sp,
                         fontWeight: FontWeight.bold,
                         // drop shadow effect
                         shadows: [
                           Shadow(
-                            offset: Offset(2.0, 2.0),
-                            blurRadius: 3.0,
+                            offset: Offset(2.0.w, 2.0.h),
+                            blurRadius: 3.0.sp,
                             color: Color.fromARGB(255, 0, 0, 0),
                           ),
                         ],

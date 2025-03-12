@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart'; // Import flutter_screenutil
 import 'landscreen.dart';
 import 'screen5.dart';
 
@@ -14,37 +15,41 @@ class Screen4 extends StatelessWidget {
       body: Stack(
         children: [
 
-          // large background boulder
-          Align(
-            alignment: Alignment(1.0, -0.8),
-            child: SizedBox(
-              width: 482, 
-              height: 785, 
+          // Large background boulder
+          Positioned(
+            top: -50.h,
+            left: -50.w,
+            child: Container(
+              width: 1.sw + 100.w, 
+              height: 700.h,
               child: Image.asset(
                 'assets/images/large_back_boulder.png',
-                fit: BoxFit.contain, 
+                
               ),
             ),
           ),
+
+
+
           // "Login" text
           Positioned(
-            top: 140, 
-            left: 160, 
+            top: 110.h, 
+            left: 160.w, 
             child: Text(
               "Login",
               style: TextStyle(
                 fontFamily: 'KyivTypeTitling',
                 color: const Color.fromARGB(255, 255, 255, 255),
-                fontSize: 48,
+                fontSize: 48.sp,
                 fontWeight: FontWeight.bold,
                 decoration: TextDecoration.underline,
                 decorationColor: Color.fromARGB(255, 255, 255, 255),
-                decorationThickness: 1.0,
+                decorationThickness: 1.0.sp,
                 // drop shadow effect
                 shadows: [
                   Shadow(
-                    offset: Offset(2.0, 2.0),
-                    blurRadius: 3.0,
+                    offset: Offset(2.0.w, 2.0.h),
+                    blurRadius: 3.0.sp,
                     color: Color.fromARGB(255, 0, 0, 0),
                   ),
                 ],
@@ -59,12 +64,12 @@ class Screen4 extends StatelessWidget {
               children: [
                 Image.asset(
                   'assets/images/boulder_link_sc1.png',
-                  width: 184.0,
-                  height: 184.0,
+                  width: 184.0.w,
+                  height: 184.0.h,
                 ),
                 Positioned(
-                  top: 75,
-                  left: 75,
+                  top: 75.h,
+                  left: 75.w,
                   // link to take to back to main/ LandScreen
                   child: GestureDetector(
                     onTap: () {
@@ -78,13 +83,13 @@ class Screen4 extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: 'KyivTypeTitling',
                         color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 24,
+                        fontSize: 24.sp,
                         fontWeight: FontWeight.bold,
                         // drop shadow effect
                         shadows: [
                           Shadow(
-                            offset: Offset(2.0, 2.0),
-                            blurRadius: 3.0,
+                            offset: Offset(2.0.w, 2.0.h),
+                            blurRadius: 3.0.sp,
                             color: Color.fromARGB(255, 0, 0, 0),
                           ),
                         ],
@@ -96,7 +101,6 @@ class Screen4 extends StatelessWidget {
             ),
           ),
 
-
           // Login boulder, text and link
           Align(
             alignment: Alignment(1.0, 1.0),
@@ -104,12 +108,12 @@ class Screen4 extends StatelessWidget {
               children: [
                 Image.asset(
                   'assets/images/boulder_link_sc1.png',
-                  width: 184.0,
-                  height: 184.0,
+                  width: 184.0.w,
+                  height: 184.0.h,
                 ),
                 Positioned(
-                  top: 75,
-                  left: 75,
+                  top: 75.h,
+                  left: 75.w,
                   // link to login/take to home screen, screen 5
                   child: GestureDetector(
                     onTap: () {
@@ -123,13 +127,13 @@ class Screen4 extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: 'KyivTypeTitling',
                         color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 24,
+                        fontSize: 24.sp,
                         fontWeight: FontWeight.bold,
                         // drop shadow effect
                         shadows: [
                           Shadow(
-                            offset: Offset(2.0, 2.0),
-                            blurRadius: 3.0,
+                            offset: Offset(2.0.w, 2.0.h),
+                            blurRadius: 3.0.sp,
                             color: Color.fromARGB(255, 0, 0, 0),
                           ),
                         ],

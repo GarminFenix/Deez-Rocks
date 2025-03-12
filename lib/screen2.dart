@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart'; // Import flutter_screenutil
 import 'landscreen.dart'; // Import the LandScreen file
 
 // Screen 2 is the rules screen!!!
@@ -14,37 +15,40 @@ class Screen2 extends StatelessWidget {
       backgroundColor: Color.fromRGBO(13, 169, 253, 1.0),
       body: Stack(
         children: [
-          // Large background boulder. Still needs a scroll menu for text
-          Align(
-            alignment: Alignment(1.0, -0.8),
-            child: SizedBox(
-              width: 482,
-              height: 785,
+
+          // Large background boulder. Positioned for precise placement
+          Positioned(
+            top: -50.h,
+            left: -50.w,
+            child: Container(
+              width: 1.sw + 100.w, // Extend the width to ensure it covers the screen
+              height: 700.h,
               child: Image.asset(
                 'assets/images/large_back_boulder.png',
-                fit: BoxFit.contain,
+                
               ),
             ),
           ),
+
           // "Rules" Title text
           Positioned(
-            top: 140,
-            left: 160,
+            top: 100.h,
+            left: 140.w,
             child: Text(
               "Rules",
               style: TextStyle(
                 fontFamily: 'KyivTypeTitling',
                 color: const Color.fromARGB(255, 255, 255, 255),
-                fontSize: 48,
+                fontSize: 48.sp,
                 fontWeight: FontWeight.bold,
                 decoration: TextDecoration.underline,
                 decorationColor: Color.fromARGB(255, 255, 255, 255),
-                decorationThickness: 1.0,
+                decorationThickness: 1.0.sp,
                 // Drop shadow effect
                 shadows: [
                   Shadow(
-                    offset: Offset(2.0, 2.0),
-                    blurRadius: 3.0,
+                    offset: Offset(2.w, 2.h),
+                    blurRadius: 3.sp,
                     color: Color.fromARGB(255, 0, 0, 0),
                   ),
                 ],
@@ -52,16 +56,16 @@ class Screen2 extends StatelessWidget {
             ),
           ),
 
-
           // Scrolling Rules text container
-          Align(
-            alignment: Alignment(0.5, -0.15),
+          Positioned(
+            top: 170.h,
+            left: 30.w,
             child: Container(
-              width: 350, 
-              height: 380, 
+              width: 350.w, 
+              height: 300.h, 
               decoration: BoxDecoration(
                 color: Color.fromRGBO(255, 255, 255, 0.0),
-                borderRadius: BorderRadius.circular(10.0),
+                borderRadius: BorderRadius.circular(10.w),
               ),
               // scrollbar
               child: Scrollbar(
@@ -69,105 +73,117 @@ class Screen2 extends StatelessWidget {
                 thumbVisibility: true,
                 child: SingleChildScrollView(
                   controller: _scrollController,
-                  padding: EdgeInsets.all(16.0),
+                  padding: EdgeInsets.all(16.w),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       // rule 1 text
-                      Text("1. Each player starts with 30 Rock Dollars",  style: TextStyle(
-                        fontFamily: 'KyivTypeTitling',
-                        color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 20,
-                        // Drop shadow effect
-                        shadows: [
-                          Shadow(
-                            offset: Offset(2.0, 2.0),
-                            blurRadius: 3.0,
-                            color: Color.fromARGB(255, 0, 0, 0),
-                          ),
-                        ],
+                      Text(
+                        "1. Each player starts with 30 Rock Dollars",
+                        style: TextStyle(
+                          fontFamily: 'KyivTypeTitling',
+                          color: const Color.fromARGB(255, 255, 255, 255),
+                          fontSize: 20.sp,
+                          // Drop shadow effect
+                          shadows: [
+                            Shadow(
+                              offset: Offset(2.w, 2.h),
+                              blurRadius: 3.sp,
+                              color: Color.fromARGB(255, 0, 0, 0),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 10),
+                      SizedBox(height: 10.h),
                       // rule 2 text
-                      Text("2. If you win a game of rock, paper scissors, you win 5 Rock Dollars", style: TextStyle(
-                        fontFamily: 'KyivTypeTitling',
-                        color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 20,
-                        // Drop shadow effect
-                        shadows: [
-                          Shadow(
-                            offset: Offset(2.0, 2.0),
-                            blurRadius: 3.0,
-                            color: Color.fromARGB(255, 0, 0, 0),
-                          ),
-                        ],
+                      Text(
+                        "2. If you win a game of rock, paper scissors, you win 5 Rock Dollars",
+                        style: TextStyle(
+                          fontFamily: 'KyivTypeTitling',
+                          color: const Color.fromARGB(255, 255, 255, 255),
+                          fontSize: 20.sp,
+                          // Drop shadow effect
+                          shadows: [
+                            Shadow(
+                              offset: Offset(2.w, 2.h),
+                              blurRadius: 3.sp,
+                              color: Color.fromARGB(255, 0, 0, 0),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 10),
+                      SizedBox(height: 10.h),
                       // rule 3 text
-                      Text("3. If you lose a game it will cost you 15 Rock Dollars, unless you complete a forfeit", style: TextStyle(
-                        fontFamily: 'KyivTypeTitling',
-                        color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 20,
-                        // Drop shadow effect
-                        shadows: [
-                          Shadow(
-                            offset: Offset(2.0, 2.0),
-                            blurRadius: 3.0,
-                            color: Color.fromARGB(255, 0, 0, 0),
-                          ),
-                        ],
+                      Text(
+                        "3. If you lose a game it will cost you 15 Rock Dollars, unless you complete a forfeit",
+                        style: TextStyle(
+                          fontFamily: 'KyivTypeTitling',
+                          color: const Color.fromARGB(255, 255, 255, 255),
+                          fontSize: 20.sp,
+                          // Drop shadow effect
+                          shadows: [
+                            Shadow(
+                              offset: Offset(2.w, 2.h),
+                              blurRadius: 3.sp,
+                              color: Color.fromARGB(255, 0, 0, 0),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 10),
+                      SizedBox(height: 10.h),
                       // rule 4 text
-                      Text("4. Forfeits are selected from the winning player’s list at random. The loser must film proof of completing the forfeit and upload it for the winner to confirm. These videos are called spools", style: TextStyle(
-                        fontFamily: 'KyivTypeTitling',
-                        color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 20,
-                        // Drop shadow effect
-                        shadows: [
-                          Shadow(
-                            offset: Offset(2.0, 2.0),
-                            blurRadius: 3.0,
-                            color: Color.fromARGB(255, 0, 0, 0),
-                          ),
-                        ],
+                      Text(
+                        "4. Forfeits are selected from the winning player’s list at random. The loser must film proof of completing the forfeit and upload it for the winner to confirm. These videos are called spools",
+                        style: TextStyle(
+                          fontFamily: 'KyivTypeTitling',
+                          color: const Color.fromARGB(255, 255, 255, 255),
+                          fontSize: 20.sp,
+                          // Drop shadow effect
+                          shadows: [
+                            Shadow(
+                              offset: Offset(2.w, 2.h),
+                              blurRadius: 3.sp,
+                              color: Color.fromARGB(255, 0, 0, 0),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 10),
+                      SizedBox(height: 10.h),
                       // rule 5 text
-                      Text("5. All spools are reviewed by the community to ensure compliance with the rules, both for losers and winners", style: TextStyle(
-                        fontFamily: 'KyivTypeTitling',
-                        color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 20,
-                        // Drop shadow effect
-                        shadows: [
-                          Shadow(
-                            offset: Offset(2.0, 2.0),
-                            blurRadius: 3.0,
-                            color: Color.fromARGB(255, 0, 0, 0),
-                          ),
-                        ],
+                      Text(
+                        "5. All spools are reviewed by the community to ensure compliance with the rules, both for losers and winners",
+                        style: TextStyle(
+                          fontFamily: 'KyivTypeTitling',
+                          color: const Color.fromARGB(255, 255, 255, 255),
+                          fontSize: 20.sp,
+                          // Drop shadow effect
+                          shadows: [
+                            Shadow(
+                              offset: Offset(2.w, 2.h),
+                              blurRadius: 3.sp,
+                              color: Color.fromARGB(255, 0, 0, 0),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 10),
+                      SizedBox(height: 10.h),
                       // rule 6 text
-                      Text("6. Failure to follow rules will result in either Rock Dollar fines or banishment from the game", style: TextStyle(
-                        fontFamily: 'KyivTypeTitling',
-                        color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 20,
-                        // Drop shadow effect
-                        shadows: [
-                          Shadow(
-                            offset: Offset(2.0, 2.0),
-                            blurRadius: 3.0,
-                            color: Color.fromARGB(255, 0, 0, 0),
-                          ),
-                        ],
+                      Text(
+                        "6. Failure to follow rules will result in either Rock Dollar fines or banishment from the game",
+                        style: TextStyle(
+                          fontFamily: 'KyivTypeTitling',
+                          color: const Color.fromARGB(255, 255, 255, 255),
+                          fontSize: 20.sp,
+                          // Drop shadow effect
+                          shadows: [
+                            Shadow(
+                              offset: Offset(2.w, 2.h),
+                              blurRadius: 3.sp,
+                              color: Color.fromARGB(255, 0, 0, 0),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
                     ],
                   ),
                 ),
@@ -175,21 +191,20 @@ class Screen2 extends StatelessWidget {
             ),
           ),
 
-
           // Back boulder, text, and link
-          Align(
-            alignment: Alignment(-0.1, 1.0),
+          Positioned(
+            bottom: -20.h,
+            left: 100.w,
             child: Stack(
               children: [
                 Image.asset(
                   'assets/images/boulder_link_sc1.png',
-                  width: 184.0,
-                  height: 184.0,
+                  width: 184.w,
+                  height: 184.h,
                 ),
                 Positioned(
-                  top: 75,
-                  left: 75,
-                  // Link to take back to main/LandScreen
+                  top: 75.h,
+                  left: 75.w,
                   child: GestureDetector(
                     onTap: () {
                       Navigator.push(
@@ -202,13 +217,13 @@ class Screen2 extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: 'KyivTypeTitling',
                         color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 24,
+                        fontSize: 24.sp,
                         fontWeight: FontWeight.bold,
                         // Drop shadow effect
                         shadows: [
                           Shadow(
-                            offset: Offset(2.0, 2.0),
-                            blurRadius: 3.0,
+                            offset: Offset(2.w, 2.h),
+                            blurRadius: 3.sp,
                             color: Color.fromARGB(255, 0, 0, 0),
                           ),
                         ],

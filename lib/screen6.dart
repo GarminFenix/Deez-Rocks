@@ -1,6 +1,6 @@
 import 'package:deez_nuts_build_1/screen5.dart';
 import 'package:flutter/material.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart'; // Import flutter_screenutil
 
 // screen 6 is the game play screen!!!
 
@@ -16,23 +16,23 @@ class Screen6 extends StatelessWidget {
           
           // Game play text. Still needs a frame for the screen!!!
           Positioned(
-            top: 140, 
-            left: 160, 
+            top: 140.h, 
+            left: 160.w, 
             child: Text(
               "Game Play",
               style: TextStyle(
                 fontFamily: 'KyivTypeTitling',
                 color: const Color.fromARGB(255, 255, 255, 255),
-                fontSize: 48,
+                fontSize: 48.sp,
                 fontWeight: FontWeight.bold,
                 decoration: TextDecoration.underline,
                 decorationColor: Color.fromARGB(255, 255, 255, 255),
-                decorationThickness: 1.0,
+                decorationThickness: 1.0.sp,
                 // drop shadow effect
                 shadows: [
                   Shadow(
-                    offset: Offset(2.0, 2.0),
-                    blurRadius: 3.0,
+                    offset: Offset(2.0.w, 2.0.h),
+                    blurRadius: 3.0.sp,
                     color: Color.fromARGB(255, 0, 0, 0),
                   ),
                 ],
@@ -48,12 +48,12 @@ class Screen6 extends StatelessWidget {
               children: [
                 Image.asset(
                   'assets/images/boulder_link_sc1.png',
-                  width: 184.0,
-                  height: 184.0,
+                  width: 184.0.w,
+                  height: 184.0.h,
                 ),
                 Positioned(
-                  top: 75,
-                  left: 75,
+                  top: 75.h,
+                  left: 75.w,
                   // link to take to back to home
                   child: GestureDetector(
                     onTap: () {
@@ -67,13 +67,13 @@ class Screen6 extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: 'KyivTypeTitling',
                         color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 24,
+                        fontSize: 24.sp,
                         fontWeight: FontWeight.bold,
                         // drop shadow effect
                         shadows: [
                           Shadow(
-                            offset: Offset(2.0, 2.0),
-                            blurRadius: 3.0,
+                            offset: Offset(2.0.w, 2.0.h),
+                            blurRadius: 3.0.sp,
                             color: Color.fromARGB(255, 0, 0, 0),
                           ),
                         ],
