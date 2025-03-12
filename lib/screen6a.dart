@@ -3,6 +3,7 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'screen5.dart';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
+import 'package:image_picker/image_picker.dart';
 
 class Screen6a extends StatefulWidget {
   const Screen6a({super.key});
@@ -48,7 +49,6 @@ class _Screen6aState extends State<Screen6a> {
                 decoration: TextDecoration.underline,
                 decorationColor: Color.fromARGB(255, 255, 255, 255),
                 decorationThickness: 1.0,
-                // drop shadow effect
                 shadows: [
                   Shadow(
                     offset: Offset(2.0, 2.0),
@@ -60,13 +60,24 @@ class _Screen6aState extends State<Screen6a> {
             ),
           ),
 
-          // Buttons to select and upload files
+          // Button to open camera and capture an image
           Positioned(
+            top:300.0,
+            left: 120.5,
+            child:
+          ElevatedButton(
+            onPressed: cameraFile, 
+            child: Text('Open Camera'),
+          ),
+          ),
+
+          // Buttons to select and upload files
+          /*Positioned(
             top: 400.0,
             left: 120.5,
             child: Column(
               children: [
-                if (pickedFile != null) // shows preview of selected file
+                if (pickedFile != null)
                   Container(
                     color: Colors.blue[100],
                     child: Center(
@@ -83,10 +94,11 @@ class _Screen6aState extends State<Screen6a> {
                   child: const Text('Upload File'),
                 ),
                 const SizedBox(height: 32),
-                if (uploadTask != null) buildProgress(), // custom method to track upload
+                if (uploadTask != null) buildProgress(),
               ],
             ),
-          ),
+          ), 
+          */
 
           // Cancel boulder, text and link to screen 5 (home)
           Align(
@@ -101,7 +113,6 @@ class _Screen6aState extends State<Screen6a> {
                 Positioned(
                   top: 75,
                   left: 70,
-                  // link to home screen 5
                   child: GestureDetector(
                     onTap: () {
                       Navigator.push(
@@ -116,7 +127,6 @@ class _Screen6aState extends State<Screen6a> {
                         color: const Color.fromARGB(255, 255, 255, 255),
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        // drop shadow effect
                         shadows: [
                           Shadow(
                             offset: Offset(2.0, 2.0),
@@ -152,7 +162,6 @@ class _Screen6aState extends State<Screen6a> {
                       color: const Color.fromARGB(255, 255, 255, 255),
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
-                      // drop shadow effect
                       shadows: [
                         Shadow(
                           offset: Offset(2.0, 2.0),
@@ -171,18 +180,13 @@ class _Screen6aState extends State<Screen6a> {
     );
   }
 
-  // custom method to pick the file
-  Future<void> selectFile() async {
-    final result = await FilePicker.platform.pickFiles();
-    if (result == null) return;
 
-    setState(() {
-      pickedFile = result.files.first;
-    });
-  }
-
-  // custom method to upload the file to firebase
-  Future<void> uploadFile() async {
+  // custom method to capture video from camera and upload it
+  Future<void> cameraFile() async {
+    final picker = ImagePicker();
+    final XFile? pickedFile = await picker.pickVideo(
+      source: ImageSource.camera,
+      maxDuration: Duration(seconds: 60));              // limits duration of video to 60 seconds
     if (pickedFile == null) return;
 
     final filePath = 'testfolder/${pickedFile!.name}';
@@ -198,6 +202,35 @@ class _Screen6aState extends State<Screen6a> {
         ),
       );
     });
+
+
+  // custom method to pick the file
+  //Future<void> selectFile() async {
+    //final result = await FilePicker.platform.pickFiles();
+    //if (result == null) return;
+
+    //setState(() {
+      //pickedFile = result.files.first;
+    //});
+  //}
+
+  // custom method to upload the file to firebase
+  //Future<void> uploadFile() async {
+    //if (pickedFile == null) return;
+
+    //final filePath = 'testfolder/${pickedFile!.name}';
+    //final file = File(pickedFile!.path!);
+
+    //final ref = FirebaseStorage.instance.ref().child(filePath);
+    //setState(() {
+      //uploadTask = ref.putFile(
+        //file,
+        //SettableMetadata(
+          //cacheControl: 'public, max-age=3600',
+          //contentType: 'video/mp4',
+        //),
+      //);
+    //});
 
     final snapshot = await uploadTask!.whenComplete(() {});
     final urlDownload = await snapshot.ref.getDownloadURL();
