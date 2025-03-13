@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Screen6a extends StatefulWidget {
   const Screen6a({super.key});
+  
 
   @override
   _Screen6aState createState() => _Screen6aState();
@@ -16,6 +17,7 @@ class Screen6a extends StatefulWidget {
 class _Screen6aState extends State<Screen6a> {
   PlatformFile? pickedFile;
   UploadTask? uploadTask;
+  bool isUploading = false;
 
   @override
   Widget build(BuildContext context) {
@@ -61,15 +63,97 @@ class _Screen6aState extends State<Screen6a> {
             ),
           ),
 
-          // Button to open camera and capture an image
+                      
+          
+          // Button that opens the spool rules dialogue box and when confirmed calls the method for capturing video
           Positioned(
             top: 300.0.h,
             left: 120.5.w,
             child: ElevatedButton(
-              onPressed: cameraFile, 
-              child: Text('Open Camera'),
+              onPressed: () => showDialog<String>(                     // alert pop up box when pressed
+                context: context,
+                builder: (BuildContext context) => AlertDialog(
+                  title: Center(  
+                    child: Text(
+                      'Spool Rules',
+                      style: TextStyle(fontSize: 24), 
+                    ),
+                  ),
+                  content: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text(
+                        'Please confirm that your spool does not involve:',
+                        style: TextStyle(fontSize: 14), 
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10.0), 
+                        child: RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text: '\n• ',
+                                style: TextStyle(fontSize: 18, color: Colors.black), 
+                              ),
+                              TextSpan(
+                                text: 'Extortion\n',
+                                style: TextStyle(fontSize: 14, color: Colors.black), 
+                              ),
+                              TextSpan(
+                                text: '\n• ',
+                                style: TextStyle(fontSize: 18, color: Colors.black), 
+                              ),
+                              TextSpan(
+                                text: 'Nudity\n',
+                                style: TextStyle(fontSize: 14, color: Colors.black), 
+                              ),
+                              TextSpan(
+                                text: '\n• ',
+                                style: TextStyle(fontSize: 18, color: Colors.black), 
+                              ),
+                              TextSpan(
+                                text: 'Risk to life\n',
+                                style: TextStyle(fontSize: 14, color: Colors.black), 
+                              ),
+                              TextSpan(
+                                text: '\n• ',
+                                style: TextStyle(fontSize: 18, color: Colors.black), 
+                              ),
+                              TextSpan(
+                                text: 'Any other dangerous, reckless or \n   illegal behaviours',
+                                style: TextStyle(fontSize: 14, color: Colors.black), 
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  actions: <Widget>[
+                    TextButton(
+                      onPressed: () => Navigator.pop(context, 'Cancel'),
+                      child: const Text('Cancel'),
+                    ),
+                    TextButton(
+                      onPressed:(){
+                        Navigator.pop(context, 'Confirm');
+                          cameraFile();
+                      }, 
+                      child: const Text('Confirm'),
+                    ),
+                  ],
+                ),
+              ),
+              child: const Text('Upload Spool'),
             ),
           ),
+
+          if (isUploading)                        // calls uploading progress indicator
+          Center(
+            child: LinearProgressIndicator(),
+          ),
+
 
           // Buttons to select and upload files
           /*Positioned(
@@ -182,35 +266,43 @@ class _Screen6aState extends State<Screen6a> {
     );
   }
 
-  // custom method to capture video from camera and upload it
+    // custom method to capture video from camera and upload it
   Future<void> cameraFile() async {
     final picker = ImagePicker();
     final XFile? pickedFile = await picker.pickVideo(
       source: ImageSource.camera,
-      maxDuration: Duration(seconds: 60));              // limits duration of video to 60 seconds
+      maxDuration: Duration(seconds: 60), // limits duration of video to 60 seconds
+    );
     if (pickedFile == null) return;
 
+    setState(() {
+      isUploading = true;
+    });
+
+                                          // setting path and sending file to firebase
     final filePath = 'testfolder/${pickedFile.name}';
     final file = File(pickedFile.path);
 
-    final ref = FirebaseStorage.instance.ref().child(filePath);
-    setState(() {
-      uploadTask = ref.putFile(
-        file,
-        SettableMetadata(
-          cacheControl: 'public, max-age=3600',
-          contentType: 'video/mp4',
-        ),
-      );
-    });
+    final ref = FirebaseStorage.instance.ref().child(filePath);     
+    final uploadTask = ref.putFile(
+      file,
+      SettableMetadata(
+        cacheControl: 'public, max-age=3600',
+        contentType: 'video/mp4',
+      ),
+    );
 
-    final snapshot = await uploadTask!.whenComplete(() {});
+    final snapshot = await uploadTask.whenComplete(() {});
     final urlDownload = await snapshot.ref.getDownloadURL();
     print('Download Link: $urlDownload');
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('File uploaded to Firebase successfully.')),
     );
+
+    setState(() {
+      isUploading = false;
+    });
 
     showDialog(
       context: context,
@@ -229,41 +321,5 @@ class _Screen6aState extends State<Screen6a> {
         );
       },
     );
-
-    setState(() {
-      uploadTask = null;
-    });
   }
-
-  // custom build progress widget
-  Widget buildProgress() => StreamBuilder<TaskSnapshot>(
-        stream: uploadTask?.snapshotEvents,
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            final data = snapshot.data!;
-            double progress = data.bytesTransferred / data.totalBytes;
-            return SizedBox(
-              height: 50.h,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  LinearProgressIndicator(
-                    value: progress,
-                    backgroundColor: Colors.grey,
-                    color: Colors.green,
-                  ),
-                  Center(
-                    child: Text(
-                      '${(100 * progress).roundToDouble()}%',
-                      style: const TextStyle(color: Colors.white),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          } else {
-            return SizedBox(height: 50.h);
-          }
-        },
-      );
 }
