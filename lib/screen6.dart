@@ -7,6 +7,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart'; // Import flutter_s
 class Screen6 extends StatelessWidget {
   const Screen6({super.key});
 
+  //add iconlist imageicons here
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -15,32 +17,20 @@ class Screen6 extends StatelessWidget {
         children: [
           
           // Game play text. Still needs a frame for the screen!!!
-          Positioned(
-            top: 140.h, 
-            left: 160.w, 
-            child: Text(
-              "Game Play",
-              style: TextStyle(
-                fontFamily: 'KyivTypeTitling',
-                color: const Color.fromARGB(255, 255, 255, 255),
-                fontSize: 48.sp,
-                fontWeight: FontWeight.bold,
-                decoration: TextDecoration.underline,
-                decorationColor: Color.fromARGB(255, 255, 255, 255),
-                decorationThickness: 1.0.sp,
-                // drop shadow effect
-                shadows: [
-                  Shadow(
-                    offset: Offset(2.0.w, 2.0.h),
-                    blurRadius: 3.0.sp,
-                    color: Color.fromARGB(255, 0, 0, 0),
-                  ),
-                ],
+          Container(
+            decoration: BoxDecoration(
+              image: DecorationImage(image: AssetImage("assets/images/rockframe_1.png"),
               ),
             ),
+            child: null,
           ),
 
 
+
+          Center(
+                        child: Stack( children: [
+
+         
           // Back boulder, text and link
           Align(
             alignment: Alignment(-0.1, 1.0),
@@ -86,6 +76,8 @@ class Screen6 extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ),
+        ]
+      ),);
   }
 }
