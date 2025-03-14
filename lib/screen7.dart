@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:video_player/video_player.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'dart:math' as math;
+import 'package:http/http.dart' as http;
 
 class Screen7 extends StatefulWidget {
   const Screen7({super.key});
@@ -16,6 +17,7 @@ class Screen7 extends StatefulWidget {
 class _Screen7State extends State<Screen7> {
   VideoPlayerController? _controller; // Changed from late to nullable
   bool isLoading = true;
+  bool isFlagging = false; // New state variable
   ListResult? videoFiles;
   List<Reference> videoReferences = [];
   String? nextPageToken;
@@ -93,7 +95,44 @@ class _Screen7State extends State<Screen7> {
     }
   }
 
+  // Function to flag and move the video
+  Future<void> _flagAndMoveVideo(Reference videoRef) async {
+    setState(() {
+      isFlagging = true; // Show progress indicator
+    });
+    try {
+      final videoUrl = await videoRef.getDownloadURL();
+      final newRef = FirebaseStorage.instance.ref('flagged/${videoRef.name}');
+      
+      // Get the video data from the download URL
+      final videoData = await http.get(Uri.parse(videoUrl));
+      if (videoData.statusCode == 200) {
+        await newRef.putData(videoData.bodyBytes);
+        await videoRef.delete();
+        print('Video moved to flagged folder');
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Video flagged and moved successfully!')),
+        );
+        _playNextVideo(); // Play the next video
+      } else {
+        throw Exception('Failed to download video');
+      }
+    } catch (e) {
+      print('Error moving video: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error flagging video')),
+      );
+    } finally {
+      setState(() {
+        isFlagging = false; // Hide progress indicator
+      });
+    }
+  }
+
+  // Flag pop-up
   void _showFlagDialog() {
+    _controller?.pause(); // Pause the video
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -102,13 +141,16 @@ class _Screen7State extends State<Screen7> {
           content: Text('Are you sure you want to flag this video?'),
           actions: [
             TextButton(
-              onPressed: () => Navigator.of(context).pop(),
+              onPressed: () {
+                _controller?.play(); // Resume video if cancelled
+                Navigator.of(context).pop();
+              },
               child: Text('Cancel'),
             ),
             TextButton(
               onPressed: () {
-                // Logic to flag the video
                 Navigator.of(context).pop();
+                _flagAndMoveVideo(videoReferences[currentVideoIndex]);
               },
               child: Text('Flag'),
             ),
@@ -137,29 +179,35 @@ class _Screen7State extends State<Screen7> {
             ),
           ),
 
-          // Video playback from cloud. Needs to be repositioned, but position widget fucks it!!!!!!
+          // Video playback from cloud. Needs to be repositioned, but position widget messes it!!!!!!
           Center(
             child: isLoading
                 ? CircularProgressIndicator()
                 : _controller != null && _controller!.value.isInitialized
                     ? FractionallySizedBox(
-                        widthFactor: 0.9, 
-                        heightFactor: 0.5, 
+                        widthFactor: 0.7,
+                        heightFactor: 0.4,
                         child: AspectRatio(
                           aspectRatio: _controller!.value.aspectRatio,
                           child: Transform.rotate(
-                            angle: math.pi /-2, 
+                            angle: math.pi /-2,
                             child: VideoPlayer(_controller!),
                           ),
                         ),
                       )
-                    : Text('Error loading video'), 
+                    : Text('Error loading video'),
           ),
+
+          // Show progress indicator while flagging
+          if (isFlagging)
+            Center(
+              child: CircularProgressIndicator(),
+            ),
 
           // "Spools" title text
           Positioned(
-            top: 80.h,
-            left: 140.w,
+            top: 110.h,
+            left: 120.w,
             child: Text(
               "Spools",
               style: TextStyle(
@@ -221,6 +269,7 @@ class _Screen7State extends State<Screen7> {
             ),
           ),
 
+
           // Verify boulder, text and link to the next video
           Positioned(
             right: -13.0.w,
@@ -281,6 +330,7 @@ class _Screen7State extends State<Screen7> {
                   left: 50.w,
                   child: GestureDetector(
                     onTap: () {
+                      _controller?.pause();
                       Navigator.push(
                         context,
                         MaterialPageRoute(builder: (context) => const Screen5()), // Ensure it navigates back to LandScreen
