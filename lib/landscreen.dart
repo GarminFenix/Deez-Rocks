@@ -6,6 +6,8 @@ import 'screen2.dart';
 import 'screen7.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+// THIS IS THE MAIN!!!!!!!!!!!!!!!!!!!!!!
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
