@@ -6,22 +6,39 @@ import 'package:video_player/video_player.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'dart:math' as math;
 import 'package:http/http.dart' as http;
+import 'package:share_plus/share_plus.dart';
+import 'package:path_provider/path_provider.dart';
+import 'dart:io';
+import 'package:comment_box/comment/comment.dart';
 
+
+                      // THIS IS THE SPOOLS SCREEN
 class Screen7 extends StatefulWidget {
   const Screen7({super.key});
 
   @override
   _Screen7State createState() => _Screen7State();
 }
-
+                                          // initiailisng the various components on the page                          
 class _Screen7State extends State<Screen7> {
-  VideoPlayerController? _controller; // Changed from late to nullable
+  VideoPlayerController? _controller; 
   bool isLoading = true;
-  bool isFlagging = false; // New state variable
+  bool isFlagging = false; 
   ListResult? videoFiles;
   List<Reference> videoReferences = [];
   String? nextPageToken;
   int currentVideoIndex = 0;
+  final formKey = GlobalKey<FormState>(); 
+  final TextEditingController commentController = TextEditingController(); 
+  List<Map<String, String>> filedata = [ // Example comment data
+    {
+      'name': 'Alice',
+      'pic': 'https://example.com/user1.jpg',
+      'message': 'This is a sample comment!',
+      'date': '2023-01-01 10:00:00'
+    },
+  ];
+
 
   @override
   void initState() {
@@ -29,6 +46,7 @@ class _Screen7State extends State<Screen7> {
     _initializeVideo();
   }
 
+                        // loading and playing videos from firebase logic
   Future<void> _initializeVideo() async {
     try {
       // Get the list of files in the testfolder bucket
@@ -64,12 +82,13 @@ class _Screen7State extends State<Screen7> {
     }
   }
 
-  @override
+
+  @override                   // stops video playback, releases resources, ensuring no memory leaks
   void dispose() {
     _controller?.dispose();
     super.dispose();
   }
-
+                              // video player logic cont.
   Future<void> _playNextVideo() async {
     if (currentVideoIndex < videoReferences.length - 1) {
       currentVideoIndex++;
@@ -95,10 +114,11 @@ class _Screen7State extends State<Screen7> {
     }
   }
 
-  // Function to flag and move the video
+
+  // Logic to flag and move videos from testfolder to flagged bucket. Does this by deleting and uploading
   Future<void> _flagAndMoveVideo(Reference videoRef) async {
     setState(() {
-      isFlagging = true; // Show progress indicator
+      isFlagging = true;        // shows progress indicator
     });
     try {
       final videoUrl = await videoRef.getDownloadURL();
@@ -129,7 +149,8 @@ class _Screen7State extends State<Screen7> {
     }
   }
 
-  // Flag pop-up
+
+  // Flag pop-up logic
   void _showFlagDialog() {
     _controller?.pause(); // Pause the video
 
@@ -160,6 +181,96 @@ class _Screen7State extends State<Screen7> {
     );
   }
 
+
+                              // share video logic
+          // Gets the video playing on the screen hence currentVideoIndex
+  Future<void> _shareVideo() async {
+    if (videoReferences.isNotEmpty){
+      final videoUrl = await videoReferences[currentVideoIndex].getDownloadURL();
+      final tempDir = await getTemporaryDirectory();
+      final localFile = File('${tempDir.path}/video.mp4');
+
+      // download the video 
+      final response = await http.get(Uri.parse(videoUrl));
+      await localFile.writeAsBytes(response.bodyBytes);
+
+      // create an Xfile, shareFile not working
+      final xFile = XFile(localFile.path);
+
+      // share the video
+      await Share.shareXFiles([xFile], text: 'Check out this video from Deez Rocks!');
+    }
+  }
+
+
+          // comment box logic
+Future<void> _commentBox() async {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (BuildContext context) {
+        return Container(
+          padding: EdgeInsets.all(10),
+          color: Colors.white,
+          child: CommentBox(
+            userImage: CommentBox.commentImageParser(
+                imageURLorPath: "assets/img/userpic.jpg"),
+            child: commentChild(filedata),
+            labelText: 'Write a comment...',
+            errorText: 'Comment cannot be blank',
+            withBorder: false,
+            sendButtonMethod: () {
+              if (formKey.currentState!.validate()) {
+                setState(() {
+                  var value = {
+                    'name': 'New User',
+                    'pic':
+                        'https://example.com/newuser.jpg',
+                    'message': commentController.text,
+                    'date': DateTime.now().toString(),
+                  };
+                  filedata.insert(0, value); // Add the new comment to the list
+                });
+                commentController.clear();
+                FocusScope.of(context).unfocus();
+              } else {
+                print("Not validated");
+              }
+            },
+            formKey: formKey,
+            commentController: commentController,
+            backgroundColor: Colors.pink,
+            textColor: Colors.white,
+            sendWidget:
+                Icon(Icons.send_sharp, size: 30, color: Colors.white),
+          ),
+        );
+      },
+    );
+  }
+
+Widget commentChild(List<Map<String, String>> data) {
+  return ListView.builder(
+    itemCount: data.length,
+    itemBuilder: (context, index) {
+      return ListTile(
+        leading: CircleAvatar(
+          backgroundImage: CommentBox.commentImageParser(imageURLorPath: data[index]['pic']!),
+        ),
+        title: Text(data[index]['name']!),
+        subtitle: Text(data[index]['message']!),
+        trailing: Text(data[index]['date']!, style: TextStyle(fontSize: 10)),
+      );
+    },
+  );
+}
+
+  
+      
+  
+
+                          // main body of widgets
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -204,6 +315,7 @@ class _Screen7State extends State<Screen7> {
               child: CircularProgressIndicator(),
             ),
 
+
           // "Spools" title text
           Positioned(
             top: 110.h,
@@ -230,10 +342,12 @@ class _Screen7State extends State<Screen7> {
             ),
           ),
 
+
+
           // Flag boulder, text and link to flag pop-up sequence
           Positioned(
             left: -45.0.w,
-            bottom: 20.0.h,
+            bottom: -10.0.h,
             child: Stack(
               children: [
                 Image.asset(
@@ -273,7 +387,7 @@ class _Screen7State extends State<Screen7> {
           // Verify boulder, text and link to the next video
           Positioned(
             right: -13.0.w,
-            bottom: 20.0.h,
+            bottom: -10.0.h,
             child: Stack(
               children: [
                 Image.asset(
@@ -330,10 +444,10 @@ class _Screen7State extends State<Screen7> {
                   left: 50.w,
                   child: GestureDetector(
                     onTap: () {
-                      _controller?.pause();
+                      _controller?.pause();                   // pauses video when home pressed
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => const Screen5()), // Ensure it navigates back to LandScreen
+                        MaterialPageRoute(builder: (context) => const Screen5()), // Ensure it navigates back to home screen
                       );
                     },
                     child: Text(
@@ -355,11 +469,53 @@ class _Screen7State extends State<Screen7> {
                     ),
                   ),
                 ),
-
-
               ],
             ),
           ),
+
+          
+          // share to other platforms button
+          Positioned(
+            height: 50,
+            width: 50,
+            top: 490,
+            right: 30,
+            child: IconButton(
+              onPressed: _shareVideo, 
+              icon: Icon(Icons.share, color: Colors.white,) 
+              ),
+          ), 
+            
+
+          // comment box pop up
+          Positioned(
+            height: 100,
+            width: 100,
+            top: 520,
+            right: 100,
+            child: IconButton(
+              onPressed: _commentBox,
+              icon: Icon(Icons.comment, color: Colors.white,)
+              ),
+            ),
+          
+          
+
+
+
+
+          // TEMP BUTTON TO NAV TO UPLOAD
+          Positioned(
+            child: ElevatedButton(
+              onPressed:(){
+                Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const Screen6a()), 
+              );
+              },
+              child: Text('Temp upload button'),
+              ),
+            ),
         ],
       ),
     );
