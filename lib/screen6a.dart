@@ -6,6 +6,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart'; 
 
+
+            // THIS IS THE UPLOAD SCREEN
 class Screen6a extends StatefulWidget {
   const Screen6a({super.key});
   

@@ -41,6 +41,10 @@ dependencies:
   path: ^1.9.1
   image_picker: ^1.1.2
   flutter_screenutil: ^5.9.3
+  share_plus: ^10.1.4
+  http: ^0.13.3
+  path_provider: ^2.1.5
+  comment_box: ^0.0.18
   
   
   
@@ -80,6 +84,7 @@ flutter:
     - assets/images/large_back_boulder.png
     - assets/images/homerock.png
     - assets/images/rockframe3.png
+    - assets/images/DRwater.png
     
 
   # An image asset can refer to one or more resolution-specific "variants", see
