@@ -84,7 +84,15 @@ flutter:
     - assets/images/large_back_boulder.png
     - assets/images/homerock.png
     - assets/images/rockframe3.png
-    - assets/images/DRwater.png
+    - assets/images/bottom_game_frame.png
+    - assets/images/cross_game_bar.png
+    - assets/images/game_paper.png
+    - assets/images/game_rock.png
+    - assets/images/game_scissors.png
+    - assets/images/left_game_frame.png
+    - assets/images/right_game_frame.png
+    - assets/images/rock_dollar.png
+    - assets/images/top_game_frame.png
     
 
   # An image asset can refer to one or more resolution-specific "variants", see
