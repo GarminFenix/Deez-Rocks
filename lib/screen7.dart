@@ -279,7 +279,7 @@ Widget commentChild(List<Map<String, String>> data) {
         children: [
           // Large background boulder
           Positioned(
-            top: -60.h,
+            top: -30.h,
             left: -50.w,
             child: Container(
               width: 1.sw + 100.w,
@@ -318,7 +318,7 @@ Widget commentChild(List<Map<String, String>> data) {
 
           // "Spools" title text
           Positioned(
-            top: 110.h,
+            top: 140.h,
             left: 120.w,
             child: Text(
               "Spools",
@@ -478,8 +478,8 @@ Widget commentChild(List<Map<String, String>> data) {
           Positioned(
             height: 50,
             width: 50,
-            top: 490,
-            right: 30,
+            top: 480,
+            right: 110,
             child: IconButton(
               onPressed: _shareVideo, 
               icon: Icon(Icons.share, color: Colors.white,) 
@@ -491,8 +491,8 @@ Widget commentChild(List<Map<String, String>> data) {
           Positioned(
             height: 100,
             width: 100,
-            top: 520,
-            right: 100,
+            top: 456,
+            right: 160,
             child: IconButton(
               onPressed: _commentBox,
               icon: Icon(Icons.comment, color: Colors.white,)
