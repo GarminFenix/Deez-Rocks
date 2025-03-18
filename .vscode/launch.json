@@ -5,18 +5,19 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "deez_nuts_build_1",
+            "name": "DEEZ-ROCKS",
             "request": "launch",
-            "type": "dart"
+            "type": "dart",
+            "program": "lib/landscreen.dart"
         },
         {
-            "name": "deez_nuts_build_1 (profile mode)",
+            "name": "DEEZ-ROCKS",
             "request": "launch",
             "type": "dart",
             "flutterMode": "profile"
         },
         {
-            "name": "deez_nuts_build_1 (release mode)",
+            "name": "DEEZ-ROCKS",
             "request": "launch",
             "type": "dart",
             "flutterMode": "release"
