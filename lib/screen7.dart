@@ -240,7 +240,7 @@ Future<void> _commentBox() async {
             },
             formKey: formKey,
             commentController: commentController,
-            backgroundColor: Colors.pink,
+            backgroundColor: Color.fromARGB(128, 0, 0, 0),
             textColor: Colors.white,
             sendWidget:
                 Icon(Icons.send_sharp, size: 30, color: Colors.white),

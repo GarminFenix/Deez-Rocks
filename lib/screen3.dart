@@ -1,37 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart'; 
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'landscreen.dart';
 import 'screen5.dart';
 
-
 // screen 3 is the register screen!!!
-
-
 class Screen3 extends StatefulWidget {
   Screen3({super.key});
-
 
   @override
   _Screen3State createState() => _Screen3State();
 }
 
-
 class _Screen3State extends State<Screen3> {
- 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromRGBO(13, 169, 253, 1.0),
+      backgroundColor: const Color.fromRGBO(13, 169, 253, 1.0),
       body: Stack(
         children: [
           // large background boulder
           Align(
-            alignment: Alignment(1.0, -0.8),
+            alignment: const Alignment(1.0, -0.8),
             child: SizedBox(
-              width: 482,
-              height: 785,
+              width: 482.w,
+              height: 785.h,
               child: Image.asset(
                 'assets/images/large_back_boulder.png',
                 fit: BoxFit.contain,
@@ -39,21 +33,20 @@ class _Screen3State extends State<Screen3> {
             ),
           ),
           // "Register" text
-           Positioned(
-            top: 140,
-            left: 160,
+          Positioned(
+            top: 140.h,
+            left: 160.w,
             child: Text(
               "Register",
               style: TextStyle(
                 fontFamily: 'KyivTypeTitling',
                 color: const Color.fromARGB(255, 255, 255, 255),
-                fontSize: 48,
+                fontSize: 48.sp,
                 fontWeight: FontWeight.bold,
-                decorationColor: Color.fromARGB(255, 255, 255, 255),
+                decorationColor: const Color.fromARGB(255, 255, 255, 255),
                 decorationThickness: 1.0,
-                // drop shadow effect
                 shadows: [
-                  Shadow(
+                  const Shadow(
                     offset: Offset(2.0, 2.0),
                     blurRadius: 3.0,
                     color: Color.fromARGB(255, 0, 0, 0),
@@ -61,23 +54,20 @@ class _Screen3State extends State<Screen3> {
                 ],
               ),
             ),
-           ),
-
-
+          ),
           // Back boulder, text and link
           Align(
-            alignment: Alignment(-0.1, 1.0),
+            alignment: const Alignment(-0.1, 1.0),
             child: Stack(
               children: [
                 Image.asset(
                   'assets/images/boulder_link_sc1.png',
-                  width: 184.0,
-                  height: 184.0,
+                  width: 184.w,
+                  height: 184.h,
                 ),
                 Positioned(
-                  top: 75,
-                  left: 75,
-                  // link to take to back to main/ LandScreen
+                  top: 75.h,
+                  left: 75.w,
                   child: GestureDetector(
                     onTap: () {
                       Navigator.push(
@@ -91,11 +81,10 @@ class _Screen3State extends State<Screen3> {
                       style: TextStyle(
                         fontFamily: 'KyivTypeTitling',
                         color: const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 24,
+                        fontSize: 24.sp,
                         fontWeight: FontWeight.bold,
-                        // drop shadow effect
                         shadows: [
-                          Shadow(
+                          const Shadow(
                             offset: Offset(2.0, 2.0),
                             blurRadius: 3.0,
                             color: Color.fromARGB(255, 0, 0, 0),
@@ -108,12 +97,12 @@ class _Screen3State extends State<Screen3> {
               ],
             ),
           ),
-          //Registration Page
+          // Registration Page
           const Positioned.fill(
             child: RegistrationPages(),
-          )
+          ),
         ],
-    ),
+      ),
     );
   }
 }
