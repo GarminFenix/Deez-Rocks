@@ -1,7 +1,12 @@
+import 'package:deez_nuts_build_1/landscreen.dart';
 import 'package:deez_nuts_build_1/screen7.dart';
 import 'package:flutter/material.dart';
 import 'screen6.dart';
 import 'screen2.dart';
+import 'package:deez_nuts_build_1/auth.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+
 // screen 5 is the Home (in terms of the game) screen!!!
 
 
@@ -11,6 +16,7 @@ class Screen5 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('building screen5');
     return Scaffold(
       backgroundColor: Color.fromRGBO(13, 169, 253, 1.0),
       body: Stack(
@@ -36,8 +42,8 @@ class Screen5 extends StatelessWidget {
                  
                   ),
                 ),
+
              
-   
 
 
           // large background boulder
@@ -79,7 +85,31 @@ class Screen5 extends StatelessWidget {
              ),
             ),
 
+            
 
+                        // log out button
+                Positioned(
+                  top: 25.h,
+                  left: 300.w,
+                  child: TextButton.icon(
+                    icon: Icon(Icons.person),
+                    onPressed: () async {
+                      print('logout button pressed');
+                      await AuthService().signOut();
+                        // need to manually navigate to landscreen, but nulling the user is successfully 
+                      //happening as per debugging throughout process ie landscree buidling
+                        if (context.mounted) {
+                          Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(builder: (context) => LandScreen()),
+                        );
+                        }
+                      },
+                      label: Text('logout'),
+                  ),
+                ),
+             
+   
 
 
           //Forfeit text containers
@@ -409,12 +439,16 @@ class Screen5 extends StatelessWidget {
                     ),
                   ),
                 ),
+
+
+           
+            
               ],
             ),
           ),
         ],
-        ),
-        );
+      ),
+    );
   }
 }
 

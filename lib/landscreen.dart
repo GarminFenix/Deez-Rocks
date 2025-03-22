@@ -6,34 +6,10 @@ import 'screen2.dart';
 import 'screen7.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-// THIS IS THE MAIN!!!!!!!!!!!!!!!!!!!!!!
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-  runApp(const MyApp());
-}
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      // making the layout responsive to different screen sizes etc
-      designSize: Size(411, 731),
-      builder: (context, child) => MaterialApp(
-        title: 'Deez Rocks',
-        theme: ThemeData(
-          primarySwatch: Colors.blue,
-        ),
-        home: const LandScreen(),
-      ),
-    );
-  }
-}
-
-// This is the landing screen (main) and has links to Rules (screen 2), Spools (screen 7),
+// This is the landing screen and has links to Rules (screen 2), Spools (screen 7),
 // Register (screen 3), and Login (screen 4)
 
 class LandScreen extends StatelessWidget {
@@ -41,6 +17,7 @@ class LandScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('building landscreen');
     return Scaffold(
       // background
       backgroundColor: Color.fromRGBO(13, 169, 253, 1.0),
@@ -153,7 +130,7 @@ class LandScreen extends StatelessWidget {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => const Screen4()),
+                        MaterialPageRoute(builder: (context) => Screen4()),
                       );
                     },
                     child: Text(

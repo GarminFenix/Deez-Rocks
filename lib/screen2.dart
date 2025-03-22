@@ -16,12 +16,12 @@ class Screen2 extends StatelessWidget {
       body: Stack(
         children: [
 
-          // Large background boulder. Positioned for precise placement
+          // Large background boulder. 
           Positioned(
             top: -50.h,
             left: -50.w,
             child: Container(
-              width: 1.sw + 100.w, // Extend the width to ensure it covers the screen
+              width: 1.sw + 100.w, 
               height: 700.h,
               child: Image.asset(
                 'assets/images/large_back_boulder.png',
