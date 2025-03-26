@@ -1,0 +1,38 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+
+class DatabaseService{
+
+  final String uid;
+  DatabaseService({required this.uid});
+
+  // collection reference
+  final CollectionReference playerProfiles = FirebaseFirestore.instance.collection('player profiles');
+
+  Future updateUserData(
+    String username,
+    String profilePic,
+    String forfeit1,
+    String forfeit2,
+    String forfeit3,
+    int rockDollars,
+    List<String> spoolsMade,
+    List <String> spoolsToVerify,
+    List <String> previousOpponents
+    )  async {
+        return await playerProfiles.doc(uid).set({
+          'username' : username,
+          'profilePic' : profilePic,
+          'forfeit1' : forfeit1,
+          'forfeit2' : forfeit2,
+          'forfeit3' : forfeit3,
+          'rockDollars' : rockDollars,
+          'spoolsMade' : spoolsMade,
+          'spoolsToVerify' : spoolsToVerify,
+          'previousOpponents' : previousOpponents
+
+        });
+    }
+
+
+}

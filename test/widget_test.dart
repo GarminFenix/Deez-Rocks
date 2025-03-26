@@ -5,18 +5,20 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
-//import 'package:flutter/material.dart';
-//import 'package:flutter_test/flutter_test.dart';
+/* import 'package:deez_nuts_build_1/auth.dart';
+import 'package:deez_nuts_build_1/screen4.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+;
 
-//import 'package:deez_nuts_build_1/main.dart';
-
-//void main() {
- // testWidgets('Counter increments smoke test', (WidgetTester tester) async {
+void main() {
+  testWidgets('Sign in', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-   // await tester.pumpWidget(const Screen_1());
+    await tester.pumpWidget(Screen4());
+    await tester.tap(find.text(''));
 
     // Verify that our counter starts at 0.
-    //expect(find.text('0'), findsOneWidget);
+    expect(find.text('0'), findsOneWidget);
     //expect(find.text('1'), findsNothing);
 
     // Tap the '+' icon and trigger a frame.
@@ -27,4 +29,4 @@
     //expect(find.text('0'), findsNothing);
     //expect(find.text('1'), findsOneWidget);
   //});
-//}
+//} */
