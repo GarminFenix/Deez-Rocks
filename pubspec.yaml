@@ -96,6 +96,7 @@ flutter:
     - assets/images/right_game_frame.png
     - assets/images/rock_dollar.png
     - assets/images/top_game_frame.png
+    - assets/images/rockframe_1.png
     
 
   # An image asset can refer to one or more resolution-specific "variants", see
