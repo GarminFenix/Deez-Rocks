@@ -22,7 +22,7 @@ class DatabaseService{
     )  async {
         return await playerProfiles.doc(uid).set({
           'username' : username,
-          'profilePic' : profilePic,
+          'profilePicture' : profilePicture,
           'forfeit1' : forfeit1,
           'forfeit2' : forfeit2,
           'forfeit3' : forfeit3,
