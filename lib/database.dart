@@ -11,7 +11,7 @@ class DatabaseService{
 
   Future updateUserData(
     String username,
-    String profilePic,
+    String profilePicture,
     String forfeit1,
     String forfeit2,
     String forfeit3,
