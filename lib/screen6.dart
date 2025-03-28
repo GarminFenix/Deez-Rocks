@@ -7,9 +7,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart'; // Import flutter_s
 class Screen6 extends StatelessWidget {
   const Screen6({super.key});
 
-  //add icon list imagicons here
+  //TODO: add icon list imagicons here
 
-  //check the winner
+  //TODO:  check the winner
   // void checkWinner(){
   //   var winner = -1;
   //   if(user.contains(r) && opponent.contains(s)){
@@ -49,7 +49,7 @@ class Screen6 extends StatelessWidget {
   //  }
   // }
 
-  ///custom dialog call backs ??
+  ///TODO: custom dialog call backs ??
   ///class CustomDialog extends StatelessWidget{
   //final title;
   //final content;
@@ -87,7 +87,7 @@ class Screen6 extends StatelessWidget {
                 //add user avatar!!!
                 ),
 
-            //Score card -start at 0 - 0,  update after game to either 1 -0 or 0 - 1
+            //TODO: Score card -start at 0 - 0,  update after game to either 1 -0 or 0 - 1
             EmptyScoreCard(
                 //add loop update via game results
                 ),
@@ -110,7 +110,7 @@ class Screen6 extends StatelessWidget {
           ],
         ),
 
-        //rockdollar container show: rock dollar count,
+        //TODO: rockdollar container show: rock dollar count,
         //add a grey textbox background and connect the rock_dollar png,
         //create the counter linking to the rock dollars/game result adjustments!!!!
         Container(
@@ -156,16 +156,16 @@ class Screen6 extends StatelessWidget {
         // Game Frame container
         GameFrame(),
 
-        //game board, pieces and text section
+        //TODO: game board, pieces and text section
         Center(
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              Align(
-                    alignment: Alignment.center),
+              Align(alignment: Alignment.center),
 
-              // Column for ga
-              //me board area
+              //TODO: Column for game board area
+              //TODO: create the loop for best out of three games
+              //TODO: complete the loop for the individual game
               //the opening game message appears -choose!
 
               //Container(
@@ -177,228 +177,422 @@ class Screen6 extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(15.0),
                 child: Expanded(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                
-                     children: [
-                     
-                                        
-                      //Choose() on opening of screen6r
-                   //                 Choose(),
-                
-                      //if user and opponent select a game object, 
-                      //create loop to assess the outcome and return below approriate game object set.
-                      //add continue button, or timer to move from game objects to result text,
-                      //from result text move to appropriate spools page
-                      //game objects selected by user and opponent
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Image.asset('assets/images/game_rock.png',
-                          width: 175.0.w,
-                          height: 175.0.h,
-                          fit: BoxFit.contain,
-                          ),
-                          Image.asset('assets/images/game_rock.png',
-                          width: 175.0.w,
-                          height: 175.0.h,
-                          fit: BoxFit.contain,
-                          ),
-                        ],
-                      ),
-                
-                   //  Row(
-                   //     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    //    children: [
-                     //     Image.asset('assets/images/game_rock.png',
-                   //       width: 175.0.w,
-                  //        height: 175.0.h,
-                   //       fit: BoxFit.contain,
-                   //       ),
-                  //        Image.asset('assets/images/game_Paper.png',
-                  //        width: 175.0.w,
-                   //       height: 175.0.h,
-                  //        fit: BoxFit.contain,
-                   //       ),
-                 //       ],
-                 //     ),
-                     
-                     
-                 //    Row(
-                  //      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //      children: [
-                  //         Image.asset('assets/images/game_rock.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //         Image.asset('assets/images/game_Scissors.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //       ],
-                  //     ),
-                
-                   
-                  //  Row(
-                  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //       children: [
-                  //         Image.asset('assets/images/game_paper.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //         Image.asset('assets/images/game_rock.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //       ],
-                  //     ),
-                
-                  //  Row(
-                  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //       children: [
-                  //         Image.asset('assets/images/game_paper.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //         Image.asset('assets/images/game_paper.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //       ],
-                  //     ),
-                   
-                  //  Row(
-                  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //       children: [
-                  //         Image.asset('assets/images/game_paper.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //         Image.asset('assets/images/game_scissors.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //       ],
-                  //     ),
-                
-                  
-                  // Row(
-                  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //       children: [
-                  //         Image.asset('assets/images/game_scissors.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //         Image.asset('assets/images/game_rock.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //       ],
-                  //     ),
-                
-                   
-                  //  Row(
-                  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //       children: [
-                  //         Image.asset('assets/images/game_scissors.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //         Image.asset('assets/images/game_paper.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //       ],
-                  //     ),
-                
-                  // Row(
-                  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //       children: [
-                  //         Image.asset('assets/images/game_scissors.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //         Image.asset('assets/images/game_scissors.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //       ],
-                  //     ),
-                
-                  
-                
-                      //Then once button is selected the user and opponents selections appear here
-                
-                      //if user wins this appears
-                      //Win(),
-                
-                      //else if user loses this appears
-                      //Lose(),
-                
-                      //else user and opponent tie and Draw appears - then restart the game
-                      //Draw(),
-                    ],
+                  child: SafeArea(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        //3,2,1 count down on opening of screen6.
+
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.center,
+                        //   children: [
+                        //     Stack(
+                        //       alignment: Alignment.center,
+                        //       children: [
+                        //         CountRock(),
+                        //         Center(
+                        //           child: CountThree(),
+                        //         ),
+                        //       ],
+                        //     ),
+                        //   ],
+                        // ),
+
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.center,
+                        //   children: [
+                        //     Stack(
+                        //       alignment: Alignment.center,
+                        //       children: [
+                        //         CountRock(),
+                        //         Center(
+                        //           child: CountTwo(),
+                        //         ),
+                        //       ],
+                        //     ),
+                        //   ],
+                        // ),
+
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.center,
+                        //   children: [
+                        //     Stack(
+                        //       alignment: Alignment.center,
+                        //       children: [
+                        //         CountRock(),
+                        //         Center(
+                        //           child: CountOne(),
+                        //         ),
+                        //       ],
+                        //     ),
+                        //   ],
+                        // ),
+
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.center,
+                        //   children: [
+                        //     Stack(
+                        //       alignment: Alignment.center,
+                        //       children: [
+                        //         CountRock(),
+                        //         Center(
+                        //           child: CountGo(),
+                        //         ),
+                        //       ],
+                        //     ),
+                        //   ],
+                        // ),
+
+                        // then choose text appears.
+
+                        // Choose(),
+
+                        //if user and opponent select a game object,
+                        //create loop to assess the outcome and return below approriate game object set.
+                        //add continue button, or timer to move from game objects to result text,
+                        //from result text move to appropriate spools page
+                        //game objects selected by user and opponent
+
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.center,
+                        //   children: [
+                        //     ChosenRock(),
+                        //     ChosenRock(),
+                        //   ],
+                        // ),
+
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        //   children: [
+                        //     ChosenRock(),
+                        //     ChosenPaper(),
+                        //   ],
+                        // ),
+
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        //   children: [
+                        //     ChosenRock(),
+                        //     ChosenScissors(),
+                        //   ],
+                        // ),
+
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        //   children: [
+                        //    ChosenPaper(),
+                        //    ChosenRock(),
+                        //   ],
+                        // ),
+
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        //   children: [
+                        //     ChosenPaper(),
+                        //     ChosenPaper(),
+                        //   ],
+                        // ),
+
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        //   children: [
+                        //     ChosenPaper(),
+                        //     ChosenScissors(),
+                        //   ],
+                        // ),
+
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        //   children: [
+                        //     ChosenScissors(),
+                        //     ChosenRock(),
+                        //   ],
+                        // ),
+
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        //   children: [
+                        //     ChosenScissors(),
+                        //     ChosenPaper(),
+                        //   ],
+                        // ),
+
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        //   children: [
+                        //     ChosenScissors(),
+                        //     ChosenScissors(),
+                        //   ],
+                        // ),
+
+                        //Then once button is selected the user and opponents selections appear here
+
+                        //if user wins this appears
+
+                        // Win(),
+
+                        //else if user loses this appears
+
+                        // Lose(),
+
+                        //else user and opponent tie and Draw appears - then restart the game
+
+                        // Draw(),
+
+                        TieBreaker(),
+
+                        // use the above widgets to initalise the required response from the looped game result
+                      ],
+                    ),
                   ),
                 ),
               ),
 
               // the row for rock/paper/scissors image/asset buttons
-              //link each game piece button to the corrosponding action!!!
+              //TODO: link each game piece button to the corrosponding action!!!
 
-              Container(
-                height: 230.h,
-                margin: EdgeInsets.all(15),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    GestureDetector(
-                      child: TextButton(
-                        onPressed: () {
-                          //add navigation to the firebase database for the game_function
-                          //to assess the user vs opponent  outcome.
-                        },
-                        child: Rock(),
+              SafeArea(
+                child: Container(
+                  height: 150.0.h,
+                  margin: EdgeInsets.all(8.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      GestureDetector(
+                        child: TextButton(
+                          onPressed: () {
+                            //add navigation to the firebase database for the game_function
+                            //to assess the user vs opponent  outcome.
+                          },
+                          child: Rock(),
+                        ),
                       ),
-                    ),
-                    GestureDetector(
-                      child: TextButton(
-                        onPressed: () {
-                          //add navigation to the firebase database for the game_function
-                          //to assess the user vs opponent  outcome.
-                        },
-                        child: Paper(),
+                      GestureDetector(
+                        child: TextButton(
+                          onPressed: () {
+                            //add navigation to the firebase database for the game_function
+                            //to assess the user vs opponent  outcome.
+                          },
+                          child: Paper(),
+                        ),
                       ),
-                    ),
-                    GestureDetector(
-                      child: TextButton(
-                        onPressed: () {
-                          //add navigation to the firebase database for the
-                          //to assess the user vs opponent  outcome.
-                        },
-                        child: Scissors(),
+                      GestureDetector(
+                        child: TextButton(
+                          onPressed: () {
+                            //add navigation to the firebase database for the
+                            //to assess the user vs opponent  outcome.
+                          },
+                          child: Scissors(),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ],
           ),
         ),
       ]),
+    );
+  }
+}
+
+class CountGo extends StatelessWidget {
+  const CountGo({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      "GO! ",
+      style: TextStyle(
+        fontFamily: 'KyivTypeTitling',
+        color: const Color.fromARGB(255, 255, 255, 255),
+        fontSize: 55.sp,
+        fontWeight: FontWeight.bold,
+        //drop shadow effect
+        shadows: [
+          Shadow(
+            offset: Offset(2.0.w, 2.0.h),
+            blurRadius: 3.0.sp,
+            color: Color.fromARGB(255, 0, 0, 0),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class CountOne extends StatelessWidget {
+  const CountOne({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      "1  ",
+      style: TextStyle(
+        fontFamily: 'KyivTypeTitling',
+        color: const Color.fromARGB(255, 255, 255, 255),
+        fontSize: 55.sp,
+        fontWeight: FontWeight.bold,
+        //drop shadow effect
+        shadows: [
+          Shadow(
+            offset: Offset(2.0.w, 2.0.h),
+            blurRadius: 3.0.sp,
+            color: Color.fromARGB(255, 0, 0, 0),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class CountTwo extends StatelessWidget {
+  const CountTwo({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      "2  ",
+      style: TextStyle(
+        fontFamily: 'KyivTypeTitling',
+        color: const Color.fromARGB(255, 255, 255, 255),
+        fontSize: 55.sp,
+        fontWeight: FontWeight.bold,
+        //drop shadow effect
+        shadows: [
+          Shadow(
+            offset: Offset(2.0.w, 2.0.h),
+            blurRadius: 3.0.sp,
+            color: Color.fromARGB(255, 0, 0, 0),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class CountRock extends StatelessWidget {
+  const CountRock({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      'assets/images/boulder_link_sc1.png',
+      width: 325.0.w,
+      height: 325.0.h,
+      alignment: Alignment.bottomLeft,
+    );
+  }
+}
+
+class CountThree extends StatelessWidget {
+  const CountThree({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      "3  ",
+      style: TextStyle(
+        fontFamily: 'KyivTypeTitling',
+        color: const Color.fromARGB(255, 255, 255, 255),
+        fontSize: 55.sp,
+        fontWeight: FontWeight.bold,
+        //drop shadow effect
+        shadows: [
+          Shadow(
+            offset: Offset(2.0.w, 2.0.h),
+            blurRadius: 3.0.sp,
+            color: Color.fromARGB(255, 0, 0, 0),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class ChosenScissors extends StatelessWidget {
+  const ChosenScissors({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      'assets/images/game_scissors.png',
+      width: 165.0.w,
+      height: 165.0.h,
+      fit: BoxFit.contain,
+    );
+  }
+}
+
+class ChosenPaper extends StatelessWidget {
+  const ChosenPaper({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      'assets/images/game_paper.png',
+      width: 165.0.w,
+      height: 165.0.h,
+      fit: BoxFit.contain,
+    );
+  }
+}
+
+class ChosenRock extends StatelessWidget {
+  const ChosenRock({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      'assets/images/game_rock.png',
+      width: 165.0.w,
+      height: 165.0.h,
+      fit: BoxFit.contain,
+    );
+  }
+}
+
+class TieBreaker extends StatelessWidget {
+  const TieBreaker({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      "Tie Breaker !",
+      style: TextStyle(
+        fontFamily: 'KyivTypeTitling',
+        color: const Color.fromARGB(255, 255, 255, 255),
+        fontSize: 45.sp,
+        fontWeight: FontWeight.bold,
+        // drop shadow effect
+        shadows: [
+          Shadow(
+            offset: Offset(2.0.w, 2.0.h),
+            blurRadius: 3.0.sp,
+            color: Color.fromARGB(255, 0, 0, 0),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -559,7 +753,7 @@ class Choose extends StatelessWidget {
       style: TextStyle(
         fontFamily: 'KyivTypeTitling',
         color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 24.sp,
+        fontSize: 55.sp,
         fontWeight: FontWeight.bold,
         // drop shadow effect
         shadows: [
@@ -586,7 +780,7 @@ class Win extends StatelessWidget {
       style: TextStyle(
         fontFamily: 'KyivTypeTitling',
         color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 24.sp,
+        fontSize: 55.sp,
         fontWeight: FontWeight.bold,
         // drop shadow effect
         shadows: [
@@ -613,7 +807,7 @@ class Lose extends StatelessWidget {
       style: TextStyle(
         fontFamily: 'KyivTypeTitling',
         color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 24.sp,
+        fontSize: 55.sp,
         fontWeight: FontWeight.bold,
         // drop shadow effect
         shadows: [
@@ -640,7 +834,7 @@ class Draw extends StatelessWidget {
       style: TextStyle(
         fontFamily: 'KyivTypeTitling',
         color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 24.sp,
+        fontSize: 55.sp,
         fontWeight: FontWeight.bold,
         // drop shadow effect
         shadows: [
@@ -709,92 +903,8 @@ class Draw extends StatelessWidget {
 
 ///below- make dialog for loop statement, includding the different dialog pop ups necessary and the image pop ups necessary.
 
-//Text(
-//  "Choose !", 
-//  style: TextStyle(
-//    fontFamily: 'KyivTypeTitling',
-//    color: const Color.fromARGB(255, 255, 255, 255),
-//    fontSize: 24.sp,
-//    fontWeight: FontWeight.bold,
-    // drop shadow effect
-//    shadows: [
-//      Shadow(
-//        offset: Offset(2.0.w, 2.0.h),
-//        blurRadius: 3.0.sp,
-//        color: Color.fromARGB(255, 0, 0, 0),
-//        ),
-//        ],
-//        ),
-//        ),
 
-//    Text(
-//                      "Win !",
-//                      style: TextStyle(
-//                        fontFamily: 'KyivTypeTitling',
-//                        color: const Color.fromARGB(255, 255, 255, 255),
-//                        fontSize: 24.sp,
-//                        fontWeight: FontWeight.bold,
-//                        // drop shadow effect
-//                        shadows: [
-//                          Shadow(
-//                            offset: Offset(2.0.w, 2.0.h),
-//                            blurRadius: 3.0.sp,
-//                            color: Color.fromARGB(255, 0, 0, 0),
-//                          ),
-//                        ],
-//                     ),
-//                    ),
-//                    Text(
-//                      "Lose !",
-//                      style: TextStyle(
-//                        fontFamily: 'KyivTypeTitling',
-//                        color: const Color.fromARGB(255, 255, 255, 255),
-//                        fontSize: 24.sp,
-//                        fontWeight: FontWeight.bold,
-//                        // drop shadow effect
-//                        shadows: [
-//                          Shadow(
-//                            offset: Offset(2.0.w, 2.0.h),
-//                            blurRadius: 3.0.sp,
-//                            color: Color.fromARGB(255, 0, 0, 0),
-//                          ),
-//                        ],
-//                      ),
-//                    ),
-//                    Text(
-//                      "Draw !",
-//                      style: TextStyle(
-//                        fontFamily: 'KyivTypeTitling',
-//                        color: const Color.fromARGB(255, 255, 255, 255),
-//                        fontSize: 24.sp,
-//                        fontWeight: FontWeight.bold,
-//                        // drop shadow effect
-//                        shadows: [
-//                          Shadow(
-//                            offset: Offset(2.0.w, 2.0.h),
-//                            blurRadius: 3.0.sp,
-//                            color: Color.fromARGB(255, 0, 0, 0),
-//                          ),
-//                        ],
-//                      ),
-//                    ),
-//                    Text(
-//                      "Choose Again !",
-//                      style: TextStyle(
-//                        fontFamily: 'KyivTypeTitling',
-//                        color: const Color.fromARGB(255, 255, 255, 255),
-//                        fontSize: 24.sp,
-//                        fontWeight: FontWeight.bold,
-//                        // drop shadow effect
-//                        shadows: [
-//                          Shadow(
-//                            offset: Offset(2.0.w, 2.0.h),
-   //                         blurRadius: 3.0.sp,
- //                           color: Color.fromARGB(255, 0, 0, 0),
- //                         ),
- //                       ],
- //                     ),
- //                   ),
+
 
 ///rock vs paper, scissors, rock
 // child: Row(
