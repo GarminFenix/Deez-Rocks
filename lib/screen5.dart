@@ -452,3 +452,17 @@ class Screen5 extends StatelessWidget {
   }
 }
 
+
+class DisplayUserData extends StatefulWidget {
+  const DisplayUserData({super.key});
+
+  @override
+  DisplayUserDataState createState() =>  DisplayUserDataState();
+}
+
+class  DisplayUserDataState extends State<DisplayUserData> {
+  @override
+  Widget build(BuildContext context) {
+    return const Placeholder();
+  }
+}

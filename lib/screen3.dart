@@ -712,10 +712,10 @@ Future<bool> checkUsernameExists(String username) async{
 
 
   @override
-  _UploadProfilePictureState createState() => _UploadProfilePictureState();
+  UploadProfilePictureState createState() => UploadProfilePictureState();
  }
 
-  class _UploadProfilePictureState extends State<UploadProfilePicture> {
+  class UploadProfilePictureState extends State<UploadProfilePicture> {
      File? _image;
      String? _downloadUrl;
      final ImagePicker _picker = ImagePicker();
