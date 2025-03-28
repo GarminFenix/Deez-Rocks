@@ -11,7 +11,7 @@ class DatabaseService{
 
   Future updateUserData(
     String username,
-    String profilePic,
+    String profilePicture,
     String forfeit1,
     String forfeit2,
     String forfeit3,
@@ -22,7 +22,7 @@ class DatabaseService{
     )  async {
         return await playerProfiles.doc(uid).set({
           'username' : username,
-          'profilePic' : profilePic,
+          'profilePicture' : profilePicture,
           'forfeit1' : forfeit1,
           'forfeit2' : forfeit2,
           'forfeit3' : forfeit3,

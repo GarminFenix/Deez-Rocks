@@ -8,7 +8,8 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
 import 'package:path/path.dart' as path;
-import 'package:camera/camera.dart';
+import 'package:permission_handler/permission_handler.dart';
+
 // screen 3 is the register screen!!!
 
 
@@ -45,7 +46,7 @@ class _Screen3State extends State<Screen3> {
 
 
           // Back boulder, text and link
-          Align(
+          /*Align(
             alignment: Alignment(-0.1, 1.0),
             child: Stack(
               children: [
@@ -87,7 +88,7 @@ class _Screen3State extends State<Screen3> {
                 ),
               ],
             ),
-          ),
+          ),*/
 
           //Registration Page
           const Positioned.fill(
@@ -98,6 +99,7 @@ class _Screen3State extends State<Screen3> {
     );
   }
 }
+
 
 
 
@@ -117,6 +119,10 @@ class _RegistrationPagesState extends State<RegistrationPages> {
   bool _isPageChangeInProgress = false;
   File? _profilePicture;  //Placeholder for uploaded profile picture
   bool _uploading = false;
+  bool _isConfirmed = false;
+  String _forfeit1 = '';
+  String _forfeit2 = '';
+  String _forfeit3 = '';
 
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -132,9 +138,23 @@ class _RegistrationPagesState extends State<RegistrationPages> {
    
   }
 
+  @override
+  void dispose() {
+    _pageViewController.dispose();
+    _emailController.dispose();
+    _usernameController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+
  //Function checking if username exists in Firebase
 Future<bool> checkUsernameExists(String username) async{
   try {
+    if (username.trim().isEmpty) {
+      print('Username cannot be empty');
+      return true;
+    }
     var snapshot = await FirebaseFirestore.instance
       .collection('users')
       .where('username', isEqualTo: username)
@@ -156,7 +176,6 @@ Future<bool> checkUsernameExists(String username) async{
         String username = _usernameController.text.trim();
         bool usernameExists = await checkUsernameExists(username);
         if (usernameExists) {
-          print("This username is not available. Please try again.");
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text("This username is not available. Please try again."),
             ),
@@ -194,7 +213,7 @@ Future<bool> checkUsernameExists(String username) async{
         } else if (e.code == 'email-already-in-use') {
           print('The account already exists for that email.');
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('The account already exists for that email')),
+            SnackBar(content: Text('The account already exists for that email')),//to hrtr
           );
         }
       } catch (e) {
@@ -213,22 +232,22 @@ Future<bool> checkUsernameExists(String username) async{
   Future<void> _checkRegistrationState() async{
   try {
     final user = FirebaseAuth.instance.currentUser;
-    if (user == null) {
-      print('No user is logged in');
+    if (user == null)
       return;
-    }
+    
       DocumentSnapshot userDoc = await FirebaseFirestore.instance
       .collection('users')
       .doc(user.uid)
       .get();
 
 
-    if(userDoc.exists) {
+    if(userDoc.exists && userDoc.data() != null) {
       Map<String, dynamic> userData = userDoc.data() as Map<String, dynamic>;
       if (userData.containsKey('registrationStep')) {
-        int step = userData['registrationStep'];
+        int? step = userData['registrationStep'] as int?;
+        final int totalPages = 2;
 
-        if(step >= 1) {
+        if(step != null && step >= 1 && step < totalPages) {
           setState(() {
             _currentPageIndex = step;
           });
@@ -239,7 +258,7 @@ Future<bool> checkUsernameExists(String username) async{
   } catch (e) {
     print('Error checking registration state: $e');
   }
-  }
+}
 
 
 //Navigate to next page and sign-up
@@ -248,11 +267,26 @@ Future<bool> checkUsernameExists(String username) async{
     _isPageChangeInProgress = true;
 
     try {
+      if (_currentPageIndex == 2) {
+          if (_forfeit1.isEmpty || _forfeit2.isEmpty || _forfeit3.isEmpty) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Please enter all 3 forfeits to proceed')),
+            );
+            _isPageChangeInProgress = false;
+            return;
+          }
+           if (!_isConfirmed) {
+            await _showForfeitRules();
+            _isPageChangeInProgress = false;
+            return;
+        }
+         await _saveForfeits(_forfeit1, _forfeit2, _forfeit3);
+         return;
+        }
       switch (_currentPageIndex) {
         case 0:
          UserCredential? userCredential = await _signUp();
          if (userCredential != null) {
-
           await FirebaseFirestore.instance
             .collection('users')
             .doc(userCredential.user!.uid)
@@ -263,20 +297,17 @@ Future<bool> checkUsernameExists(String username) async{
 
 
          case 1:
-         if (_profilePicture == null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Please select a profile picture.')),
-          );
-          return;
-         }
+         if (_profilePicture != null) {
+         
           bool success = await _uploadPictureToFirebase(_profilePicture!);
           if (!success) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text('Failed to upload profile picture. Please try again.')),
             );
-           } else {
-           _currentPageIndex++;
-           }
+            return;
+          }
+         }
+          _currentPageIndex++;
           break;
         
   
@@ -315,7 +346,6 @@ Future<bool> checkUsernameExists(String username) async{
         });
          _pageViewController.jumpToPage(
         _currentPageIndex);
-
     } else {
       Navigator.pushReplacement(
         context,
@@ -326,6 +356,9 @@ Future<bool> checkUsernameExists(String username) async{
     }
     _isPageChangeInProgress = false;
   }
+  
+
+
 
   //Saving forfeits to Firebase
   Future<void> _saveForfeits(String forfeit1, String forfeit2, String forfeit3) async {
@@ -339,14 +372,85 @@ Future<bool> checkUsernameExists(String username) async{
           'registrationStep': 3,
         });
         print('Forfeits saved successfully.');
-      } else {
-        print('Error: User not authenticated.');
-      }
-    } catch (e) {
-      print('Error saving forfeits: $e');
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const Screen5(),
+            ),
+          );
+       };
+      } catch (e) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error saving forfeits: $e')),
+        );
     }
   }
 
+
+
+  void _forfeitValidation(bool isValid, String forfeit1, String forfeit2, String forfeit3) {
+    setState(() {
+      if (isValid) {
+        _forfeit1 = forfeit1;
+        _forfeit2 = forfeit2;
+        _forfeit3 = forfeit3;
+      } else {
+        _forfeit1 = '';
+        _forfeit2 = '';
+        _forfeit3 = '';
+      }
+    });
+  }
+
+
+
+//Forfeit rules pop-up dialogue 
+  Future<void> _showForfeitRules() async {
+      await showDialog(
+        context: context,
+        builder: (context) {
+         return AlertDialog(
+          title: const Text('Forefit Rules'),
+          content: const Text(
+            'Please confirm that your forfeits do no involve:\n\n\u2022 Extortion\n\u2022 Nudity'
+            '\n\u2022 Risk to life\n\u2022Or any other dangerous, reckless or illegal behaviour',
+            ),
+            actions: [
+              TextButton(
+                child: const Text('Back'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  },
+              ),
+              TextButton(
+                child: const Text('Confirm'),
+                onPressed: () async {
+                  Navigator.of(context).pop();
+                   if (_forfeit1.isEmpty || _forfeit2.isEmpty || _forfeit3.isEmpty) {
+                   ScaffoldMessenger.of(context).showSnackBar(
+                   const SnackBar(content: Text('Please enter all 3 forfeits to proceed.')),
+                );
+                return; 
+              }
+              setState(() {
+                _isConfirmed = true;
+                print("Pop-up confirmed and state updated.");
+              });
+              await _saveForfeits(_forfeit1, _forfeit2, _forfeit3); 
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const Screen5(),
+                  ),
+              );
+            },
+          )
+        ],
+      );
+    },
+  );
+}
+              
    //Upload to Firebase
      Future<bool> _uploadPictureToFirebase(File image) async {
       try {
@@ -359,9 +463,6 @@ Future<bool> checkUsernameExists(String username) async{
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('User is not authenticated. Please log in')),
           );
-          setState(() {
-            _uploading = false;
-          });
           return false;
         }
 
@@ -373,7 +474,10 @@ Future<bool> checkUsernameExists(String username) async{
 
           //Upload to Firebase
           final UploadTask uploadTask = storageRef.putFile(image);
-          final TaskSnapshot snapshot = await uploadTask;
+          final TaskSnapshot snapshot = await uploadTask.catchError((error) {
+            print('Upload error: $error');
+            throw error;
+          });
 
           //Get download url of uploaded file
           final String downloadUrl = await snapshot.ref.getDownloadURL();
@@ -401,6 +505,7 @@ Future<bool> checkUsernameExists(String username) async{
           return false;
         }
      }
+     
 
  
   @override
@@ -438,10 +543,7 @@ Future<bool> checkUsernameExists(String username) async{
                 },
               ),
               EnterForfeits(
-                onSave: (forfeit1, forfeit2, forfeit3) async {
-                  await _saveForfeits(forfeit1, forfeit2, forfeit3);
-                  _nextPage();
-                },
+                forfeitValidation: _forfeitValidation,
               ),
             ],
           ),
@@ -488,8 +590,8 @@ Future<bool> checkUsernameExists(String username) async{
                       height: 184.h,
                      ),
                       Positioned(
-                        top: 90.w,
-                        left: 60.h,
+                        top: 75.h,
+                        left: 75.w,
                         child: ElevatedButton(
                           onPressed: _previousPage,
                           style: ElevatedButton.styleFrom(
@@ -604,7 +706,7 @@ Future<bool> checkUsernameExists(String username) async{
                 children: <Widget>[
                   Container(
                     width: 330.w,
-                    height: 40.h,
+                    height: 50.h,
                     padding: EdgeInsets.all(16.0),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(30),
@@ -635,7 +737,7 @@ Future<bool> checkUsernameExists(String username) async{
 
                   Container(
                     width: 330.w,
-                    height: 40.h,
+                    height: 50.h,
                     padding: EdgeInsets.all(16.0),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(30),
@@ -667,7 +769,7 @@ Future<bool> checkUsernameExists(String username) async{
 
                     Container(
                       width: 330.w,
-                      height: 40.h,
+                      height: 50.h,
                       padding: EdgeInsets.all(16.0),
                       decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(30),
@@ -717,86 +819,83 @@ Future<bool> checkUsernameExists(String username) async{
 
   class UploadProfilePictureState extends State<UploadProfilePicture> {
      File? _image;
-     String? _downloadUrl;
+     //String? _downloadUrl;
      final ImagePicker _picker = ImagePicker();
-     CameraController? _cameraController;
-     List<CameraDescription> cameras = [];
 
 
 
     @override
     void initState() {
       super.initState();
-      _initialiseCameras();
+  
     }
 
-    
-   
-  Future<void> _initialiseCameras() async {
-  try {
-    // Get a list of available cameras
-    cameras = await availableCameras();
 
   
-    if (cameras.isNotEmpty) {
-      _cameraController = CameraController(
-        cameras[0], 
-        ResolutionPreset.medium,
-      );
-
-      // Initialize the controller
-      await _cameraController!.initialize();
-      setState(() {}); 
-    } else {
-      print('No cameras available');
-    }
-  } catch (e) {
-    print('Error initializing camera: $e');
-  }
-}
-
 @override
     void dispose() {
-      _cameraController?.dispose();
       super.dispose();
     }
 
+  //Requesting camera permissions to take picture
+  Future<bool> _requestPermission(Permission permission) async {
+    final status = await permission.request();
+
+
+    if (status.isGranted) {
+      return true; // Proceed with camera initialization
+    } else if (status.isDenied) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Permission is required.')),
+      );
+    } else if (status.isPermanentlyDenied) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enable permission from settings')),
+      );
+      await openAppSettings();
+    }
+    return false;
+}
 
     //Choosing a profile picture
      Future<void> uploadProfilePicture(ImageSource source) async {
       try {
         if (source == ImageSource.camera) {
-          if (_cameraController != null && _cameraController!.value.isInitialized) {
-            final XFile? chosenPicture = await _cameraController!.takePicture();
+          final permissionGranted = await _requestPermission(Permission.camera);
+          if (!permissionGranted) return;
 
-            if (chosenPicture != null && chosenPicture.path.isNotEmpty) {
+            final XFile? chosenPicture = await _picker.pickImage(source: source);
+
+            if (chosenPicture != null) {
             setState(() {
               _image = File(chosenPicture.path);
             });
-        } else {
-          print('Picture could not be captured');
-        }
-      } else {
-          print('Camera not initilaised');
-        }
-      } else if (source == ImageSource.gallery) {
-        final XFile? chosenPicture = await _picker.pickImage(source: source);
-        if (chosenPicture != null) {
-          setState(() {
-            _image = File(chosenPicture.path);
-          });
-        }
-      }
-        if (_image != null) {
           widget.onImagePicked(_image!);
-      }
-   } catch (e) {
-    print('Error picking profile picture: $e');
-     
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Profile picture uploaded successfully!')),
+         );
+        }
+        } else if (source == ImageSource.gallery) {
+          final permissionGranted = await _requestPermission(Permission.storage);
+          if (!permissionGranted) return;
+
+          final XFile? chosenPicture = await _picker.pickImage(source: source);
+          if (chosenPicture != null) {
+            setState(() {
+              _image = File(chosenPicture.path);
+            });
+            widget.onImagePicked(_image!);
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Profile picture uploaded successfully!')),
+            );
+           }
+          }
+        } catch (e) {
+            print('Error picking profile picture: $e');
+       }
    }
-  }
-   
-       
+ 
+  
 
     
     @override
@@ -817,7 +916,7 @@ Future<bool> checkUsernameExists(String username) async{
           ),
 
         
-          if (_downloadUrl != null)
+          /*if (_downloadUrl != null)
            Align(
             alignment: Alignment(0.0, 0.7),
             child: Image.network(
@@ -826,48 +925,53 @@ Future<bool> checkUsernameExists(String username) async{
              width: 150,
               fit: BoxFit.cover,
             ),
-           ),
+           ),*/
 
+        
 
-        if (_image != null)
-          Align(
-            alignment: Alignment(0.0, 0.10),
-            child: ClipRRect(
-              child: Image.file(
-                _image!,
-                height: 150.h,
-                width: 150,
-                fit: BoxFit.cover
+        Align(
+          alignment: Alignment.center,
+          child: Container(
+            width: 305.w,
+            height: 67.h, 
+            padding: const EdgeInsets.symmetric(horizontal: 7),
+            decoration: BoxDecoration(
+              color: const Color.fromARGB(217, 200, 200, 195),
+              borderRadius: BorderRadius.circular(15)),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.symmetric(vertical: 5),
+                    width: 233.w,
+                    height: 40.h,
+                    decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(15)),
+                child: Row(
+                  children: [
+                      IconButton(
+                        icon: const Icon(Icons.search),
+                        onPressed: () async {
+                          uploadProfilePicture(ImageSource.gallery);
+                     }
+                    )
+                  ],
+                )
               ),
-            ),
-          ),
 
-
-          if (_cameraController != null && _cameraController!.value.isInitialized)
-             Align(
-                alignment: Alignment(0.0, 0.5),
-                 child: SizedBox(
-                  width: 300.w,
-                  height: 300.h,
-                    child: CameraPreview(_cameraController!),
-                 ),
-             ),
-
-
-           ElevatedButton(
-            child: const Text('Select from gallery'),
-            onPressed: () {
-              uploadProfilePicture(ImageSource.gallery);
-            }
-           ),
-
-           ElevatedButton(
-            child: const Text('Take photo'),
-            onPressed: () {
-              uploadProfilePicture(ImageSource.camera);
-            }
-           ),
-        ],
+                IconButton(
+                  icon: const Icon(Icons.upload),
+                  onPressed: () async {
+                    await uploadProfilePicture(ImageSource.camera);
+                    }
+                  ),
+                 ]
+               )
+             )
+           )
+        ]
       );
     }
   }
@@ -875,8 +979,9 @@ Future<bool> checkUsernameExists(String username) async{
 
 
 class EnterForfeits extends StatefulWidget {
-  final Function(String forfeit1, String forfeit2, String forfeit3) onSave;
-  const EnterForfeits({super.key, required this.onSave});
+  final Function(bool isValid,String forfeit1, String forfeit2, String forfeit3) forfeitValidation;
+  const EnterForfeits({super.key, required this.forfeitValidation});
+  
 
   @override
   _EnterForfeitsState createState() => _EnterForfeitsState();
@@ -888,19 +993,16 @@ class EnterForfeits extends StatefulWidget {
     final TextEditingController _forfeit3Controller = TextEditingController();
     String? _errorMessage;
 
-
+        
+  
     void _validateAndSave() {
       if (_forfeit1Controller.text.isEmpty ||
           _forfeit2Controller.text.isEmpty ||
           _forfeit3Controller.text.isEmpty) {
-            setState(() {
-              _errorMessage = 'Please enter all 3 forfeits to proceed.';
-            });
+         widget.forfeitValidation(false, '', '', '');   
           } else {
-            setState(() {
-              _errorMessage = null;
-            });
-            widget.onSave(
+            widget.forfeitValidation(
+              true,
               _forfeit1Controller.text.trim(),
               _forfeit2Controller.text.trim(),
               _forfeit3Controller.text.trim(),
@@ -912,27 +1014,103 @@ class EnterForfeits extends StatefulWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        TextField(
-          controller: _forfeit1Controller,
-          decoration: const InputDecoration(labelText: 'Enter your first forfeit'),
+        Align(
+            alignment: Alignment(0.0, -0.6),
+             child: const Text(
+              "  Enter the forfeits\n           for your\n        vanquished\n           enemies",
+              style: TextStyle(
+                fontFamily: "KyivTypeTitling",
+                color: Color.fromARGB(255, 255, 255, 255),
+                fontSize: 20,
+                fontWeight: FontWeight.w500,
+             ),
+           ),
+          ),
+        
+        Container(
+            width: 330.w,
+            height: 80.h,
+            padding: EdgeInsets.all(16.0),
+            decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: const Color.fromARGB(60, 82, 170, 214),
+            border: Border.all(
+              color: Colors.white)),
+              child: TextField(
+                controller: _forfeit1Controller,
+                onChanged: (value) {
+                  _validateAndSave();
+                },
+                decoration: const InputDecoration(
+                 label: Center(
+                    child: Text('Forfeit One')),
+                    labelStyle: TextStyle(color: Colors.white, fontWeight: FontWeight.bold,
+                )
+                )
+              )
         ),
-        TextField(
-          controller: _forfeit2Controller,
-          decoration: const InputDecoration(labelText: 'Enter your second forfeit'),
+
+        SizedBox(height: 10.h),
+
+
+
+        Container(
+            width: 330.w,
+            height: 80.h,
+            padding: EdgeInsets.all(16.0),
+            decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: const Color.fromARGB(60, 82, 170, 214),
+            border: Border.all(
+              color: Colors.white)),
+              child: TextField(
+                controller: _forfeit2Controller,
+                 onChanged: (value) {
+                  _validateAndSave();
+                },
+                decoration: const InputDecoration(
+                 label: Center(
+                    child: Text('Forfeit Two')),
+                    labelStyle: TextStyle(color: Colors.white, fontWeight: FontWeight.bold,
+                )
+                )
+              )
         ),
-        TextField(
-          controller: _forfeit3Controller,
-          decoration: const InputDecoration(labelText: 'Enter your third forfeit'),
+
+        SizedBox(height: 10.h),
+
+
+
+        Container(
+            width: 330.w,
+            height: 80.h,
+            padding: EdgeInsets.all(16.0),
+            decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: const Color.fromARGB(60, 82, 170, 214),
+            border: Border.all(
+              color: Colors.white)),
+              child: TextField(
+                controller: _forfeit3Controller,
+                 onChanged: (value) {
+                  _validateAndSave();
+                },
+                decoration: const InputDecoration(
+                 label: Center(
+                    child: Text('Forfeit Three')),
+                    labelStyle: TextStyle(color: Colors.white, fontWeight: FontWeight.bold,
+                )
+                )
+              )
         ),
+
         if (_errorMessage != null)
           Text(
             _errorMessage!,
             style: const TextStyle(color: Colors.red),
           ),
-        ElevatedButton(
-          onPressed: _validateAndSave,
-          child: const Text('Save Forfeits'),
-        ),
+
+          
       ],
     );
   }
