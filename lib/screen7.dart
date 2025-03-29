@@ -10,6 +10,10 @@ import 'package:share_plus/share_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:io';
 import 'package:comment_box/comment/comment.dart';
+import 'database.dart';
+import 'package:provider/provider.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 
                       // THIS IS THE SPOOLS SCREEN
@@ -28,16 +32,8 @@ class _Screen7State extends State<Screen7> {
   List<Reference> videoReferences = [];
   String? nextPageToken;
   int currentVideoIndex = 0;
-  final formKey = GlobalKey<FormState>(); 
-  final TextEditingController commentController = TextEditingController(); 
-  List<Map<String, String>> filedata = [ // Example comment data
-    {
-      'name': 'Alice',
-      'pic': 'https://example.com/user1.jpg',
-      'message': 'This is a sample comment!',
-      'date': '2023-01-01 10:00:00'
-    },
-  ];
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final TextEditingController commentController = TextEditingController();
 
 
   @override
@@ -46,16 +42,52 @@ class _Screen7State extends State<Screen7> {
     _initializeVideo();
   }
 
+  
+
+
                         // loading and playing videos from firebase logic
   Future<void> _initializeVideo() async {
-    try {
-      // Get the list of files in the testfolder bucket
+  try {
+    // Get current user's UID
+    final userId = FirebaseAuth.instance.currentUser?.uid;
+    if (userId == null) {
+      throw Exception('No user is logged in.');
+    }
+
+    //  Get current user's profile
+    final userDoc = await FirebaseFirestore.instance
+        .collection('player profiles')
+        .doc(userId)
+        .get();
+
+    //  Get spools from SpoolsToVerify list
+    final spoolsToVerify = (userDoc.data() as Map<String, dynamic>)['spoolsToVerify'] as List<dynamic>?;
+    if (spoolsToVerify != null && spoolsToVerify.isNotEmpty) {
+      final videoUrl = spoolsToVerify[currentVideoIndex]; 
+      print('Loading video URL from spoolsToVerify: $videoUrl');
+
+      _controller = VideoPlayerController.networkUrl(Uri.parse(videoUrl));
+      _controller?.addListener(() {
+        if (_controller != null && _controller!.value.isInitialized) {
+          setState(() {
+            isLoading = false;
+          });
+        }
+      });
+
+      await _controller?.initialize();
+      setState(() {}); 
+      _controller?.play();
+    } else {
+      // If 'spoolsToVerify' is empty, play videos in bucket
+      print('No videos in spoolsToVerify. Falling back to Firebase Storage bucket.');
+
       videoFiles = await FirebaseStorage.instance.ref('testfolder').list(const ListOptions(maxResults: 10)); // Load 10 files at a time
       videoReferences.addAll(videoFiles?.items ?? []);
       nextPageToken = videoFiles?.nextPageToken;
 
       if (videoReferences.isNotEmpty) {
-        // Get the download URL for the first video
+        // Get the download URL for the first video in the bucket
         final videoUrl = await videoReferences[currentVideoIndex].getDownloadURL();
 
         _controller = VideoPlayerController.networkUrl(Uri.parse(videoUrl));
@@ -66,21 +98,24 @@ class _Screen7State extends State<Screen7> {
             });
           }
         });
+
         await _controller?.initialize();
-        setState(() {}); // Update the UI after initializing the controller
+        setState(() {}); 
         _controller?.play();
       } else {
         setState(() {
-          isLoading = false;
+          isLoading = false; 
         });
       }
-    } catch (e) {
-      print('Error loading video: $e');
-      setState(() {
-        isLoading = false;
-      });
     }
+  } catch (e) {
+    print('Error loading video: $e');
+    setState(() {
+      isLoading = false;
+    });
   }
+}
+
 
 
   @override                   // stops video playback, releases resources, ensuring no memory leaks
@@ -205,66 +240,160 @@ class _Screen7State extends State<Screen7> {
 
           // comment box logic
 Future<void> _commentBox() async {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (BuildContext context) {
-        return Container(
-          padding: EdgeInsets.all(10),
-          color: Colors.white,
-          child: CommentBox(
-            userImage: CommentBox.commentImageParser(
-                imageURLorPath: "assets/img/userpic.jpg"),
-            child: commentChild(filedata),
-            labelText: 'Write a comment...',
-            errorText: 'Comment cannot be blank',
-            withBorder: false,
-            sendButtonMethod: () {
-              if (formKey.currentState!.validate()) {
-                setState(() {
-                  var value = {
-                    'name': 'New User',
-                    'pic':
-                        'https://example.com/newuser.jpg',
-                    'message': commentController.text,
-                    'date': DateTime.now().toString(),
-                  };
-                  filedata.insert(0, value); // Add the new comment to the list
-                });
-                commentController.clear();
-                FocusScope.of(context).unfocus();
-              } else {
-                print("Not validated");
-              }
-            },
-            formKey: formKey,
-            commentController: commentController,
-            backgroundColor: Color.fromARGB(128, 0, 0, 0),
-            textColor: Colors.white,
-            sendWidget:
-                Icon(Icons.send_sharp, size: 30, color: Colors.white),
-          ),
-        );
-      },
-    );
-  }
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (BuildContext context) {
+      return FractionallySizedBox(
+        heightFactor: 0.5,
+        child: StreamBuilder<DocumentSnapshot>(
+          stream: FirebaseFirestore.instance
+              .collection('player profiles')
+              .doc(FirebaseAuth.instance.currentUser?.uid)
+              .snapshots(),
+          builder: (context, snapshot) {
+            if (!snapshot.hasData || snapshot.data == null) {
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
+            }
 
-Widget commentChild(List<Map<String, String>> data) {
-  return ListView.builder(
-    itemCount: data.length,
-    itemBuilder: (context, index) {
-      return ListTile(
-        leading: CircleAvatar(
-          backgroundImage: CommentBox.commentImageParser(imageURLorPath: data[index]['pic']!),
+            // Extract the user's profile data from Firestore
+            final userData = snapshot.data!.data() as Map<String, dynamic>?;
+            final userName = userData?['username'] ?? 'Anonymous';
+            final userAvatar = userData?['profilePicture'] ?? 'https://example.com/default-avatar.jpg';
+
+            return Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(20),
+                  topRight: Radius.circular(20),
+                ),
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        backgroundImage: NetworkImage(userAvatar),
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        userName,
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Expanded(
+                    child: commentChild(),
+                  ),
+                  Form(
+                    key: formKey, // Attach the formKey here
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: TextFormField(
+                            controller: commentController,
+                            decoration: InputDecoration(
+                              hintText: "Write a comment...",
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            validator: (value) =>
+                                value!.isEmpty ? "Comment cannot be blank" : null,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        ElevatedButton(
+                          onPressed: () async {
+                            print('Post button pressed');
+                            if (formKey.currentState != null &&
+                                formKey.currentState!.validate()) {
+                              print('Form validated, attempting to post comment...');
+                              try {
+                                await FirebaseFirestore.instance.collection('comments').add({
+                                  'username': userName,
+                                  'profilePicture': userAvatar,
+                                  'message': commentController.text,
+                                  'date': DateTime.now().toString(),
+                                }).then((value) {
+                                  print('Comment successfully added with ID: ${value.id}');
+                                }).catchError((error) {
+                                  print('Error adding comment: $error');
+                                });
+                                commentController.clear();
+                                FocusScope.of(context).unfocus();
+                              } catch (e) {
+                                print('Unexpected error adding comment: $e');
+                              }
+                            } else {
+                              print('Form validation failed or formKey is null.');
+                            }
+                          },
+                          child: const Text("Post"),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
         ),
-        title: Text(data[index]['name']!),
-        subtitle: Text(data[index]['message']!),
-        trailing: Text(data[index]['date']!, style: TextStyle(fontSize: 10)),
       );
     },
   );
 }
+
+
+
+
+Widget commentChild() {
+  return StreamBuilder<QuerySnapshot>(
+    stream: FirebaseFirestore.instance
+        .collection('comments') // Replace with your comments collection
+        .snapshots(),
+    builder: (context, snapshot) {
+      if (!snapshot.hasData) {
+        return Center(child: CircularProgressIndicator());
+      }
+
+      // Extract comments from the snapshot
+      final comments = snapshot.data!.docs.map((doc) {
+        return {
+          'name': doc['username'],
+          'pic': doc['profilePicture'],
+          'message': doc['message'],
+          'date': doc['date'],
+        };
+      }).toList();
+
+      return ListView.builder(
+        itemCount: comments.length,
+        itemBuilder: (context, index) {
+          return ListTile(
+            leading: CircleAvatar(
+              backgroundImage: NetworkImage(comments[index]['pic']!), // User profile picture
+            ),
+            title: Text(comments[index]['name']!), // Username
+            subtitle: Text(comments[index]['message']!), // Comment message
+            trailing: Text(
+              comments[index]['date']!, // Timestamp
+              style: TextStyle(fontSize: 10),
+            ),
+          );
+        },
+      );
+    },
+  );
+}
+
+
 
   
       
