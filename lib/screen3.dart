@@ -9,6 +9,7 @@ import 'package:image_picker/image_picker.dart';
 import 'dart:io';
 import 'package:path/path.dart' as path;
 import 'package:permission_handler/permission_handler.dart';
+import 'database.dart';
 
 // screen 3 is the register screen!!!
 
@@ -28,6 +29,7 @@ class _Screen3State extends State<Screen3> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color.fromRGBO(13, 169, 253, 1.0),
+      resizeToAvoidBottomInset: false, // Prevent layout from resizing
       body: Stack(
         children: [
           // large background boulder
@@ -123,6 +125,8 @@ class _RegistrationPagesState extends State<RegistrationPages> {
   String _forfeit1 = '';
   String _forfeit2 = '';
   String _forfeit3 = '';
+  late BuildContext _storedContext;
+
 
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -147,6 +151,14 @@ class _RegistrationPagesState extends State<RegistrationPages> {
     super.dispose();
   }
 
+// store the context for later use to avoid ancestor fault
+@override
+void didChangeDependencies() {
+  super.didChangeDependencies();
+  // Store the context safely
+  _storedContext = context;
+}
+
 
  //Function checking if username exists in Firebase
 Future<bool> checkUsernameExists(String username) async{
@@ -168,10 +180,10 @@ Future<bool> checkUsernameExists(String username) async{
 }
 
 
-// User registration with Firebase and store data in Firestore
-  Future<UserCredential?> _signUp() async {
-    if (_currentPageIndex == 0) {
-      if (_formKey.currentState!.validate()) {
+// User registration with Firebase and store data in Firestore using databaseservice
+Future<UserCredential?> _signUp() async {
+  if (_currentPageIndex == 0) {
+    if (_formKey.currentState!.validate()) {
       try {
         String username = _usernameController.text.trim();
         bool usernameExists = await checkUsernameExists(username);
@@ -180,74 +192,70 @@ Future<bool> checkUsernameExists(String username) async{
             SnackBar(content: Text("This username is not available. Please try again."),
             ),
           );
-          return null; //Stop registration if the username alreadey exists/is taken
+          return null; // Stop registration if the username is already taken
         }
 
-      //Creates user account with Firebase
+        // Create user account with Firebase
         UserCredential userCredential = await FirebaseAuth.instance
             .createUserWithEmailAndPassword(
           email: _emailController.text,
           password: _passwordController.text,
         );
 
-
-        // Store the user information in Firestore
-        await FirebaseFirestore.instance
-            .collection('users')
-            .doc(userCredential.user!.uid)
-            .set({
-          'email': _emailController.text,
-          'username': username,
-          'registrationStep': 1,  //Step 1 complete
-        });
-
+        // Initialize DatabaseService and store user information
+        DatabaseService databaseService = DatabaseService(uid: userCredential.user!.uid);
+        await databaseService.updateUserData(
+          username,
+          "", // Default empty profile picture
+          "Forfeit placeholder 1", // Default forfeits
+          "Forfeit placeholder 2",
+          "Forfeit placeholder 3",
+          0, // Initial rockDollars
+          [], // Empty spoolsMade list
+          [], // Empty spoolsToVerify list
+          [], // Empty previousOpponents list
+        );
 
         return userCredential;
-        //Handling FireBase Auth errors
       } on FirebaseAuthException catch (e) {
         if (e.code == 'weak-password') {
-          print('The password provided is too weak.');
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('The password provided is too weak.')),
-          );
-
-        } else if (e.code == 'email-already-in-use') {
-          print('The account already exists for that email.');
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('The account already exists for that email')),//to hrtr
+            SnackBar(content: Text('The password provided is too weak.')),
+          );
+        } else if (e.code == 'email-already-in-use') {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('The account already exists for that email')),
           );
         }
       } catch (e) {
-        print('An error occurred: $e');
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("An error occurred: $e")),
         );
       }
     }
-    }
-    return null;
   }
+  return null;
+}
 
 
-  //Check whether user is logged in
-  Future<void> _checkRegistrationState() async{
+
+  //Check whether user is logged in. Updated to use databasesevice
+Future<void> _checkRegistrationState() async {
   try {
     final user = FirebaseAuth.instance.currentUser;
-    if (user == null)
-      return;
-    
-      DocumentSnapshot userDoc = await FirebaseFirestore.instance
-      .collection('users')
-      .doc(user.uid)
-      .get();
+    if (user == null) return;
 
+    // Use DatabaseService to fetch user data
+    DatabaseService databaseService = DatabaseService(uid: user.uid);
+    DocumentSnapshot userDoc = await databaseService.playerProfiles.doc(user.uid).get();
 
-    if(userDoc.exists && userDoc.data() != null) {
+    if (userDoc.exists && userDoc.data() != null) {
       Map<String, dynamic> userData = userDoc.data() as Map<String, dynamic>;
       if (userData.containsKey('registrationStep')) {
         int? step = userData['registrationStep'] as int?;
         final int totalPages = 2;
 
-        if(step != null && step >= 1 && step < totalPages) {
+        if (step != null && step >= 1 && step < totalPages) {
           setState(() {
             _currentPageIndex = step;
           });
@@ -261,44 +269,55 @@ Future<bool> checkUsernameExists(String username) async{
 }
 
 
-//Navigate to next page and sign-up
-  void _nextPage() async {
-    if (_isPageChangeInProgress) return;
-    _isPageChangeInProgress = true;
 
-    try {
-      if (_currentPageIndex == 2) {
-          if (_forfeit1.isEmpty || _forfeit2.isEmpty || _forfeit3.isEmpty) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Please enter all 3 forfeits to proceed')),
-            );
-            _isPageChangeInProgress = false;
-            return;
-          }
-           if (!_isConfirmed) {
-            await _showForfeitRules();
-            _isPageChangeInProgress = false;
-            return;
-        }
-         await _saveForfeits(_forfeit1, _forfeit2, _forfeit3);
-         return;
-        }
-      switch (_currentPageIndex) {
-        case 0:
-         UserCredential? userCredential = await _signUp();
-         if (userCredential != null) {
-          await FirebaseFirestore.instance
-            .collection('users')
-            .doc(userCredential.user!.uid)
-            .update({'registrationStep': 1});
+//Navigate to next page and sign-up. Updated to use databaseservice
+void _nextPage() async {
+  if (_isPageChangeInProgress) return;
+  _isPageChangeInProgress = true;
+
+  try {
+    if (_currentPageIndex == 2) {
+      if (_forfeit1.isEmpty || _forfeit2.isEmpty || _forfeit3.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Please enter all 3 forfeits to proceed')),
+        );
+        _isPageChangeInProgress = false;
+        return;
+      }
+
+      if (!_isConfirmed) {
+        await _showForfeitRules();
+        _isPageChangeInProgress = false;
+        return;
+      }
+
+      // Save forfeits using the DatabaseService
+      await _saveForfeits(_forfeit1, _forfeit2, _forfeit3);
+      return;
+    }
+
+    switch (_currentPageIndex) {
+      case 0:
+        UserCredential? userCredential = await _signUp();
+        if (userCredential != null) {
+          DatabaseService databaseService = DatabaseService(uid: userCredential.user!.uid);
+          await databaseService.updateUserData(
+            _usernameController.text,
+            "", // Default profile picture
+            "Forfeit placeholder 1",
+            "Forfeit placeholder 2",
+            "Forfeit placeholder 3",
+            0, // Initial rockDollars
+            [], // Empty spoolsMade
+            [], // Empty spoolsToVerify
+            [], // Empty previousOpponents
+          );
           _currentPageIndex++;
-         }
-         break;
+        }
+        break;
 
-
-         case 1:
-         if (_profilePicture != null) {
-         
+      case 1:
+        if (_profilePicture != null) {
           bool success = await _uploadPictureToFirebase(_profilePicture!);
           if (!success) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -306,33 +325,41 @@ Future<bool> checkUsernameExists(String username) async{
             );
             return;
           }
-         }
-          _currentPageIndex++;
-          break;
-        
-  
-         case 2:
-          String userId = FirebaseAuth.instance.currentUser!.uid;
-          await FirebaseFirestore.instance
-            .collection('users')
-            .doc(userId)
-            .update({
-              'registrationComplete': true,
-              'registrationStep': 3,
-            });
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
+        }
+        _currentPageIndex++;
+        break;
+
+      case 2:
+        final user = FirebaseAuth.instance.currentUser;
+        if (user != null) {
+          DatabaseService databaseService = DatabaseService(uid: user.uid);
+          await databaseService.updateUserData(
+            _usernameController.text, // Use username
+            _profilePicture != null ? _profilePicture!.path : "", // Profile picture
+            _forfeit1,
+            _forfeit2,
+            _forfeit3,
+            0, // rockDollars remain unchanged
+            [], // spoolsMade
+            [], // spoolsToVerify
+            [], // previousOpponents
+          );
+        }
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
             builder: (context) => const Screen5(),
-            ),
-      );
-      break;
+          ),
+        );
+        break;
     }
+
     _pageViewController.jumpToPage(_currentPageIndex);
-    } finally {
+  } finally {
     _isPageChangeInProgress = false;
   }
-  }
+}
+
 
 
 //Navigating to previous registration step
@@ -360,31 +387,38 @@ Future<bool> checkUsernameExists(String username) async{
 
 
 
-  //Saving forfeits to Firebase
-  Future<void> _saveForfeits(String forfeit1, String forfeit2, String forfeit3) async {
-    try {
-      final user = FirebaseAuth.instance.currentUser;
-      if (user != null) {
-        await FirebaseFirestore.instance.collection('users').doc(user.uid).update({
-          'forfeit1': forfeit1,
-          'forfeit2': forfeit2,
-          'forfeit3': forfeit3,
-          'registrationStep': 3,
-        });
-        print('Forfeits saved successfully.');
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const Screen5(),
-            ),
-          );
-       };
-      } catch (e) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error saving forfeits: $e')),
-        );
+  //Saving forfeits to Firebase. Updated to use databaseservice to handle firestore updates
+Future<void> _saveForfeits(String forfeit1, String forfeit2, String forfeit3) async {
+  try {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null) {
+      DatabaseService databaseService = DatabaseService(uid: user.uid);
+      await databaseService.updateUserData(
+        _usernameController.text, // Presume username is already stored
+        _profilePicture != null ? _profilePicture!.path : "", // Profile picture or default
+        forfeit1,
+        forfeit2,
+        forfeit3,
+        0, // Keep rockDollars unchanged
+        [], // Empty spoolsMade list
+        [], // Empty spoolsToVerify list
+        [], // Empty previousOpponents list
+      );
+      print('Forfeits saved successfully.');
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const Screen5(),
+        ),
+      );
     }
+  } catch (e) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Error saving forfeits: $e')),
+    );
   }
+}
+
 
 
 
@@ -404,108 +438,119 @@ Future<bool> checkUsernameExists(String username) async{
 
 
 
-//Forfeit rules pop-up dialogue 
-  Future<void> _showForfeitRules() async {
-      await showDialog(
-        context: context,
-        builder: (context) {
-         return AlertDialog(
-          title: const Text('Forefit Rules'),
-          content: const Text(
-            'Please confirm that your forfeits do no involve:\n\n\u2022 Extortion\n\u2022 Nudity'
-            '\n\u2022 Risk to life\n\u2022Or any other dangerous, reckless or illegal behaviour',
-            ),
-            actions: [
-              TextButton(
-                child: const Text('Back'),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  },
-              ),
-              TextButton(
-                child: const Text('Confirm'),
-                onPressed: () async {
-                  Navigator.of(context).pop();
-                   if (_forfeit1.isEmpty || _forfeit2.isEmpty || _forfeit3.isEmpty) {
-                   ScaffoldMessenger.of(context).showSnackBar(
-                   const SnackBar(content: Text('Please enter all 3 forfeits to proceed.')),
+//Forfeit rules pop-up dialogue. Updated to include refactored _saveForfeits method
+ Future<void> _showForfeitRules() async {
+  await showDialog(
+    context: _storedContext, // Use stored context
+    builder: (context) {
+      return AlertDialog(
+        title: const Text('Forfeit Rules'),
+        content: const Text(
+          'Please confirm that your forfeits do not involve:\n\n'
+          '\u2022 Extortion\n\u2022 Nudity\n\u2022 Risk to life\n'
+          '\u2022 Any other dangerous, reckless, or illegal behavior',
+        ),
+        actions: [
+          TextButton(
+            child: const Text('Back'),
+            onPressed: () {
+              Navigator.of(_storedContext).pop(); // Use stored context
+            },
+          ),
+          TextButton(
+            child: const Text('Confirm'),
+            onPressed: () async {
+              Navigator.of(_storedContext).pop(); // Use stored context
+              if (_forfeit1.isEmpty || _forfeit2.isEmpty || _forfeit3.isEmpty) {
+                ScaffoldMessenger.of(_storedContext).showSnackBar(
+                  const SnackBar(content: Text('Please enter all 3 forfeits to proceed.')),
                 );
-                return; 
+                return;
               }
               setState(() {
                 _isConfirmed = true;
                 print("Pop-up confirmed and state updated.");
               });
-              await _saveForfeits(_forfeit1, _forfeit2, _forfeit3); 
+              await _saveForfeits(_forfeit1, _forfeit2, _forfeit3);
               Navigator.pushReplacement(
-                context,
+                _storedContext, // Use stored context
                 MaterialPageRoute(
                   builder: (context) => const Screen5(),
-                  ),
+                ),
               );
             },
-          )
+          ),
         ],
       );
     },
   );
 }
+
+
               
-   //Upload to Firebase
-     Future<bool> _uploadPictureToFirebase(File image) async {
-      try {
-        setState(() {
-          _uploading = true;
-        });
+   //Upload to Firebase. Updated to use databaseservice
+ Future<bool> _uploadPictureToFirebase(File image) async {
+  try {
+    setState(() {
+      _uploading = true;
+    });
 
-        final user = FirebaseAuth.instance.currentUser;
-        if(user == null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('User is not authenticated. Please log in')),
-          );
-          return false;
-        }
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('User is not authenticated. Please log in')),
+      );
+      return false;
+    }
 
-          final String userId = user.uid;
-          //Unique filename
-          final String fileName = 'profilePicture_${DateTime.now().millisecondsSinceEpoch}.${path.extension(image.path)}';
-          //Reference to Firebase
-          final storageRef= FirebaseStorage.instance.ref().child('profiletest/$userId/$fileName');
+    final String userId = user.uid;
+    // Unique filename
+    final String fileName =
+        'profilePicture_${DateTime.now().millisecondsSinceEpoch}.${path.extension(image.path)}';
+    // Reference to Firebase Storage
+    final storageRef = FirebaseStorage.instance.ref().child('profiletest/$userId/$fileName');
 
-          //Upload to Firebase
-          final UploadTask uploadTask = storageRef.putFile(image);
-          final TaskSnapshot snapshot = await uploadTask.catchError((error) {
-            print('Upload error: $error');
-            throw error;
-          });
+    // Upload to Firebase Storage
+    final UploadTask uploadTask = storageRef.putFile(image);
+    final TaskSnapshot snapshot = await uploadTask.catchError((error) {
+      print('Upload error: $error');
+      throw error;
+    });
 
-          //Get download url of uploaded file
-          final String downloadUrl = await snapshot.ref.getDownloadURL();
+    // Get download URL of the uploaded file
+    final String downloadUrl = await snapshot.ref.getDownloadURL();
 
+    // Update Firestore with the profile picture URL
+    DatabaseService databaseService = DatabaseService(uid: user.uid);
+    await databaseService.updateUserData(
+      _usernameController.text,
+      downloadUrl, // Set the profile picture URL
+      _forfeit1,
+      _forfeit2,
+      _forfeit3,
+      0, // rockDollars remain unchanged
+      [], // Empty spoolsMade list
+      [], // Empty spoolsToVerify list
+      [], // Empty previousOpponents list
+    );
 
-          await FirebaseFirestore.instance.collection('users').doc(user.uid).update({
-            'profileTestUrl': downloadUrl,
-            'registrationStep': 2,
-          });
+    setState(() {
+      _uploading = false;
+    });
 
+    return true;
+  } catch (e) {
+    print('Error uploading profile picture: $e');
+    ScaffoldMessenger.of(_storedContext).showSnackBar(
+      SnackBar(content: Text('Failed to upload profile picture.')),
+    );
+    setState(() {
+      _uploading = false;
+    });
+    return false;
+  }
+}
 
-        setState(() {
-          _uploading = false;
-        });
-
-          return true;
-        } catch (e) {
-          print('Error uploading profile picture: $e');
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Failed to upload profile picture. Error: $e')),
-        );
-          setState(() {
-            _uploading = false;
-          });
-          return false;
-        }
-     }
-     
 
  
   @override
