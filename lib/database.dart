@@ -15,10 +15,12 @@ class DatabaseService{
     String forfeit1,
     String forfeit2,
     String forfeit3,
+    String lastOpponent,
     int rockDollars,
     List<String> spoolsMade,
     List <String> spoolsToVerify,
-    List <String> previousOpponents
+    List <String> previousOpponents,
+    List <String> comments 
     )  async {
         return await playerProfiles.doc(uid).set({
           'username' : username,
@@ -26,12 +28,19 @@ class DatabaseService{
           'forfeit1' : forfeit1,
           'forfeit2' : forfeit2,
           'forfeit3' : forfeit3,
+          'lastOpponent' : lastOpponent,
           'rockDollars' : rockDollars,
           'spoolsMade' : spoolsMade,
           'spoolsToVerify' : spoolsToVerify,
-          'previousOpponents' : previousOpponents
+          'previousOpponents' : previousOpponents,
+          'comments' : comments
 
         });
+    }
+
+    // get player profile stream
+    Stream<QuerySnapshot> get profiles {
+      return playerProfiles.snapshots();
     }
 
 

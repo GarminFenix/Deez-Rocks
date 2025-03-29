@@ -72,8 +72,8 @@ class _Screen4State extends State<Screen4> {
 
             // Sign in anonymously button
             Positioned(
-              top: 440.h,
-              left: 100.w,
+              top: 400.h,
+              left: 110.w,
               child: ElevatedButton(
                 onPressed: () async {
                   print('login button pressed');
@@ -95,97 +95,122 @@ class _Screen4State extends State<Screen4> {
               ),
             ),
 
-                      // Updated Sign-In Form
+
+        // updated sign in form
               Positioned(
-                top: 180.0.h,
-                left: 100.0.w,
+                top: 210.0.h,
+                left: 45.0.w,
                 child: SingleChildScrollView(
                   child: Container(
-                    width: 250.0.w,
+                    width: 330.w, 
                     child: Form(
                       key: _formKey,
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
-                          // Email Field Label
-                          Text(
-                            "Email",
-                            style: TextStyle(
-                              fontSize: 16.sp,
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
+                          // Email Input Container
+                          Container(
+                            width: 330.w,
+                            height: 50.h,
+                            padding: EdgeInsets.all(16.w), 
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(30.r), 
+                              color: const Color.fromARGB(60, 82, 170, 214), 
+                              border: Border.all(
+                                color: Colors.white,
+                              ),
+                            ),
+                            child: TextFormField(
+                              textAlign: TextAlign.center,
+                              decoration: InputDecoration(
+                                label: Center(
+                                  child: Text(
+                                    'Email',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16.sp, 
+                                    ),
+                                  ),
+                                ),
+                                border: InputBorder.none, 
+                              ),
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'Please enter your email';
+                                }
+                                return null;
+                              },
+                              onChanged: (val) {
+                                setState(() {
+                                  email = val;
+                                });
+                              },
                             ),
                           ),
-                          SizedBox(height: 10.0.h),
+                          SizedBox(height: 40.h),
 
-                          // Email Input
-                          TextFormField(
-                            validator: (val) =>
-                                (val == null || val.isEmpty) ? 'Enter an email' : null,
-                            decoration: InputDecoration(
-                              hintText: 'Enter email',
-                              border: OutlineInputBorder(),
-                              filled: true,
-                              fillColor: Colors.white.withOpacity(0.9),
+                          // Password Input Container
+                          Container(
+                            width: 330.w,
+                            height: 50.h,
+                            padding: EdgeInsets.all(16.w),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(30.r), 
+                              color: const Color.fromARGB(60, 82, 170, 214), 
+                              border: Border.all(
+                                color: Colors.white,
+                              ),
                             ),
-                            onChanged: (val) {
-                              setState(() {
-                                email = val;
-                              });
-                            },
+                            child: TextFormField(
+                              textAlign: TextAlign.center,
+                              decoration: InputDecoration(
+                                label: Center(
+                                  child: Text(
+                                    'Password',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16.sp, 
+                                    ),
+                                  ),
+                                ),
+                                border: InputBorder.none, 
+                              ),
+                              obscureText: true, // Hides the password text
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'Please enter your password';
+                                } else if (value.length < 6) {
+                                  return 'Password must be 6+ characters long';
+                                }
+                                return null;
+                              },
+                              onChanged: (val) {
+                                setState(() {
+                                  password = val;
+                                });
+                              },
+                            ),
                           ),
-                          SizedBox(height: 20.0.h),
+                          SizedBox(height: 10.h),
 
-                          // Password Field Label
-                          Text(
-                            "Password",
-                            style: TextStyle(
-                              fontSize: 16.sp,
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
+                          // Error Message
+                          if (error.isNotEmpty)
+                            Text(
+                              error,
+                              style: TextStyle(
+                                color: Colors.red,
+                                fontSize: 14.sp, // Adjusting font size
+                              ),
                             ),
-                          ),
-                          SizedBox(height: 10.0.h),
-
-                          // Password Input
-                          TextFormField(
-                            validator: (val) {
-                              if (val == null || val.isEmpty) {
-                                return 'Enter a password';
-                              } else if (val.length < 6) {
-                                return 'Enter a password that is 6+ chars long';
-                              }
-                              return null;
-                            },
-                            obscureText: true,
-                            decoration: InputDecoration(
-                              hintText: 'Enter password',
-                              border: OutlineInputBorder(),
-                              filled: true,
-                              fillColor: Colors.white.withOpacity(0.9),
-                            ),
-                            onChanged: (val) {
-                              setState(() {
-                                password = val;
-                              });
-                            },
-                          ),
-                          SizedBox(height: 10.0.h),
-
-                          // Error Message Display
-                          Text(
-                            error,
-                            style: TextStyle(
-                              color: Colors.red,
-                              fontSize: 14.sp,
-                            ),
-                          ),
                         ],
                       ),
                     ),
                   ),
                 ),
               ),
+
 
 
             // Back boulder, text, and link

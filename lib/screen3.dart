@@ -210,10 +210,12 @@ Future<UserCredential?> _signUp() async {
           "Forfeit placeholder 1", // Default forfeits
           "Forfeit placeholder 2",
           "Forfeit placeholder 3",
-          0, // Initial rockDollars
-          [], // Empty spoolsMade list
-          [], // Empty spoolsToVerify list
-          [], // Empty previousOpponents list
+          "last opponent placeholder",
+          0, //  rockDollars
+          [], // spoolsMade 
+          [], // spoolsToVerify 
+          [], // previousOpponents 
+          [], // comments
         );
 
         return userCredential;
@@ -276,28 +278,8 @@ void _nextPage() async {
   _isPageChangeInProgress = true;
 
   try {
-    if (_currentPageIndex == 2) {
-      if (_forfeit1.isEmpty || _forfeit2.isEmpty || _forfeit3.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Please enter all 3 forfeits to proceed')),
-        );
-        _isPageChangeInProgress = false;
-        return;
-      }
-
-      if (!_isConfirmed) {
-        await _showForfeitRules();
-        _isPageChangeInProgress = false;
-        return;
-      }
-
-      // Save forfeits using the DatabaseService
-      await _saveForfeits(_forfeit1, _forfeit2, _forfeit3);
-      return;
-    }
-
     switch (_currentPageIndex) {
-      case 0:
+      case 0: // Register User
         UserCredential? userCredential = await _signUp();
         if (userCredential != null) {
           DatabaseService databaseService = DatabaseService(uid: userCredential.user!.uid);
@@ -307,21 +289,20 @@ void _nextPage() async {
             "Forfeit placeholder 1",
             "Forfeit placeholder 2",
             "Forfeit placeholder 3",
-            0, // Initial rockDollars
-            [], // Empty spoolsMade
-            [], // Empty spoolsToVerify
-            [], // Empty previousOpponents
+            "last opponent placeholder",
+            0,
+            [], [], [], [],
           );
           _currentPageIndex++;
         }
         break;
 
-      case 1:
+      case 1: // Upload Profile Picture
         if (_profilePicture != null) {
           bool success = await _uploadPictureToFirebase(_profilePicture!);
           if (!success) {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Failed to upload profile picture. Please try again.')),
+              const SnackBar(content: Text('Failed to upload profile picture. Please try again.')),
             );
             return;
           }
@@ -329,22 +310,23 @@ void _nextPage() async {
         _currentPageIndex++;
         break;
 
-      case 2:
-        final user = FirebaseAuth.instance.currentUser;
-        if (user != null) {
-          DatabaseService databaseService = DatabaseService(uid: user.uid);
-          await databaseService.updateUserData(
-            _usernameController.text, // Use username
-            _profilePicture != null ? _profilePicture!.path : "", // Profile picture
-            _forfeit1,
-            _forfeit2,
-            _forfeit3,
-            0, // rockDollars remain unchanged
-            [], // spoolsMade
-            [], // spoolsToVerify
-            [], // previousOpponents
+      case 2: // Save Forfeits
+        if (_forfeit1.isEmpty || _forfeit2.isEmpty || _forfeit3.isEmpty) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Please enter all 3 forfeits to proceed')),
           );
+          _isPageChangeInProgress = false;
+          return;
         }
+
+        if (!_isConfirmed) {
+          await _showForfeitRules();
+          _isPageChangeInProgress = false;
+          return;
+        }
+
+        await _saveForfeits(_forfeit1, _forfeit2, _forfeit3);
+
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
@@ -359,6 +341,7 @@ void _nextPage() async {
     _isPageChangeInProgress = false;
   }
 }
+
 
 
 
@@ -392,18 +375,34 @@ Future<void> _saveForfeits(String forfeit1, String forfeit2, String forfeit3) as
   try {
     final user = FirebaseAuth.instance.currentUser;
     if (user != null) {
+      // Fetch the user's Firestore document
+      final DocumentSnapshot userDoc = await FirebaseFirestore.instance
+          .collection('player profiles')
+          .doc(user.uid)
+          .get();
+
+      // Properly cast the `data()` method result to `Map<String, dynamic>`
+      final Map<String, dynamic>? userData = userDoc.data() as Map<String, dynamic>?;
+
+      // Extract the profilePicture URL from the Firestore document
+      final String? profilePictureUrl = userData?['profilePicture'];
+
+      // Update Firestore with the profilePicture URL and forfeits
       DatabaseService databaseService = DatabaseService(uid: user.uid);
       await databaseService.updateUserData(
-        _usernameController.text, // Presume username is already stored
-        _profilePicture != null ? _profilePicture!.path : "", // Profile picture or default
+        _usernameController.text, // Use existing username
+        profilePictureUrl ?? "", // Use the correct Firebase Storage URL or default
         forfeit1,
         forfeit2,
         forfeit3,
-        0, // Keep rockDollars unchanged
-        [], // Empty spoolsMade list
-        [], // Empty spoolsToVerify list
-        [], // Empty previousOpponents list
+        "last opponent placeholder",
+        0, // rockDollars
+        [], // Placeholder for spoolsMade
+        [], 
+        [], 
+        [],
       );
+
       print('Forfeits saved successfully.');
       Navigator.pushReplacement(
         context,
@@ -418,6 +417,7 @@ Future<void> _saveForfeits(String forfeit1, String forfeit2, String forfeit3) as
     );
   }
 }
+
 
 
 
@@ -489,60 +489,62 @@ Future<void> _saveForfeits(String forfeit1, String forfeit2, String forfeit3) as
 
               
    //Upload to Firebase. Updated to use databaseservice
- Future<bool> _uploadPictureToFirebase(File image) async {
+Future<bool> _uploadPictureToFirebase(File image) async {
   try {
     setState(() {
-      _uploading = true;
+      _uploading = true; // Show uploading indicator
     });
 
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('User is not authenticated. Please log in')),
+        const SnackBar(content: Text('User is not authenticated. Please log in.')),
       );
       return false;
     }
 
+    // Generate unique filename for the image
     final String userId = user.uid;
-    // Unique filename
     final String fileName =
-        'profilePicture_${DateTime.now().millisecondsSinceEpoch}.${path.extension(image.path)}';
-    // Reference to Firebase Storage
-    final storageRef = FirebaseStorage.instance.ref().child('profiletest/$userId/$fileName');
+        'profilePicture_${DateTime.now().millisecondsSinceEpoch}${path.extension(image.path)}';
 
-    // Upload to Firebase Storage
-    final UploadTask uploadTask = storageRef.putFile(image);
-    final TaskSnapshot snapshot = await uploadTask.catchError((error) {
-      print('Upload error: $error');
-      throw error;
-    });
+    // Upload file to Firebase Storage
+    final storageRef = FirebaseStorage.instance.ref('profilePictures/$userId/$fileName');
+    final uploadTask = storageRef.putFile(image);
+    final snapshot = await uploadTask;
 
-    // Get download URL of the uploaded file
+    // Retrieve the public Firebase URL
     final String downloadUrl = await snapshot.ref.getDownloadURL();
+    print('Download URL: $downloadUrl'); // Debugging: Verify this URL
 
-    // Update Firestore with the profile picture URL
-    DatabaseService databaseService = DatabaseService(uid: user.uid);
+    // Update Firestore with the download URL
+    final DatabaseService databaseService = DatabaseService(uid: user.uid);
     await databaseService.updateUserData(
-      _usernameController.text,
-      downloadUrl, // Set the profile picture URL
+      _usernameController.text, 
+      downloadUrl, // Save the public Firebase URL
       _forfeit1,
       _forfeit2,
       _forfeit3,
-      0, // rockDollars remain unchanged
-      [], // Empty spoolsMade list
-      [], // Empty spoolsToVerify list
-      [], // Empty previousOpponents list
+      "LastOpponentPlaceholder",
+      0,
+      [],
+      [],
+      [],
+      [],
     );
 
     setState(() {
-      _uploading = false;
+      _uploading = false; // Stop uploading indicator
     });
 
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Profile picture uploaded successfully!')),
+    );
     return true;
   } catch (e) {
-    print('Error uploading profile picture: $e');
-    ScaffoldMessenger.of(_storedContext).showSnackBar(
-      SnackBar(content: Text('Failed to upload profile picture.')),
+    print('Error uploading picture: $e');
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Failed to upload profile picture.')),
     );
     setState(() {
       _uploading = false;
@@ -550,6 +552,8 @@ Future<void> _saveForfeits(String forfeit1, String forfeit2, String forfeit3) as
     return false;
   }
 }
+
+
 
 
  
@@ -851,175 +855,123 @@ Future<void> _saveForfeits(String forfeit1, String forfeit2, String forfeit3) as
     
 
 
- class UploadProfilePicture extends StatefulWidget {
+class UploadProfilePicture extends StatefulWidget {
   const UploadProfilePicture({super.key, required this.onImagePicked});
   final Function(File) onImagePicked;
-  
-  
-
 
   @override
   _UploadProfilePictureState createState() => _UploadProfilePictureState();
- }
+}
 
-  class _UploadProfilePictureState extends State<UploadProfilePicture> {
-     File? _image;
-     //String? _downloadUrl;
-     final ImagePicker _picker = ImagePicker();
+class _UploadProfilePictureState extends State<UploadProfilePicture> {
+  final ImagePicker _picker = ImagePicker();
 
-
-
-    @override
-    void initState() {
-      super.initState();
-  
-    }
-
-
-  
-@override
-    void dispose() {
-      super.dispose();
-    }
-
-  //Requesting camera permissions to take picture
+  // Requesting camera/gallery permissions
   Future<bool> _requestPermission(Permission permission) async {
     final status = await permission.request();
-
-
     if (status.isGranted) {
-      return true; // Proceed with camera initialization
+      return true;
     } else if (status.isDenied) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Permission is required.')),
       );
     } else if (status.isPermanentlyDenied) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enable permission from settings')),
+        const SnackBar(content: Text('Please enable permission from settings.')),
       );
       await openAppSettings();
     }
     return false;
-}
+  }
 
-    //Choosing a profile picture
-     Future<void> uploadProfilePicture(ImageSource source) async {
-      try {
-        if (source == ImageSource.camera) {
-          final permissionGranted = await _requestPermission(Permission.camera);
-          if (!permissionGranted) return;
+  // Choosing a profile picture (from camera or gallery)
+  Future<void> uploadProfilePicture(ImageSource source) async {
+    try {
+      final Permission permission =
+          source == ImageSource.camera ? Permission.camera : Permission.storage;
+      final permissionGranted = await _requestPermission(permission);
+      if (!permissionGranted) return;
 
-            final XFile? chosenPicture = await _picker.pickImage(source: source);
+      // Pick the image
+      final XFile? chosenPicture = await _picker.pickImage(source: source);
+      if (chosenPicture != null) {
+        final File imageFile = File(chosenPicture.path);
 
-            if (chosenPicture != null) {
-            setState(() {
-              _image = File(chosenPicture.path);
-            });
-          widget.onImagePicked(_image!);
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Profile picture uploaded successfully!')),
-         );
-        }
-        } else if (source == ImageSource.gallery) {
-          final permissionGranted = await _requestPermission(Permission.storage);
-          if (!permissionGranted) return;
+        // Pass the image to the parent widget
+        widget.onImagePicked(imageFile);
+      }
+    } catch (e) {
+      print('Error picking profile picture: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Failed to pick profile picture.')),
+      );
+    }
+  }
 
-          final XFile? chosenPicture = await _picker.pickImage(source: source);
-          if (chosenPicture != null) {
-            setState(() {
-              _image = File(chosenPicture.path);
-            });
-            widget.onImagePicked(_image!);
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Profile picture uploaded successfully!')),
-            );
-           }
-          }
-        } catch (e) {
-            print('Error picking profile picture: $e');
-       }
-   }
- 
-  
-
-    
-    @override
-    Widget build(BuildContext context) {
-      return Stack(
-        children: [
-          Align(
-            alignment: Alignment(0.0, -0.7),
-             child: const Text(
-              "   Upload your\n profile picture",
-              style: TextStyle(
-                fontFamily: "KyivTypeTitling",
-                color: Color.fromARGB(255, 255, 255, 255),
-                fontSize: 32,
-                fontWeight: FontWeight.w500,
-             ),
-           ),
-          ),
-
-        
-          /*if (_downloadUrl != null)
-           Align(
-            alignment: Alignment(0.0, 0.7),
-            child: Image.network(
-             _downloadUrl!, // Display the image if the download URL is set
-             height: 150,
-             width: 150,
-              fit: BoxFit.cover,
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        Align(
+          alignment: Alignment(0.0, -0.7),
+          child: const Text(
+            "   Upload your\n profile picture",
+            style: TextStyle(
+              fontFamily: "KyivTypeTitling",
+              color: Color.fromARGB(255, 255, 255, 255),
+              fontSize: 32,
+              fontWeight: FontWeight.w500,
             ),
-           ),*/
-
-        
-
+          ),
+        ),
         Align(
           alignment: Alignment.center,
           child: Container(
             width: 305.w,
-            height: 67.h, 
+            height: 67.h,
             padding: const EdgeInsets.symmetric(horizontal: 7),
             decoration: BoxDecoration(
               color: const Color.fromARGB(217, 200, 200, 195),
-              borderRadius: BorderRadius.circular(15)),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    margin: const EdgeInsets.symmetric(vertical: 5),
-                    width: 233.w,
-                    height: 40.h,
-                    decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(15),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  margin: const EdgeInsets.symmetric(vertical: 5),
+                  width: 233.w,
+                  height: 40.h,
+                  decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(15)),
-                child: Row(
-                  children: [
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: Row(
+                    children: [
                       IconButton(
                         icon: const Icon(Icons.search),
                         onPressed: () async {
-                          uploadProfilePicture(ImageSource.gallery);
-                     }
-                    )
-                  ],
-                )
-              ),
-
+                          await uploadProfilePicture(ImageSource.gallery);
+                        },
+                      )
+                    ],
+                  ),
+                ),
                 IconButton(
                   icon: const Icon(Icons.upload),
                   onPressed: () async {
                     await uploadProfilePicture(ImageSource.camera);
-                    }
-                  ),
-                 ]
-               )
-             )
-           )
-        ]
-      );
-    }
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
   }
+}
+
   
 
 
