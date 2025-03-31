@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'screen6a.dart';
 import 'screen5.dart';
@@ -444,12 +445,22 @@ Widget commentChild(List<Map<String, String>> data) {
                   left: 50.w,
                   child: GestureDetector(
                     onTap: () {
-                      _controller?.pause();                   // pauses video when home pressed
+                      _controller?.pause(); 
+                      
+                      final user = FirebaseAuth.instance.currentUser;  
+                      if(user != null) {                // pauses video when home pressed
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => const Screen5()), // Ensure it navigates back to home screen
+                        MaterialPageRoute(builder: (context) => Screen5(uid: user.uid),
+                        ), // Ensure it navigates back to home screen
                       );
-                    },
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                         const SnackBar(
+                          content: Text('Error: No authenticated user found.')),
+                      );
+                    }
+                   },
                     child: Text(
                       "Home",
                       style: TextStyle(

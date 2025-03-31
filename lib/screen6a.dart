@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'screen5.dart';
@@ -201,11 +202,18 @@ class _Screen6aState extends State<Screen6a> {
                   top: 75.h,
                   left: 65.w,
                   child: GestureDetector(
-                    onTap: () {
+                    onTap: () async {
+                      final user = FirebaseAuth.instance.currentUser;
+                      if (user != null) {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => const Screen5()),
+                        MaterialPageRoute(builder: (context) => Screen5(uid: user.uid)),
                       );
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('Error: No authenticated user found.')),
+                      );
+                     }
                     },
                     child: Text(
                       "Cancel",

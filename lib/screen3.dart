@@ -323,7 +323,7 @@ Future<bool> checkUsernameExists(String username) async{
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(
-            builder: (context) => const Screen5(),
+            builder: (context) => Screen5(uid: userId),
             ),
       );
       break;
@@ -363,6 +363,7 @@ Future<bool> checkUsernameExists(String username) async{
   //Saving forfeits to Firebase
   Future<void> _saveForfeits(String forfeit1, String forfeit2, String forfeit3) async {
     try {
+      print('Saving forfeits: $forfeit1, $forfeit2, $forfeit3');
       final user = FirebaseAuth.instance.currentUser;
       if (user != null) {
         await FirebaseFirestore.instance.collection('users').doc(user.uid).update({
@@ -375,7 +376,7 @@ Future<bool> checkUsernameExists(String username) async{
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => const Screen5(),
+            builder: (context) => Screen5(uid: user.uid),
             ),
           );
        };
@@ -436,13 +437,28 @@ Future<bool> checkUsernameExists(String username) async{
                 _isConfirmed = true;
                 print("Pop-up confirmed and state updated.");
               });
+
+            try {
               await _saveForfeits(_forfeit1, _forfeit2, _forfeit3); 
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const Screen5(),
-                  ),
-              );
+              final user = FirebaseAuth.instance.currentUser;
+           
+               if (user != null) {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => Screen5(uid: user.uid),
+                    ),
+                );
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Error: No authenticated user found.')),
+                  );
+              }
+            } catch (e) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('Error saving forfeits: $e')),
+                );
+              }
             },
           )
         ],
@@ -458,6 +474,7 @@ Future<bool> checkUsernameExists(String username) async{
           _uploading = true;
         });
 
+        print('Uploading proile picture');
         final user = FirebaseAuth.instance.currentUser;
         if(user == null) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -470,7 +487,7 @@ Future<bool> checkUsernameExists(String username) async{
           //Unique filename
           final String fileName = 'profilePicture_${DateTime.now().millisecondsSinceEpoch}.${path.extension(image.path)}';
           //Reference to Firebase
-          final storageRef= FirebaseStorage.instance.ref().child('profiletest/$userId/$fileName');
+          final storageRef= FirebaseStorage.instance.ref().child('users/$userId/$fileName');
 
           //Upload to Firebase
           final UploadTask uploadTask = storageRef.putFile(image);
@@ -484,7 +501,7 @@ Future<bool> checkUsernameExists(String username) async{
 
 
           await FirebaseFirestore.instance.collection('users').doc(user.uid).update({
-            'profileTestUrl': downloadUrl,
+            'profilePictureUrl': downloadUrl,
             'registrationStep': 2,
           });
 

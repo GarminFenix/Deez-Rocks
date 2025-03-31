@@ -86,7 +86,8 @@ class _Screen4State extends State<Screen4> {
                     if (context.mounted) {
                       Navigator.pushReplacement(
                         context,
-                        MaterialPageRoute(builder: (context) => Screen5()),
+                        MaterialPageRoute(builder: (context) => Screen5(uid: result.uid),
+                        )
                       );
                     }
                   }
@@ -263,7 +264,7 @@ class _Screen4State extends State<Screen4> {
                           } else {
                             Navigator.pushReplacement(
                               context,
-                              MaterialPageRoute(builder: (context) => Screen5()),
+                              MaterialPageRoute(builder: (context) => Screen5(uid: result.uid)),
                             );
                           }
                         } else {

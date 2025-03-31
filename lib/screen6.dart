@@ -5,7 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart'; // Import flutter_s
 // screen 6 is the game play screen!!!
 
 class Screen6 extends StatelessWidget {
-  const Screen6({super.key});
+  final String opponentId;
+  const Screen6({required this.opponentId});
 
   //add icon list imagicons here
 
