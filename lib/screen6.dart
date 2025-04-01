@@ -1,6 +1,7 @@
 import 'package:deez_nuts_build_1/screen5.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart'; // Import flutter_screenutil
+import 'package:deez_nuts_build_1/screen6_loading.dart';
 
 // screen 6 is the game play screen!!!
 
@@ -73,6 +74,13 @@ class Screen6 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+int userScore = 0;
+
+int opponentScore = 0;
+
+int rockDollarTotal = 30;
+
     return Scaffold(
       backgroundColor: Color.fromRGBO(13, 169, 253, 1.0),
       body: Stack(children: [
@@ -110,17 +118,16 @@ class Screen6 extends StatelessWidget {
           ],
         ),
 
-        //TODO: rockdollar container show: rock dollar count,
-        //add a grey textbox background and connect the rock_dollar png,
-        //create the counter linking to the rock dollars/game result adjustments!!!!
+        //The rockdollar container with grey background, icon, and count amount.
+        //TODO: create the counter linking to the rock dollars/game result adjustments!!!!
         Container(
           alignment: Alignment.topLeft,
           width: 100.0.w,
           height: 45.0.h,
-          margin: EdgeInsets.all(20),
+          margin: EdgeInsets.all(20.w),
           decoration: BoxDecoration(
               color: const Color(0xFFA0A9B2),
-              borderRadius: BorderRadius.circular(15)),
+              borderRadius: BorderRadius.circular(15.r)),
           child: SizedBox(
             width: 100.0.w,
             height: 45.0.h,
@@ -137,7 +144,7 @@ class Screen6 extends StatelessWidget {
                     fit: BoxFit.contain,
                   ),
                   Text(
-                    '30',
+                    '$rockDollarTotal', //replace the '30' with '${'return amount'}',
                     //add the score counter function!!!
                     style: TextStyle(
                       fontFamily: 'KyivTypeTitling',
@@ -184,69 +191,26 @@ class Screen6 extends StatelessWidget {
                       children: [
                         //3,2,1 count down on opening of screen6.
 
-                        // Row(
-                        //   mainAxisAlignment: MainAxisAlignment.center,
-                        //   children: [
-                        //     Stack(
-                        //       alignment: Alignment.center,
-                        //       children: [
-                        //         CountRock(),
-                        //         Center(
-                        //           child: CountThree(),
-                        //         ),
-                        //       ],
-                        //     ),
-                        //   ],
-                        // ),
+                        // AnimatedSwitcher(
+                        //   duration: Duration(seconds: 3),
+                        //    child:  RockCountThree()
+                        // )
 
-                        // Row(
-                        //   mainAxisAlignment: MainAxisAlignment.center,
-                        //   children: [
-                        //     Stack(
-                        //       alignment: Alignment.center,
-                        //       children: [
-                        //         CountRock(),
-                        //         Center(
-                        //           child: CountTwo(),
-                        //         ),
-                        //       ],
-                        //     ),
-                        //   ],
-                        // ),
+                        //use to call the boulder background with the number 3 on it
+                        // RockCountThree(),
 
-                        // Row(
-                        //   mainAxisAlignment: MainAxisAlignment.center,
-                        //   children: [
-                        //     Stack(
-                        //       alignment: Alignment.center,
-                        //       children: [
-                        //         CountRock(),
-                        //         Center(
-                        //           child: CountOne(),
-                        //         ),
-                        //       ],
-                        //     ),
-                        //   ],
-                        // ),
+                        //use to call the boulder background with the number 2 on it
+                        // RockCountTwo(),
 
-                        // Row(
-                        //   mainAxisAlignment: MainAxisAlignment.center,
-                        //   children: [
-                        //     Stack(
-                        //       alignment: Alignment.center,
-                        //       children: [
-                        //         CountRock(),
-                        //         Center(
-                        //           child: CountGo(),
-                        //         ),
-                        //       ],
-                        //     ),
-                        //   ],
-                        // ),
+                        // use to call the boulder background with the number 1 on it
+                        // RockCountOne(),
 
-                        // then choose text appears.
+                        //use to call the boulder background with the word GO! on it
+                        // RockCountGo(),
 
-                        // Choose(),
+                        // use to have choose text appears.
+
+                        Choose(),
 
                         //if user and opponent select a game object,
                         //create loop to assess the outcome and return below approriate game object set.
@@ -340,7 +304,7 @@ class Screen6 extends StatelessWidget {
 
                         // Draw(),
 
-                        TieBreaker(),
+                        // TieBreaker(),
 
                         // use the above widgets to initalise the required response from the looped game result
                       ],
@@ -393,7 +357,118 @@ class Screen6 extends StatelessWidget {
             ],
           ),
         ),
+      
+      //delete later  just to get to screen6_loading page
+        GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const Screen6Loading()), 
+      );},),
+                      ///Delete this line and above button
       ]),
+    );
+  }
+}
+
+
+
+//find below the created widgets which have been called within the code above.
+
+
+//combines the rock image and the text go Widgets 
+class RockCountGo extends StatelessWidget {
+  const RockCountGo({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            CountRock(),
+            Center(
+              child: CountGo(),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class RockCountOne extends StatelessWidget {
+  const RockCountOne({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            CountRock(),
+            Center(
+              child: CountOne(),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class RockCountTwo extends StatelessWidget {
+  const RockCountTwo({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            CountRock(),
+            Center(
+              child: CountTwo(),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class RockCountThree extends StatelessWidget {
+  const RockCountThree({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            CountRock(),
+            Center(
+              child: CountThree(),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -570,33 +645,6 @@ class ChosenRock extends StatelessWidget {
   }
 }
 
-class TieBreaker extends StatelessWidget {
-  const TieBreaker({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      "Tie Breaker !",
-      style: TextStyle(
-        fontFamily: 'KyivTypeTitling',
-        color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 45.sp,
-        fontWeight: FontWeight.bold,
-        // drop shadow effect
-        shadows: [
-          Shadow(
-            offset: Offset(2.0.w, 2.0.h),
-            blurRadius: 3.0.sp,
-            color: Color.fromARGB(255, 0, 0, 0),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class GameFrame extends StatelessWidget {
   const GameFrame({
     super.key,
@@ -748,21 +796,35 @@ class Choose extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      "Choose !",
-      style: TextStyle(
-        fontFamily: 'KyivTypeTitling',
-        color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 55.sp,
-        fontWeight: FontWeight.bold,
-        // drop shadow effect
-        shadows: [
-          Shadow(
-            offset: Offset(2.0.w, 2.0.h),
-            blurRadius: 3.0.sp,
-            color: Color.fromARGB(255, 0, 0, 0),
+    return Padding(
+      padding: const EdgeInsets.only(top: 35.0),
+      child: Dialog(
+        backgroundColor: Color.fromRGBO(99, 177, 219, 1),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: SizedBox(
+            height: 190.0.h,
+            child: Center(
+              child: Text(
+                "Choose !",
+                style: TextStyle(
+                  fontFamily: 'KyivTypeTitling',
+                  color: const Color.fromARGB(255, 255, 255, 255),
+                  fontSize: 55.sp,
+                  fontWeight: FontWeight.bold,
+                  // drop shadow effect
+                  shadows: [
+                    Shadow(
+                      offset: Offset(2.0.w, 2.0.h),
+                      blurRadius: 3.0.sp,
+                      color: Color.fromARGB(255, 0, 0, 0),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -775,21 +837,35 @@ class Win extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      "Win !",
-      style: TextStyle(
-        fontFamily: 'KyivTypeTitling',
-        color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 55.sp,
-        fontWeight: FontWeight.bold,
-        // drop shadow effect
-        shadows: [
-          Shadow(
-            offset: Offset(2.0.w, 2.0.h),
-            blurRadius: 3.0.sp,
-            color: Color.fromARGB(255, 0, 0, 0),
+    return Padding(
+      padding: const EdgeInsets.only(top: 35.0),
+      child: Dialog(
+        backgroundColor: Color.fromRGBO(99, 177, 219, 1),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: SizedBox(
+            height: 190.0.h,
+            child: Center(
+              child: Text(
+                "Win !",
+                style: TextStyle(
+                  fontFamily: 'KyivTypeTitling',
+                  color: const Color.fromARGB(255, 255, 255, 255),
+                  fontSize: 55.sp,
+                  fontWeight: FontWeight.bold,
+                  // drop shadow effect
+                  shadows: [
+                    Shadow(
+                      offset: Offset(2.0.w, 2.0.h),
+                      blurRadius: 3.0.sp,
+                      color: Color.fromARGB(255, 0, 0, 0),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -802,21 +878,35 @@ class Lose extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      "Lose !",
-      style: TextStyle(
-        fontFamily: 'KyivTypeTitling',
-        color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 55.sp,
-        fontWeight: FontWeight.bold,
-        // drop shadow effect
-        shadows: [
-          Shadow(
-            offset: Offset(2.0.w, 2.0.h),
-            blurRadius: 3.0.sp,
-            color: Color.fromARGB(255, 0, 0, 0),
+    return Padding(
+      padding: const EdgeInsets.only(top: 35.0),
+      child: Dialog(
+        backgroundColor: Color.fromRGBO(99, 177, 219, 1),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: SizedBox(
+            height: 190.0.h,
+            child: Center(
+              child: Text(
+                "Lose !",
+                style: TextStyle(
+                  fontFamily: 'KyivTypeTitling',
+                  color: const Color.fromARGB(255, 255, 255, 255),
+                  fontSize: 55.sp,
+                  fontWeight: FontWeight.bold,
+                  // drop shadow effect
+                  shadows: [
+                    Shadow(
+                      offset: Offset(2.0.w, 2.0.h),
+                      blurRadius: 3.0.sp,
+                      color: Color.fromARGB(255, 0, 0, 0),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -829,27 +919,80 @@ class Draw extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      "Draw !",
-      style: TextStyle(
-        fontFamily: 'KyivTypeTitling',
-        color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 55.sp,
-        fontWeight: FontWeight.bold,
-        // drop shadow effect
-        shadows: [
-          Shadow(
-            offset: Offset(2.0.w, 2.0.h),
-            blurRadius: 3.0.sp,
-            color: Color.fromARGB(255, 0, 0, 0),
+    return Padding(
+      padding: const EdgeInsets.only(top: 35.0),
+      child: Dialog(
+        backgroundColor: Color.fromRGBO(99, 177, 219, 1),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: SizedBox(
+            height: 190.0.h,
+            child: Center(
+              child: Text(
+                "Draw !",
+                style: TextStyle(
+                  fontFamily: 'KyivTypeTitling',
+                  color: const Color.fromARGB(255, 255, 255, 255),
+                  fontSize: 55.sp,
+                  fontWeight: FontWeight.bold,
+                  // drop shadow effect
+                  shadows: [
+                    Shadow(
+                      offset: Offset(2.0.w, 2.0.h),
+                      blurRadius: 3.0.sp,
+                      color: Color.fromARGB(255, 0, 0, 0),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-        ],
+        ),
       ),
     );
   }
 }
 
+class TieBreaker extends StatelessWidget {
+  const TieBreaker({
+    super.key,
+  });
 
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 35.0),
+      child: Dialog(
+        backgroundColor: Color.fromRGBO(99, 177, 219, 1),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: SizedBox(
+            height: 190.0.h,
+            child: Center(
+              child: Text(
+                "Tie Breaker !",
+                style: TextStyle(
+                  fontFamily: 'KyivTypeTitling',
+                  color: const Color.fromARGB(255, 255, 255, 255),
+                  fontSize: 42.sp,
+                  fontWeight: FontWeight.bold,
+                  // drop shadow effect
+                  shadows: [
+                    Shadow(
+                      offset: Offset(2.0.w, 2.0.h),
+                      blurRadius: 3.0.sp,
+                      color: Color.fromARGB(255, 0, 0, 0),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 
 //build our game area
@@ -892,6 +1035,8 @@ class Draw extends StatelessWidget {
 ///  if x = s and y = p then x = win and y = lose
 ///if opponent picks scissors
 ///  if x = s and y = s then tie pop-up and restart game round
+/// return userId = Scissors(), OpponentId = Scissors, 
+/// return userId = Draw(), OpponentId = Draw()
 ///
 ///
 ///
