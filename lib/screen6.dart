@@ -184,6 +184,8 @@ class Screen6 extends StatelessWidget {
                       children: [
                         //3,2,1 count down on opening of screen6.
 
+                        
+                        ////row containing the rock image and count number 3 centered
                         // Row(
                         //   mainAxisAlignment: MainAxisAlignment.center,
                         //   children: [
@@ -199,6 +201,7 @@ class Screen6 extends StatelessWidget {
                         //   ],
                         // ),
 
+                        ////row containing the rock image and count number 2 centered
                         // Row(
                         //   mainAxisAlignment: MainAxisAlignment.center,
                         //   children: [
@@ -214,7 +217,8 @@ class Screen6 extends StatelessWidget {
                         //   ],
                         // ),
 
-                        // Row(
+                        
+                        ////row containing the rock image and count number one centered// Row(
                         //   mainAxisAlignment: MainAxisAlignment.center,
                         //   children: [
                         //     Stack(
@@ -229,6 +233,7 @@ class Screen6 extends StatelessWidget {
                         //   ],
                         // ),
 
+                        ////row containing the rock image and count Go text centered
                         // Row(
                         //   mainAxisAlignment: MainAxisAlignment.center,
                         //   children: [
@@ -254,6 +259,7 @@ class Screen6 extends StatelessWidget {
                         //from result text move to appropriate spools page
                         //game objects selected by user and opponent
 
+                        ////Centers the user and opponent choice rock v rock,
                         // Row(
                         //   mainAxisAlignment: MainAxisAlignment.center,
                         //   children: [
@@ -262,6 +268,7 @@ class Screen6 extends StatelessWidget {
                         //   ],
                         // ),
 
+                        ////Centers the user and opponent choice rock v paper.
                         // Row(
                         //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         //   children: [
@@ -270,6 +277,7 @@ class Screen6 extends StatelessWidget {
                         //   ],
                         // ),
 
+                        ////Centers the user and opponent choice rock v scissors
                         // Row(
                         //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         //   children: [
@@ -278,6 +286,7 @@ class Screen6 extends StatelessWidget {
                         //   ],
                         // ),
 
+                        ////Centers the user and opponent choice paper v rock
                         // Row(
                         //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         //   children: [
@@ -286,6 +295,7 @@ class Screen6 extends StatelessWidget {
                         //   ],
                         // ),
 
+                        ////Centers the user and opponent choice paper v paper.
                         // Row(
                         //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         //   children: [
@@ -294,6 +304,7 @@ class Screen6 extends StatelessWidget {
                         //   ],
                         // ),
 
+                        ////Centers the user and opponent choice paper v scissors.
                         // Row(
                         //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         //   children: [
@@ -302,6 +313,7 @@ class Screen6 extends StatelessWidget {
                         //   ],
                         // ),
 
+                         ////Centers the user and opponent choice scissors v rock.
                         // Row(
                         //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         //   children: [
@@ -310,6 +322,7 @@ class Screen6 extends StatelessWidget {
                         //   ],
                         // ),
 
+                         ////Centers the user and opponent choice scissors v paper
                         // Row(
                         //   mainAxisAlignment: MainAxisAlignment.spaceAround,
                         //   children: [
@@ -318,6 +331,7 @@ class Screen6 extends StatelessWidget {
                         //   ],
                         // ),
 
+                        ////Centers the user and opponent choice scissors v scissors
                         // Row(
                         //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         //   children: [
@@ -359,31 +373,40 @@ class Screen6 extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      GestureDetector(
-                        child: TextButton(
-                          onPressed: () {
-                            //add navigation to the firebase database for the game_function
-                            //to assess the user vs opponent  outcome.
-                          },
-                          child: Rock(),
+                      Semantics(
+                        label: ('Rock selection button'),
+                        child: GestureDetector(
+                          child: TextButton(
+                            onPressed: () {
+                              //add navigation to the firebase database for the game_function
+                              //to assess the user vs opponent  outcome.
+                            },
+                            child: Rock(),
+                          ),
                         ),
                       ),
-                      GestureDetector(
-                        child: TextButton(
-                          onPressed: () {
-                            //add navigation to the firebase database for the game_function
-                            //to assess the user vs opponent  outcome.
-                          },
-                          child: Paper(),
+                      Semantics(
+                        label: ('Paper selection button'),
+                        child: GestureDetector(
+                          child: TextButton(
+                            onPressed: () {
+                              //add navigation to the firebase database for the game_function
+                              //to assess the user vs opponent  outcome.
+                            },
+                            child: Paper(),
+                          ),
                         ),
                       ),
-                      GestureDetector(
-                        child: TextButton(
-                          onPressed: () {
-                            //add navigation to the firebase database for the
-                            //to assess the user vs opponent  outcome.
-                          },
-                          child: Scissors(),
+                      Semantics(
+                        label: ('Scissors selection button'),
+                        child: GestureDetector(
+                          child: TextButton(
+                            onPressed: () {
+                              //add navigation to the firebase database for the
+                              //to assess the user vs opponent  outcome.
+                            },
+                            child: Scissors(),
+                          ),
                         ),
                       ),
                     ],
@@ -405,21 +428,24 @@ class CountGo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      "GO! ",
-      style: TextStyle(
-        fontFamily: 'KyivTypeTitling',
-        color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 55.sp,
-        fontWeight: FontWeight.bold,
-        //drop shadow effect
-        shadows: [
-          Shadow(
-            offset: Offset(2.0.w, 2.0.h),
-            blurRadius: 3.0.sp,
-            color: Color.fromARGB(255, 0, 0, 0),
-          ),
-        ],
+    return Semantics(
+      label: ('Go text to prompt game start'),
+      child: Text(
+        "GO! ",
+        style: TextStyle(
+          fontFamily: 'KyivTypeTitling',
+          color: const Color.fromARGB(255, 255, 255, 255),
+          fontSize: 55.sp,
+          fontWeight: FontWeight.bold,
+          //drop shadow effect
+          shadows: [
+            Shadow(
+              offset: Offset(2.0.w, 2.0.h),
+              blurRadius: 3.0.sp,
+              color: Color.fromARGB(255, 0, 0, 0),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -432,21 +458,24 @@ class CountOne extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      "1  ",
-      style: TextStyle(
-        fontFamily: 'KyivTypeTitling',
-        color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 55.sp,
-        fontWeight: FontWeight.bold,
-        //drop shadow effect
-        shadows: [
-          Shadow(
-            offset: Offset(2.0.w, 2.0.h),
-            blurRadius: 3.0.sp,
-            color: Color.fromARGB(255, 0, 0, 0),
-          ),
-        ],
+    return Semantics(
+      label: ('Number one text'),
+      child: Text(
+        "1  ",
+        style: TextStyle(
+          fontFamily: 'KyivTypeTitling',
+          color: const Color.fromARGB(255, 255, 255, 255),
+          fontSize: 55.sp,
+          fontWeight: FontWeight.bold,
+          //drop shadow effect
+          shadows: [
+            Shadow(
+              offset: Offset(2.0.w, 2.0.h),
+              blurRadius: 3.0.sp,
+              color: Color.fromARGB(255, 0, 0, 0),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -459,21 +488,24 @@ class CountTwo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      "2  ",
-      style: TextStyle(
-        fontFamily: 'KyivTypeTitling',
-        color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 55.sp,
-        fontWeight: FontWeight.bold,
-        //drop shadow effect
-        shadows: [
-          Shadow(
-            offset: Offset(2.0.w, 2.0.h),
-            blurRadius: 3.0.sp,
-            color: Color.fromARGB(255, 0, 0, 0),
-          ),
-        ],
+    return Semantics(
+      label: ('Number two text'),
+      child: Text(
+        "2  ",
+        style: TextStyle(
+          fontFamily: 'KyivTypeTitling',
+          color: const Color.fromARGB(255, 255, 255, 255),
+          fontSize: 55.sp,
+          fontWeight: FontWeight.bold,
+          //drop shadow effect
+          shadows: [
+            Shadow(
+              offset: Offset(2.0.w, 2.0.h),
+              blurRadius: 3.0.sp,
+              color: Color.fromARGB(255, 0, 0, 0),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -486,11 +518,14 @@ class CountRock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/images/boulder_link_sc1.png',
-      width: 325.0.w,
-      height: 325.0.h,
-      alignment: Alignment.bottomLeft,
+    return Semantics(
+      label: ('Background countdown Rock image'),
+      child: Image.asset(
+        'assets/images/boulder_link_sc1.png',
+        width: 325.0.w,
+        height: 325.0.h,
+        alignment: Alignment.bottomLeft,
+      ),
     );
   }
 }
@@ -502,21 +537,24 @@ class CountThree extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      "3  ",
-      style: TextStyle(
-        fontFamily: 'KyivTypeTitling',
-        color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 55.sp,
-        fontWeight: FontWeight.bold,
-        //drop shadow effect
-        shadows: [
-          Shadow(
-            offset: Offset(2.0.w, 2.0.h),
-            blurRadius: 3.0.sp,
-            color: Color.fromARGB(255, 0, 0, 0),
-          ),
-        ],
+    return Semantics(
+      label: ('Number three text'),
+      child: Text(
+        "3  ",
+        style: TextStyle(
+          fontFamily: 'KyivTypeTitling',
+          color: const Color.fromARGB(255, 255, 255, 255),
+          fontSize: 55.sp,
+          fontWeight: FontWeight.bold,
+          //drop shadow effect
+          shadows: [
+            Shadow(
+              offset: Offset(2.0.w, 2.0.h),
+              blurRadius: 3.0.sp,
+              color: Color.fromARGB(255, 0, 0, 0),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -529,11 +567,14 @@ class ChosenScissors extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/images/game_scissors.png',
-      width: 165.0.w,
-      height: 165.0.h,
-      fit: BoxFit.contain,
+    return Semantics(
+      label: ('Selected Scissors image'),
+      child: Image.asset(
+        'assets/images/game_scissors.png',
+        width: 165.0.w,
+        height: 165.0.h,
+        fit: BoxFit.contain,
+      ),
     );
   }
 }
@@ -545,11 +586,14 @@ class ChosenPaper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/images/game_paper.png',
-      width: 165.0.w,
-      height: 165.0.h,
-      fit: BoxFit.contain,
+    return Semantics(
+      label: ('Selected Paper image'),
+      child: Image.asset(
+        'assets/images/game_paper.png',
+        width: 165.0.w,
+        height: 165.0.h,
+        fit: BoxFit.contain,
+      ),
     );
   }
 }
@@ -561,11 +605,14 @@ class ChosenRock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/images/game_rock.png',
-      width: 165.0.w,
-      height: 165.0.h,
-      fit: BoxFit.contain,
+    return Semantics(
+      label: ('Selected Rock image'),
+      child: Image.asset(
+        'assets/images/game_rock.png',
+        width: 165.0.w,
+        height: 165.0.h,
+        fit: BoxFit.contain,
+      ),
     );
   }
 }
@@ -615,67 +662,67 @@ class GameFrame extends StatelessWidget {
   }
 }
 
-class LoseScoreCard extends StatelessWidget {
-  const LoseScoreCard({
+// class LoseScoreCard extends StatelessWidget {
+//   const LoseScoreCard({
+//     super.key,
+//   });
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Text(
+//       '  0 - 1  ',
+//       style: TextStyle(
+//           fontFamily: 'KyivTypeTitling',
+//           color: const Color.fromARGB(255, 255, 255, 255),
+//           fontSize: 24.sp,
+//           fontWeight: FontWeight.bold,
+//           // drop shadow effect
+//           shadows: [
+//             Shadow(
+//               offset: Offset(2.0.w, 2.0.h),
+//               blurRadius: 3.0.sp,
+//               color: Color.fromARGB(255, 0, 0, 0),
+//             ),
+//           ]),
+//     );
+//   }
+// }
+
+// class WinScoreCard extends StatelessWidget {
+//   const WinScoreCard({
+//     super.key,
+//   });
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Text(
+//       '  1 - 0  ',
+//       style: TextStyle(
+//           fontFamily: 'KyivTypeTitling',
+//           color: const Color.fromARGB(255, 255, 255, 255),
+//           fontSize: 24.sp,
+//           fontWeight: FontWeight.bold,
+//           // drop shadow effect
+//           shadows: [
+//             Shadow(
+//               offset: Offset(2.0.w, 2.0.h),
+//               blurRadius: 3.0.sp,
+//               color: Color.fromARGB(255, 0, 0, 0),
+//             ),
+//           ]),
+//     );
+//   }
+// }
+
+class ScoreCard extends StatelessWidget {
+  const ScoreCard({
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
     return Text(
-      '  0 - 1  ',
-      style: TextStyle(
-          fontFamily: 'KyivTypeTitling',
-          color: const Color.fromARGB(255, 255, 255, 255),
-          fontSize: 24.sp,
-          fontWeight: FontWeight.bold,
-          // drop shadow effect
-          shadows: [
-            Shadow(
-              offset: Offset(2.0.w, 2.0.h),
-              blurRadius: 3.0.sp,
-              color: Color.fromARGB(255, 0, 0, 0),
-            ),
-          ]),
-    );
-  }
-}
-
-class WinScoreCard extends StatelessWidget {
-  const WinScoreCard({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      '  1 - 0  ',
-      style: TextStyle(
-          fontFamily: 'KyivTypeTitling',
-          color: const Color.fromARGB(255, 255, 255, 255),
-          fontSize: 24.sp,
-          fontWeight: FontWeight.bold,
-          // drop shadow effect
-          shadows: [
-            Shadow(
-              offset: Offset(2.0.w, 2.0.h),
-              blurRadius: 3.0.sp,
-              color: Color.fromARGB(255, 0, 0, 0),
-            ),
-          ]),
-    );
-  }
-}
-
-class EmptyScoreCard extends StatelessWidget {
-  const EmptyScoreCard({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      '  0 - 0  ',
+      '   ' '$userScore' ' - ' '$opponentScore' '   ',
       style: TextStyle(
           fontFamily: 'KyivTypeTitling',
           color: const Color.fromARGB(255, 255, 255, 255),
@@ -700,11 +747,14 @@ class Scissors extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/images/game_scissors.png',
-      width: 100.0.w,
-      height: 100.0.h,
-      fit: BoxFit.contain,
+    return Semantics(
+      label: ('Paper icon image'),
+      child: Image.asset(
+        'assets/images/game_scissors.png',
+        width: 100.0.w,
+        height: 100.0.h,
+        fit: BoxFit.contain,
+      ),
     );
   }
 }
@@ -716,11 +766,14 @@ class Paper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/images/game_paper.png',
-      width: 100.0.w,
-      height: 100.0.h,
-      fit: BoxFit.contain,
+    return Semantics(
+      label: ('Paper icon image'),
+      child: Image.asset(
+        'assets/images/game_paper.png',
+        width: 100.0.w,
+        height: 100.0.h,
+        fit: BoxFit.contain,
+      ),
     );
   }
 }
@@ -732,11 +785,14 @@ class Rock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/images/game_rock.png',
-      width: 105.0.w,
-      height: 105.0.h,
-      fit: BoxFit.contain,
+    return Semantics(
+      label: ('Rock icon image'),
+      child: Image.asset(
+        'assets/images/game_rock.png',
+        width: 105.0.w,
+        height: 105.0.h,
+        fit: BoxFit.contain,
+      ),
     );
   }
 }
@@ -748,21 +804,24 @@ class Choose extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      "Choose !",
-      style: TextStyle(
-        fontFamily: 'KyivTypeTitling',
-        color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 55.sp,
-        fontWeight: FontWeight.bold,
-        // drop shadow effect
-        shadows: [
-          Shadow(
-            offset: Offset(2.0.w, 2.0.h),
-            blurRadius: 3.0.sp,
-            color: Color.fromARGB(255, 0, 0, 0),
-          ),
-        ],
+    return Semantics(
+      label: ('Instruction to choose a button'),
+      child: Text(
+        "Choose !",
+        style: TextStyle(
+          fontFamily: 'KyivTypeTitling',
+          color: const Color.fromARGB(255, 255, 255, 255),
+          fontSize: 55.sp,
+          fontWeight: FontWeight.bold,
+          // drop shadow effect
+          shadows: [
+            Shadow(
+              offset: Offset(2.0.w, 2.0.h),
+              blurRadius: 3.0.sp,
+              color: Color.fromARGB(255, 0, 0, 0),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -775,21 +834,24 @@ class Win extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      "Win !",
-      style: TextStyle(
-        fontFamily: 'KyivTypeTitling',
-        color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 55.sp,
-        fontWeight: FontWeight.bold,
-        // drop shadow effect
-        shadows: [
-          Shadow(
-            offset: Offset(2.0.w, 2.0.h),
-            blurRadius: 3.0.sp,
-            color: Color.fromARGB(255, 0, 0, 0),
-          ),
-        ],
+    return Semantics(
+      label: ('Win result announcement'),
+      child: Text(
+        "Win !",
+        style: TextStyle(
+          fontFamily: 'KyivTypeTitling',
+          color: const Color.fromARGB(255, 255, 255, 255),
+          fontSize: 55.sp,
+          fontWeight: FontWeight.bold,
+          // drop shadow effect
+          shadows: [
+            Shadow(
+              offset: Offset(2.0.w, 2.0.h),
+              blurRadius: 3.0.sp,
+              color: Color.fromARGB(255, 0, 0, 0),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -802,21 +864,24 @@ class Lose extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      "Lose !",
-      style: TextStyle(
-        fontFamily: 'KyivTypeTitling',
-        color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 55.sp,
-        fontWeight: FontWeight.bold,
-        // drop shadow effect
-        shadows: [
-          Shadow(
-            offset: Offset(2.0.w, 2.0.h),
-            blurRadius: 3.0.sp,
-            color: Color.fromARGB(255, 0, 0, 0),
-          ),
-        ],
+    return Semantics(
+      label: ('Lose result announcement'),
+      child: Text(
+        "Lose !",
+        style: TextStyle(
+          fontFamily: 'KyivTypeTitling',
+          color: const Color.fromARGB(255, 255, 255, 255),
+          fontSize: 55.sp,
+          fontWeight: FontWeight.bold,
+          // drop shadow effect
+          shadows: [
+            Shadow(
+              offset: Offset(2.0.w, 2.0.h),
+              blurRadius: 3.0.sp,
+              color: Color.fromARGB(255, 0, 0, 0),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -829,21 +894,24 @@ class Draw extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      "Draw !",
-      style: TextStyle(
-        fontFamily: 'KyivTypeTitling',
-        color: const Color.fromARGB(255, 255, 255, 255),
-        fontSize: 55.sp,
-        fontWeight: FontWeight.bold,
-        // drop shadow effect
-        shadows: [
-          Shadow(
-            offset: Offset(2.0.w, 2.0.h),
-            blurRadius: 3.0.sp,
-            color: Color.fromARGB(255, 0, 0, 0),
-          ),
-        ],
+    return Semantics(
+      label: ('Draw result announcement'),
+      child: Text(
+        "Draw !",
+        style: TextStyle(
+          fontFamily: 'KyivTypeTitling',
+          color: const Color.fromARGB(255, 255, 255, 255),
+          fontSize: 55.sp,
+          fontWeight: FontWeight.bold,
+          // drop shadow effect
+          shadows: [
+            Shadow(
+              offset: Offset(2.0.w, 2.0.h),
+              blurRadius: 3.0.sp,
+              color: Color.fromARGB(255, 0, 0, 0),
+            ),
+          ],
+        ),
       ),
     );
   }
