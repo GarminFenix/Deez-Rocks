@@ -6,9 +6,6 @@ import 'screen2.dart';
 import 'screen7.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
-
-
 // This is the landing screen and has links to Rules (screen 2), Spools (screen 7),
 // Register (screen 3), and Login (screen 4)
 
@@ -42,7 +39,8 @@ class LandScreen extends StatelessWidget {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => const Screen2()),
+                        MaterialPageRoute(
+                            builder: (context) => const Screen2()),
                       );
                     },
                     child: Text(
@@ -67,7 +65,7 @@ class LandScreen extends StatelessWidget {
               ],
             ),
           ),
-          
+
           // Spools boulder, text and link
           Align(
             alignment: Alignment(1.5, -1),
@@ -86,7 +84,8 @@ class LandScreen extends StatelessWidget {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => const Screen7()),
+                        MaterialPageRoute(
+                            builder: (context) => const Screen7()),
                       );
                     },
                     child: Text(
@@ -111,7 +110,7 @@ class LandScreen extends StatelessWidget {
               ],
             ),
           ),
-          
+
           // Login boulder, text and link (Login and Register are linked to same screen)
           Align(
             alignment: Alignment(1.5, 1.1),
@@ -155,7 +154,7 @@ class LandScreen extends StatelessWidget {
               ],
             ),
           ),
-          
+
           // Register boulder, text and link (Login and Register are linked to same screen)
           Align(
             alignment: Alignment(-2.4, 1.1),
@@ -199,7 +198,7 @@ class LandScreen extends StatelessWidget {
               ],
             ),
           ),
-          
+
           // deez rocks image and text. Need to add animation
           Align(
             alignment: Alignment(0.0, 0.0),

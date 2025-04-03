@@ -29,18 +29,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-   return StreamProvider<MyUser?>.value(
-    value: AuthService().theUser,
-    initialData: null,
-    child: MaterialApp(
-      title: 'Deez Rocks',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+    return StreamProvider<MyUser?>.value(
+      value: AuthService().theUser,
+      initialData: null,
+      child: MaterialApp(
+        title: 'Deez Rocks',
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+        ),
         home: const ScreenUtilWrapper(),
       ),
     );
   }
 }
-
-

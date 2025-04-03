@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart'; // Import flutter_s
 import 'landscreen.dart';
 import 'screen5.dart';
 
-
 // screen 4 is the login screen!!!
 
 class Screen4 extends StatefulWidget {
@@ -27,7 +26,8 @@ class _Screen4State extends State<Screen4> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false, // Disable automatic adjustment for keyboard
+      resizeToAvoidBottomInset:
+          false, // Disable automatic adjustment for keyboard
       backgroundColor: Color.fromRGBO(13, 169, 253, 1.0),
       body: SafeArea(
         child: Stack(
@@ -85,10 +85,10 @@ class _Screen4State extends State<Screen4> {
                     print(result.uid);
                     if (context.mounted) {
                       Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(builder: (context) => Screen5(uid: result.uid),
-                        )
-                      );
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => Screen5(uid: result.uid),
+                          ));
                     }
                   }
                 },
@@ -96,98 +96,98 @@ class _Screen4State extends State<Screen4> {
               ),
             ),
 
-                      // Updated Sign-In Form
-              Positioned(
-                top: 180.0.h,
-                left: 100.0.w,
-                child: SingleChildScrollView(
-                  child: Container(
-                    width: 250.0.w,
-                    child: Form(
-                      key: _formKey,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          // Email Field Label
-                          Text(
-                            "Email",
-                            style: TextStyle(
-                              fontSize: 16.sp,
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
+            // Updated Sign-In Form
+            Positioned(
+              top: 180.0.h,
+              left: 100.0.w,
+              child: SingleChildScrollView(
+                child: Container(
+                  width: 250.0.w,
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        // Email Field Label
+                        Text(
+                          "Email",
+                          style: TextStyle(
+                            fontSize: 16.sp,
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
                           ),
-                          SizedBox(height: 10.0.h),
+                        ),
+                        SizedBox(height: 10.0.h),
 
-                          // Email Input
-                          TextFormField(
-                            validator: (val) =>
-                                (val == null || val.isEmpty) ? 'Enter an email' : null,
-                            decoration: InputDecoration(
-                              hintText: 'Enter email',
-                              border: OutlineInputBorder(),
-                              filled: true,
-                              fillColor: Colors.white.withOpacity(0.9),
-                            ),
-                            onChanged: (val) {
-                              setState(() {
-                                email = val;
-                              });
-                            },
+                        // Email Input
+                        TextFormField(
+                          validator: (val) => (val == null || val.isEmpty)
+                              ? 'Enter an email'
+                              : null,
+                          decoration: InputDecoration(
+                            hintText: 'Enter email',
+                            border: OutlineInputBorder(),
+                            filled: true,
+                            fillColor: Colors.white.withOpacity(0.9),
                           ),
-                          SizedBox(height: 20.0.h),
+                          onChanged: (val) {
+                            setState(() {
+                              email = val;
+                            });
+                          },
+                        ),
+                        SizedBox(height: 20.0.h),
 
-                          // Password Field Label
-                          Text(
-                            "Password",
-                            style: TextStyle(
-                              fontSize: 16.sp,
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
+                        // Password Field Label
+                        Text(
+                          "Password",
+                          style: TextStyle(
+                            fontSize: 16.sp,
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
                           ),
-                          SizedBox(height: 10.0.h),
+                        ),
+                        SizedBox(height: 10.0.h),
 
-                          // Password Input
-                          TextFormField(
-                            validator: (val) {
-                              if (val == null || val.isEmpty) {
-                                return 'Enter a password';
-                              } else if (val.length < 6) {
-                                return 'Enter a password that is 6+ chars long';
-                              }
-                              return null;
-                            },
-                            obscureText: true,
-                            decoration: InputDecoration(
-                              hintText: 'Enter password',
-                              border: OutlineInputBorder(),
-                              filled: true,
-                              fillColor: Colors.white.withOpacity(0.9),
-                            ),
-                            onChanged: (val) {
-                              setState(() {
-                                password = val;
-                              });
-                            },
+                        // Password Input
+                        TextFormField(
+                          validator: (val) {
+                            if (val == null || val.isEmpty) {
+                              return 'Enter a password';
+                            } else if (val.length < 6) {
+                              return 'Enter a password that is 6+ chars long';
+                            }
+                            return null;
+                          },
+                          obscureText: true,
+                          decoration: InputDecoration(
+                            hintText: 'Enter password',
+                            border: OutlineInputBorder(),
+                            filled: true,
+                            fillColor: Colors.white.withOpacity(0.9),
                           ),
-                          SizedBox(height: 10.0.h),
+                          onChanged: (val) {
+                            setState(() {
+                              password = val;
+                            });
+                          },
+                        ),
+                        SizedBox(height: 10.0.h),
 
-                          // Error Message Display
-                          Text(
-                            error,
-                            style: TextStyle(
-                              color: Colors.red,
-                              fontSize: 14.sp,
-                            ),
+                        // Error Message Display
+                        Text(
+                          error,
+                          style: TextStyle(
+                            color: Colors.red,
+                            fontSize: 14.sp,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
-
+            ),
 
             // Back boulder, text, and link
             Align(
@@ -233,7 +233,7 @@ class _Screen4State extends State<Screen4> {
               ),
             ),
 
-           // Login boulder, text, and link
+            // Login boulder, text, and link
             Align(
               alignment: Alignment(1.0, 1.0),
               child: Stack(
@@ -254,17 +254,21 @@ class _Screen4State extends State<Screen4> {
                           print('Form is valid');
                           print('Email: $email');
                           print('Password: $password');
-                          
+
                           // Attempt login
-                          dynamic result = await auth.signInWithEmailAndPassword(email, password);
+                          dynamic result = await auth
+                              .signInWithEmailAndPassword(email, password);
                           if (result == null) {
                             setState(() {
-                              error = 'Could not sign in with those credentials';
+                              error =
+                                  'Could not sign in with those credentials';
                             });
                           } else {
                             Navigator.pushReplacement(
                               context,
-                              MaterialPageRoute(builder: (context) => Screen5(uid: result.uid)),
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      Screen5(uid: result.uid)),
                             );
                           }
                         } else {
@@ -289,8 +293,6 @@ class _Screen4State extends State<Screen4> {
                       ),
                     ),
                   ),
-  
-
                 ],
               ),
             ),

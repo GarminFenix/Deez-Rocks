@@ -15,17 +15,15 @@ class Screen2 extends StatelessWidget {
       backgroundColor: Color.fromRGBO(13, 169, 253, 1.0),
       body: Stack(
         children: [
-
-          // Large background boulder. 
+          // Large background boulder.
           Positioned(
             top: -50.h,
             left: -50.w,
             child: Container(
-              width: 1.sw + 100.w, 
+              width: 1.sw + 100.w,
               height: 700.h,
               child: Image.asset(
                 'assets/images/large_back_boulder.png',
-                
               ),
             ),
           ),
@@ -61,8 +59,8 @@ class Screen2 extends StatelessWidget {
             top: 170.h,
             left: 30.w,
             child: Container(
-              width: 350.w, 
-              height: 300.h, 
+              width: 350.w,
+              height: 300.h,
               decoration: BoxDecoration(
                 color: Color.fromRGBO(255, 255, 255, 0.0),
                 borderRadius: BorderRadius.circular(10.w),
@@ -209,7 +207,9 @@ class Screen2 extends StatelessWidget {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => const LandScreen()), // Ensure it navigates back to LandScreen
+                        MaterialPageRoute(
+                            builder: (context) =>
+                                const LandScreen()), // Ensure it navigates back to LandScreen
                       );
                     },
                     child: Text(

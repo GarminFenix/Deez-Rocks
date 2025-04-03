@@ -5,13 +5,11 @@ import 'screen5.dart';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart'; 
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
-            // THIS IS THE UPLOAD SCREEN
+// THIS IS THE UPLOAD SCREEN
 class Screen6a extends StatefulWidget {
   const Screen6a({super.key});
-  
 
   @override
   _Screen6aState createState() => _Screen6aState();
@@ -37,7 +35,6 @@ class _Screen6aState extends State<Screen6a> {
               'assets/images/rockframe3.png',
               width: 645.w,
               height: 900.h,
-              
             ),
           ),
 
@@ -66,20 +63,19 @@ class _Screen6aState extends State<Screen6a> {
             ),
           ),
 
-                      
-          
           // Button that opens the spool rules dialogue box and when confirmed calls the method for capturing video
           Positioned(
             top: 300.0.h,
             left: 120.5.w,
             child: ElevatedButton(
-              onPressed: () => showDialog<String>(                     // alert pop up box when pressed
+              onPressed: () => showDialog<String>(
+                // alert pop up box when pressed
                 context: context,
                 builder: (BuildContext context) => AlertDialog(
-                  title: Center(  
+                  title: Center(
                     child: Text(
                       'Spool Rules',
-                      style: TextStyle(fontSize: 24), 
+                      style: TextStyle(fontSize: 24),
                     ),
                   ),
                   content: Column(
@@ -88,44 +84,53 @@ class _Screen6aState extends State<Screen6a> {
                     children: [
                       const Text(
                         'Please confirm that your spool does not involve:',
-                        style: TextStyle(fontSize: 14), 
+                        style: TextStyle(fontSize: 14),
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(left: 10.0), 
+                        padding: const EdgeInsets.only(left: 10.0),
                         child: RichText(
                           text: TextSpan(
                             children: [
                               TextSpan(
                                 text: '\n• ',
-                                style: TextStyle(fontSize: 18, color: Colors.black), 
+                                style: TextStyle(
+                                    fontSize: 18, color: Colors.black),
                               ),
                               TextSpan(
                                 text: 'Extortion\n',
-                                style: TextStyle(fontSize: 14, color: Colors.black), 
+                                style: TextStyle(
+                                    fontSize: 14, color: Colors.black),
                               ),
                               TextSpan(
                                 text: '\n• ',
-                                style: TextStyle(fontSize: 18, color: Colors.black), 
+                                style: TextStyle(
+                                    fontSize: 18, color: Colors.black),
                               ),
                               TextSpan(
                                 text: 'Nudity\n',
-                                style: TextStyle(fontSize: 14, color: Colors.black), 
+                                style: TextStyle(
+                                    fontSize: 14, color: Colors.black),
                               ),
                               TextSpan(
                                 text: '\n• ',
-                                style: TextStyle(fontSize: 18, color: Colors.black), 
+                                style: TextStyle(
+                                    fontSize: 18, color: Colors.black),
                               ),
                               TextSpan(
                                 text: 'Risk to life\n',
-                                style: TextStyle(fontSize: 14, color: Colors.black), 
+                                style: TextStyle(
+                                    fontSize: 14, color: Colors.black),
                               ),
                               TextSpan(
                                 text: '\n• ',
-                                style: TextStyle(fontSize: 18, color: Colors.black), 
+                                style: TextStyle(
+                                    fontSize: 18, color: Colors.black),
                               ),
                               TextSpan(
-                                text: 'Any other dangerous, reckless or \n   illegal behaviours',
-                                style: TextStyle(fontSize: 14, color: Colors.black), 
+                                text:
+                                    'Any other dangerous, reckless or \n   illegal behaviours',
+                                style: TextStyle(
+                                    fontSize: 14, color: Colors.black),
                               ),
                             ],
                           ),
@@ -139,10 +144,10 @@ class _Screen6aState extends State<Screen6a> {
                       child: const Text('Cancel'),
                     ),
                     TextButton(
-                      onPressed:(){
+                      onPressed: () {
                         Navigator.pop(context, 'Confirm');
-                          cameraFile();
-                      }, 
+                        cameraFile();
+                      },
                       child: const Text('Confirm'),
                     ),
                   ],
@@ -152,11 +157,10 @@ class _Screen6aState extends State<Screen6a> {
             ),
           ),
 
-          if (isUploading)                        // calls uploading progress indicator
-          Center(
-            child: LinearProgressIndicator(),
-          ),
-
+          if (isUploading) // calls uploading progress indicator
+            Center(
+              child: LinearProgressIndicator(),
+            ),
 
           // Buttons to select and upload files
           /*Positioned(
@@ -205,15 +209,18 @@ class _Screen6aState extends State<Screen6a> {
                     onTap: () async {
                       final user = FirebaseAuth.instance.currentUser;
                       if (user != null) {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => Screen5(uid: user.uid)),
-                      );
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Error: No authenticated user found.')),
-                      );
-                     }
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => Screen5(uid: user.uid)),
+                        );
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                              content:
+                                  Text('Error: No authenticated user found.')),
+                        );
+                      }
                     },
                     child: Text(
                       "Cancel",
@@ -276,12 +283,13 @@ class _Screen6aState extends State<Screen6a> {
     );
   }
 
-    // custom method to capture video from camera and upload it
+  // custom method to capture video from camera and upload it
   Future<void> cameraFile() async {
     final picker = ImagePicker();
     final XFile? pickedFile = await picker.pickVideo(
       source: ImageSource.camera,
-      maxDuration: Duration(seconds: 60), // limits duration of video to 60 seconds
+      maxDuration:
+          Duration(seconds: 60), // limits duration of video to 60 seconds
     );
     if (pickedFile == null) return;
 
@@ -289,11 +297,11 @@ class _Screen6aState extends State<Screen6a> {
       isUploading = true;
     });
 
-                                          // setting path and sending file to firebase
+    // setting path and sending file to firebase
     final filePath = 'testfolder/${pickedFile.name}';
     final file = File(pickedFile.path);
 
-    final ref = FirebaseStorage.instance.ref().child(filePath);     
+    final ref = FirebaseStorage.instance.ref().child(filePath);
     final uploadTask = ref.putFile(
       file,
       SettableMetadata(

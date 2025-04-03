@@ -12,26 +12,27 @@ import 'package:path_provider/path_provider.dart';
 import 'dart:io';
 import 'package:comment_box/comment/comment.dart';
 
-
-                      // THIS IS THE SPOOLS SCREEN
+// THIS IS THE SPOOLS SCREEN
 class Screen7 extends StatefulWidget {
   const Screen7({super.key});
 
   @override
   _Screen7State createState() => _Screen7State();
 }
-                                          // initiailisng the various components on the page                          
+
+// initiailisng the various components on the page
 class _Screen7State extends State<Screen7> {
-  VideoPlayerController? _controller; 
+  VideoPlayerController? _controller;
   bool isLoading = true;
-  bool isFlagging = false; 
+  bool isFlagging = false;
   ListResult? videoFiles;
   List<Reference> videoReferences = [];
   String? nextPageToken;
   int currentVideoIndex = 0;
-  final formKey = GlobalKey<FormState>(); 
-  final TextEditingController commentController = TextEditingController(); 
-  List<Map<String, String>> filedata = [ // Example comment data
+  final formKey = GlobalKey<FormState>();
+  final TextEditingController commentController = TextEditingController();
+  List<Map<String, String>> filedata = [
+    // Example comment data
     {
       'name': 'Alice',
       'pic': 'https://example.com/user1.jpg',
@@ -40,24 +41,26 @@ class _Screen7State extends State<Screen7> {
     },
   ];
 
-
   @override
   void initState() {
     super.initState();
     _initializeVideo();
   }
 
-                        // loading and playing videos from firebase logic
+  // loading and playing videos from firebase logic
   Future<void> _initializeVideo() async {
     try {
       // Get the list of files in the testfolder bucket
-      videoFiles = await FirebaseStorage.instance.ref('testfolder').list(const ListOptions(maxResults: 10)); // Load 10 files at a time
+      videoFiles = await FirebaseStorage.instance
+          .ref('testfolder')
+          .list(const ListOptions(maxResults: 10)); // Load 10 files at a time
       videoReferences.addAll(videoFiles?.items ?? []);
       nextPageToken = videoFiles?.nextPageToken;
 
       if (videoReferences.isNotEmpty) {
         // Get the download URL for the first video
-        final videoUrl = await videoReferences[currentVideoIndex].getDownloadURL();
+        final videoUrl =
+            await videoReferences[currentVideoIndex].getDownloadURL();
 
         _controller = VideoPlayerController.networkUrl(Uri.parse(videoUrl));
         _controller?.addListener(() {
@@ -83,30 +86,35 @@ class _Screen7State extends State<Screen7> {
     }
   }
 
-
-  @override                   // stops video playback, releases resources, ensuring no memory leaks
+  @override // stops video playback, releases resources, ensuring no memory leaks
   void dispose() {
     _controller?.dispose();
     super.dispose();
   }
-                              // video player logic cont.
+
+  // video player logic cont.
   Future<void> _playNextVideo() async {
     if (currentVideoIndex < videoReferences.length - 1) {
       currentVideoIndex++;
-      final nextVideoUrl = await videoReferences[currentVideoIndex].getDownloadURL();
+      final nextVideoUrl =
+          await videoReferences[currentVideoIndex].getDownloadURL();
       _controller = VideoPlayerController.networkUrl(Uri.parse(nextVideoUrl));
       await _controller?.initialize();
       setState(() {});
       _controller?.play();
     } else if (nextPageToken != null) {
       // Load more videos if available
-      videoFiles = await FirebaseStorage.instance.ref('testfolder').list(ListOptions(maxResults: 10, pageToken: nextPageToken));
+      videoFiles = await FirebaseStorage.instance
+          .ref('testfolder')
+          .list(ListOptions(maxResults: 10, pageToken: nextPageToken));
       videoReferences.addAll(videoFiles?.items ?? []);
       nextPageToken = videoFiles?.nextPageToken;
 
-      if (videoReferences.isNotEmpty && currentVideoIndex < videoReferences.length - 1) {
+      if (videoReferences.isNotEmpty &&
+          currentVideoIndex < videoReferences.length - 1) {
         currentVideoIndex++;
-        final nextVideoUrl = await videoReferences[currentVideoIndex].getDownloadURL();
+        final nextVideoUrl =
+            await videoReferences[currentVideoIndex].getDownloadURL();
         _controller = VideoPlayerController.networkUrl(Uri.parse(nextVideoUrl));
         await _controller?.initialize();
         setState(() {});
@@ -115,16 +123,15 @@ class _Screen7State extends State<Screen7> {
     }
   }
 
-
   // Logic to flag and move videos from testfolder to flagged bucket. Does this by deleting and uploading
   Future<void> _flagAndMoveVideo(Reference videoRef) async {
     setState(() {
-      isFlagging = true;        // shows progress indicator
+      isFlagging = true; // shows progress indicator
     });
     try {
       final videoUrl = await videoRef.getDownloadURL();
       final newRef = FirebaseStorage.instance.ref('flagged/${videoRef.name}');
-      
+
       // Get the video data from the download URL
       final videoData = await http.get(Uri.parse(videoUrl));
       if (videoData.statusCode == 200) {
@@ -149,7 +156,6 @@ class _Screen7State extends State<Screen7> {
       });
     }
   }
-
 
   // Flag pop-up logic
   void _showFlagDialog() {
@@ -182,16 +188,16 @@ class _Screen7State extends State<Screen7> {
     );
   }
 
-
-                              // share video logic
-          // Gets the video playing on the screen hence currentVideoIndex
+  // share video logic
+  // Gets the video playing on the screen hence currentVideoIndex
   Future<void> _shareVideo() async {
-    if (videoReferences.isNotEmpty){
-      final videoUrl = await videoReferences[currentVideoIndex].getDownloadURL();
+    if (videoReferences.isNotEmpty) {
+      final videoUrl =
+          await videoReferences[currentVideoIndex].getDownloadURL();
       final tempDir = await getTemporaryDirectory();
       final localFile = File('${tempDir.path}/video.mp4');
 
-      // download the video 
+      // download the video
       final response = await http.get(Uri.parse(videoUrl));
       await localFile.writeAsBytes(response.bodyBytes);
 
@@ -199,13 +205,13 @@ class _Screen7State extends State<Screen7> {
       final xFile = XFile(localFile.path);
 
       // share the video
-      await Share.shareXFiles([xFile], text: 'Check out this video from Deez Rocks!');
+      await Share.shareXFiles([xFile],
+          text: 'Check out this video from Deez Rocks!');
     }
   }
 
-
-          // comment box logic
-Future<void> _commentBox() async {
+  // comment box logic
+  Future<void> _commentBox() async {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -226,8 +232,7 @@ Future<void> _commentBox() async {
                 setState(() {
                   var value = {
                     'name': 'New User',
-                    'pic':
-                        'https://example.com/newuser.jpg',
+                    'pic': 'https://example.com/newuser.jpg',
                     'message': commentController.text,
                     'date': DateTime.now().toString(),
                   };
@@ -243,35 +248,31 @@ Future<void> _commentBox() async {
             commentController: commentController,
             backgroundColor: Color.fromARGB(128, 0, 0, 0),
             textColor: Colors.white,
-            sendWidget:
-                Icon(Icons.send_sharp, size: 30, color: Colors.white),
+            sendWidget: Icon(Icons.send_sharp, size: 30, color: Colors.white),
           ),
         );
       },
     );
   }
 
-Widget commentChild(List<Map<String, String>> data) {
-  return ListView.builder(
-    itemCount: data.length,
-    itemBuilder: (context, index) {
-      return ListTile(
-        leading: CircleAvatar(
-          backgroundImage: CommentBox.commentImageParser(imageURLorPath: data[index]['pic']!),
-        ),
-        title: Text(data[index]['name']!),
-        subtitle: Text(data[index]['message']!),
-        trailing: Text(data[index]['date']!, style: TextStyle(fontSize: 10)),
-      );
-    },
-  );
-}
+  Widget commentChild(List<Map<String, String>> data) {
+    return ListView.builder(
+      itemCount: data.length,
+      itemBuilder: (context, index) {
+        return ListTile(
+          leading: CircleAvatar(
+            backgroundImage: CommentBox.commentImageParser(
+                imageURLorPath: data[index]['pic']!),
+          ),
+          title: Text(data[index]['name']!),
+          subtitle: Text(data[index]['message']!),
+          trailing: Text(data[index]['date']!, style: TextStyle(fontSize: 10)),
+        );
+      },
+    );
+  }
 
-  
-      
-  
-
-                          // main body of widgets
+  // main body of widgets
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -302,7 +303,7 @@ Widget commentChild(List<Map<String, String>> data) {
                         child: AspectRatio(
                           aspectRatio: _controller!.value.aspectRatio,
                           child: Transform.rotate(
-                            angle: math.pi /-2,
+                            angle: math.pi / -2,
                             child: VideoPlayer(_controller!),
                           ),
                         ),
@@ -315,7 +316,6 @@ Widget commentChild(List<Map<String, String>> data) {
             Center(
               child: CircularProgressIndicator(),
             ),
-
 
           // "Spools" title text
           Positioned(
@@ -342,8 +342,6 @@ Widget commentChild(List<Map<String, String>> data) {
               ),
             ),
           ),
-
-
 
           // Flag boulder, text and link to flag pop-up sequence
           Positioned(
@@ -384,7 +382,6 @@ Widget commentChild(List<Map<String, String>> data) {
             ),
           ),
 
-
           // Verify boulder, text and link to the next video
           Positioned(
             right: -13.0.w,
@@ -401,7 +398,7 @@ Widget commentChild(List<Map<String, String>> data) {
                   left: 75.w,
                   child: GestureDetector(
                     onTap: () {
-                      _playNextVideo();                               // plays the next video in the bucket when verified
+                      _playNextVideo(); // plays the next video in the bucket when verified
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text('Video Verified!')),
                       );
@@ -445,22 +442,25 @@ Widget commentChild(List<Map<String, String>> data) {
                   left: 50.w,
                   child: GestureDetector(
                     onTap: () {
-                      _controller?.pause(); 
-                      
-                      final user = FirebaseAuth.instance.currentUser;  
-                      if(user != null) {                // pauses video when home pressed
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => Screen5(uid: user.uid),
-                        ), // Ensure it navigates back to home screen
-                      );
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                         const SnackBar(
-                          content: Text('Error: No authenticated user found.')),
-                      );
-                    }
-                   },
+                      _controller?.pause();
+
+                      final user = FirebaseAuth.instance.currentUser;
+                      if (user != null) {
+                        // pauses video when home pressed
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => Screen5(uid: user.uid),
+                          ), // Ensure it navigates back to home screen
+                        );
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                              content:
+                                  Text('Error: No authenticated user found.')),
+                        );
+                      }
+                    },
                     child: Text(
                       "Home",
                       style: TextStyle(
@@ -484,7 +484,6 @@ Widget commentChild(List<Map<String, String>> data) {
             ),
           ),
 
-          
           // share to other platforms button
           Positioned(
             height: 50,
@@ -492,11 +491,12 @@ Widget commentChild(List<Map<String, String>> data) {
             top: 480,
             right: 110,
             child: IconButton(
-              onPressed: _shareVideo, 
-              icon: Icon(Icons.share, color: Colors.white,) 
-              ),
-          ), 
-            
+                onPressed: _shareVideo,
+                icon: Icon(
+                  Icons.share,
+                  color: Colors.white,
+                )),
+          ),
 
           // comment box pop up
           Positioned(
@@ -505,28 +505,25 @@ Widget commentChild(List<Map<String, String>> data) {
             top: 456,
             right: 160,
             child: IconButton(
-              onPressed: _commentBox,
-              icon: Icon(Icons.comment, color: Colors.white,)
-              ),
-            ),
-          
-          
-
-
-
+                onPressed: _commentBox,
+                icon: Icon(
+                  Icons.comment,
+                  color: Colors.white,
+                )),
+          ),
 
           // TEMP BUTTON TO NAV TO UPLOAD
           Positioned(
             child: ElevatedButton(
-              onPressed:(){
+              onPressed: () {
                 Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const Screen6a()), 
-              );
+                  context,
+                  MaterialPageRoute(builder: (context) => const Screen6a()),
+                );
               },
               child: Text('Temp upload button'),
-              ),
             ),
+          ),
         ],
       ),
     );

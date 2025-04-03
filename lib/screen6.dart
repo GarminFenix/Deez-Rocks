@@ -162,8 +162,7 @@ class Screen6 extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Align(
-                    alignment: Alignment.center),
+              Align(alignment: Alignment.center),
 
               // Column for ga
               //me board area
@@ -180,14 +179,11 @@ class Screen6 extends StatelessWidget {
                 child: Expanded(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                
-                     children: [
-                     
-                                        
+                    children: [
                       //Choose() on opening of screen6r
-                   //                 Choose(),
-                
-                      //if user and opponent select a game object, 
+                      //                 Choose(),
+
+                      //if user and opponent select a game object,
                       //create loop to assess the outcome and return below approriate game object set.
                       //add continue button, or timer to move from game objects to result text,
                       //from result text move to appropriate spools page
@@ -195,161 +191,157 @@ class Screen6 extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          Image.asset('assets/images/game_rock.png',
-                          width: 175.0.w,
-                          height: 175.0.h,
-                          fit: BoxFit.contain,
+                          Image.asset(
+                            'assets/images/game_rock.png',
+                            width: 175.0.w,
+                            height: 175.0.h,
+                            fit: BoxFit.contain,
                           ),
-                          Image.asset('assets/images/game_rock.png',
-                          width: 175.0.w,
-                          height: 175.0.h,
-                          fit: BoxFit.contain,
+                          Image.asset(
+                            'assets/images/game_rock.png',
+                            width: 175.0.w,
+                            height: 175.0.h,
+                            fit: BoxFit.contain,
                           ),
                         ],
                       ),
-                
-                   //  Row(
-                   //     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    //    children: [
-                     //     Image.asset('assets/images/game_rock.png',
-                   //       width: 175.0.w,
-                  //        height: 175.0.h,
-                   //       fit: BoxFit.contain,
-                   //       ),
-                  //        Image.asset('assets/images/game_Paper.png',
-                  //        width: 175.0.w,
-                   //       height: 175.0.h,
-                  //        fit: BoxFit.contain,
-                   //       ),
-                 //       ],
-                 //     ),
-                     
-                     
-                 //    Row(
-                  //      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //      children: [
-                  //         Image.asset('assets/images/game_rock.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //         Image.asset('assets/images/game_Scissors.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //       ],
-                  //     ),
-                
-                   
-                  //  Row(
-                  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //       children: [
-                  //         Image.asset('assets/images/game_paper.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //         Image.asset('assets/images/game_rock.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //       ],
-                  //     ),
-                
-                  //  Row(
-                  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //       children: [
-                  //         Image.asset('assets/images/game_paper.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //         Image.asset('assets/images/game_paper.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //       ],
-                  //     ),
-                   
-                  //  Row(
-                  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //       children: [
-                  //         Image.asset('assets/images/game_paper.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //         Image.asset('assets/images/game_scissors.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //       ],
-                  //     ),
-                
-                  
-                  // Row(
-                  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //       children: [
-                  //         Image.asset('assets/images/game_scissors.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //         Image.asset('assets/images/game_rock.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //       ],
-                  //     ),
-                
-                   
-                  //  Row(
-                  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //       children: [
-                  //         Image.asset('assets/images/game_scissors.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //         Image.asset('assets/images/game_paper.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //       ],
-                  //     ),
-                
-                  // Row(
-                  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //       children: [
-                  //         Image.asset('assets/images/game_scissors.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //         Image.asset('assets/images/game_scissors.png',
-                  //         width: 175.0.w,
-                  //         height: 175.0.h,
-                  //         fit: BoxFit.contain,
-                  //         ),
-                  //       ],
-                  //     ),
-                
-                  
-                
+
+                      //  Row(
+                      //     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      //    children: [
+                      //     Image.asset('assets/images/game_rock.png',
+                      //       width: 175.0.w,
+                      //        height: 175.0.h,
+                      //       fit: BoxFit.contain,
+                      //       ),
+                      //        Image.asset('assets/images/game_Paper.png',
+                      //        width: 175.0.w,
+                      //       height: 175.0.h,
+                      //        fit: BoxFit.contain,
+                      //       ),
+                      //       ],
+                      //     ),
+
+                      //    Row(
+                      //      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      //      children: [
+                      //         Image.asset('assets/images/game_rock.png',
+                      //         width: 175.0.w,
+                      //         height: 175.0.h,
+                      //         fit: BoxFit.contain,
+                      //         ),
+                      //         Image.asset('assets/images/game_Scissors.png',
+                      //         width: 175.0.w,
+                      //         height: 175.0.h,
+                      //         fit: BoxFit.contain,
+                      //         ),
+                      //       ],
+                      //     ),
+
+                      //  Row(
+                      //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      //       children: [
+                      //         Image.asset('assets/images/game_paper.png',
+                      //         width: 175.0.w,
+                      //         height: 175.0.h,
+                      //         fit: BoxFit.contain,
+                      //         ),
+                      //         Image.asset('assets/images/game_rock.png',
+                      //         width: 175.0.w,
+                      //         height: 175.0.h,
+                      //         fit: BoxFit.contain,
+                      //         ),
+                      //       ],
+                      //     ),
+
+                      //  Row(
+                      //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      //       children: [
+                      //         Image.asset('assets/images/game_paper.png',
+                      //         width: 175.0.w,
+                      //         height: 175.0.h,
+                      //         fit: BoxFit.contain,
+                      //         ),
+                      //         Image.asset('assets/images/game_paper.png',
+                      //         width: 175.0.w,
+                      //         height: 175.0.h,
+                      //         fit: BoxFit.contain,
+                      //         ),
+                      //       ],
+                      //     ),
+
+                      //  Row(
+                      //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      //       children: [
+                      //         Image.asset('assets/images/game_paper.png',
+                      //         width: 175.0.w,
+                      //         height: 175.0.h,
+                      //         fit: BoxFit.contain,
+                      //         ),
+                      //         Image.asset('assets/images/game_scissors.png',
+                      //         width: 175.0.w,
+                      //         height: 175.0.h,
+                      //         fit: BoxFit.contain,
+                      //         ),
+                      //       ],
+                      //     ),
+
+                      // Row(
+                      //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      //       children: [
+                      //         Image.asset('assets/images/game_scissors.png',
+                      //         width: 175.0.w,
+                      //         height: 175.0.h,
+                      //         fit: BoxFit.contain,
+                      //         ),
+                      //         Image.asset('assets/images/game_rock.png',
+                      //         width: 175.0.w,
+                      //         height: 175.0.h,
+                      //         fit: BoxFit.contain,
+                      //         ),
+                      //       ],
+                      //     ),
+
+                      //  Row(
+                      //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      //       children: [
+                      //         Image.asset('assets/images/game_scissors.png',
+                      //         width: 175.0.w,
+                      //         height: 175.0.h,
+                      //         fit: BoxFit.contain,
+                      //         ),
+                      //         Image.asset('assets/images/game_paper.png',
+                      //         width: 175.0.w,
+                      //         height: 175.0.h,
+                      //         fit: BoxFit.contain,
+                      //         ),
+                      //       ],
+                      //     ),
+
+                      // Row(
+                      //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      //       children: [
+                      //         Image.asset('assets/images/game_scissors.png',
+                      //         width: 175.0.w,
+                      //         height: 175.0.h,
+                      //         fit: BoxFit.contain,
+                      //         ),
+                      //         Image.asset('assets/images/game_scissors.png',
+                      //         width: 175.0.w,
+                      //         height: 175.0.h,
+                      //         fit: BoxFit.contain,
+                      //         ),
+                      //       ],
+                      //     ),
+
                       //Then once button is selected the user and opponents selections appear here
-                
+
                       //if user wins this appears
                       //Win(),
-                
+
                       //else if user loses this appears
                       //Lose(),
-                
+
                       //else user and opponent tie and Draw appears - then restart the game
                       //Draw(),
                     ],
@@ -656,16 +648,13 @@ class Draw extends StatelessWidget {
   }
 }
 
-
-
-
 //build our game area
 
 //build game buttons
 //class GameButton(){
- //final id;
- //image gamePiece;
-//bool enabled;  
+//final id;
+//image gamePiece;
+//bool enabled;
 
 //GameButton({this.id, this.image = gamePiece, this.enabled = true})
 //}
@@ -680,7 +669,6 @@ class Draw extends StatelessWidget {
 ///if opponent picks scissors
 /// if x = r and y = s then x = win and y = lose
 
-
 ///build our paper button  paper = p
 ///
 //////if opponent picks rock
@@ -689,7 +677,6 @@ class Draw extends StatelessWidget {
 ///  if x = p and y = p then tie pop-up and restart game round
 ///if opponent picks scissors
 ///  if x = p and y = s then x = lose and y =win
-
 
 ///build our scissors button  scissors = s
 ///
@@ -707,17 +694,16 @@ class Draw extends StatelessWidget {
 ///
 ///Dialog box for paper opening
 
-
 ///below- make dialog for loop statement, includding the different dialog pop ups necessary and the image pop ups necessary.
 
 //Text(
-//  "Choose !", 
+//  "Choose !",
 //  style: TextStyle(
 //    fontFamily: 'KyivTypeTitling',
 //    color: const Color.fromARGB(255, 255, 255, 255),
 //    fontSize: 24.sp,
 //    fontWeight: FontWeight.bold,
-    // drop shadow effect
+// drop shadow effect
 //    shadows: [
 //      Shadow(
 //        offset: Offset(2.0.w, 2.0.h),
@@ -790,12 +776,12 @@ class Draw extends StatelessWidget {
 //                        shadows: [
 //                          Shadow(
 //                            offset: Offset(2.0.w, 2.0.h),
-   //                         blurRadius: 3.0.sp,
- //                           color: Color.fromARGB(255, 0, 0, 0),
- //                         ),
- //                       ],
- //                     ),
- //                   ),
+//                         blurRadius: 3.0.sp,
+//                           color: Color.fromARGB(255, 0, 0, 0),
+//                         ),
+//                       ],
+//                     ),
+//                   ),
 
 ///rock vs paper, scissors, rock
 // child: Row(
@@ -808,11 +794,11 @@ class Draw extends StatelessWidget {
 
 //                           child: Row(
 //  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
- //                 children: [
- //                    Image.asset('assets/images/game_rock.png'),
+//                 children: [
+//                    Image.asset('assets/images/game_rock.png'),
 //                     Image.asset('assets/images/game_scissors.png'),
- //                         
-  //                        ].)./
+//
+//                        ].)./
 //
 //                           child: Row(
 //  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -821,46 +807,43 @@ class Draw extends StatelessWidget {
 //                     Image.asset('assets/images/game_rock.png'),
 //                     ].).
 
-
 //paper vs rock, paper, scissors
-   //                                                  child: Row(
- // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
- //                 children: [
- //                   
-   //                 Image.asset('assets/images/game_paper.png'),
- //                   Image.asset('assets/images/game_rock.png'),
- //                
-    //                      ].).       
-                          
-                          
-  //                  child: Row(
+//                                                  child: Row(
+// mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//                 children: [
+//
+//                 Image.asset('assets/images/game_paper.png'),
+//                   Image.asset('assets/images/game_rock.png'),
+//
+//                      ].).
+
+//                  child: Row(
 //  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-  //                children: [
+//                children: [
 //                    Image.asset('assets/images/game_paper.png'),
- //                   Image.asset('assets/images/game_scissors.png'),
-    //                      
-  //                        ].).                           child: Row(
+//                   Image.asset('assets/images/game_scissors.png'),
+//
+//                        ].).                           child: Row(
 //  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      //            children: [
-    //                Image.asset('assets/images/game_paper.png'),
-     //               Image.asset('assets/images/game_paper.png'),
-   //                  ].).       
-                     
-                     
-  //scissors vs rock, paper, scissors
- //                    child: Row(
+//            children: [
+//                Image.asset('assets/images/game_paper.png'),
+//               Image.asset('assets/images/game_paper.png'),
+//                  ].).
+
+//scissors vs rock, paper, scissors
+//                    child: Row(
 //  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-  //                children: [
- //                   Image.asset('assets/images/game_scissors.png'),
+//                children: [
+//                   Image.asset('assets/images/game_scissors.png'),
 //                    Image.asset('assets/images/game_rock.png'),
-//                        ].).    
-  //                        
+//                        ].).
+//
 //                       child: Row(
 //  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
 //                  children: [
 //                    Image.asset('assets/images/game_scissors.png'),
 //                     Image.asset('assets/images/game_paper.png'),
-//                          
+//
 //                          ].).
 //
 //                                                 child: Row(
@@ -868,5 +851,5 @@ class Draw extends StatelessWidget {
 //                  children: [
 //                    Image.asset('assets/images/game_scissors.png'),
 //                    Image.asset('assets/images/game_scissors.png'),
- //                         
- //                         ].).
+//
+//                         ].).
