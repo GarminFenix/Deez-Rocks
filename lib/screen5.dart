@@ -1,39 +1,28 @@
 import 'package:deez_nuts_build_1/landscreen.dart';
 import 'package:deez_nuts_build_1/screen7.dart';
 import 'package:flutter/material.dart';
-import 'screen6.dart';
 import 'screen2.dart';
 import 'package:deez_nuts_build_1/auth.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:deez_nuts_build_1/game_components/game_count_down.dart';
+import 'package:deez_nuts_build_1/game_components/rock_dollars.dart';
+
+//Player home page
 
 class Screen5 extends StatelessWidget {
   const Screen5({super.key});
 
   @override
   Widget build(BuildContext context) {
+    int rockDollarTotal = 30;
+
     print('building screen5');
     return Scaffold(
       backgroundColor: Color.fromRGBO(13, 169, 253, 1.0),
       body: Stack(
         children: [
           // Rock dollar currency widget
-          Container(
-            alignment: Alignment.topLeft,
-            width: 115.w,
-            height: 72.5.h,
-            margin: EdgeInsets.all(15.w), // Adjusted for ScreenUtil
-            decoration: BoxDecoration(
-              color: const Color(0xFFA0A9B2),
-              borderRadius: BorderRadius.circular(15.r), // Adjusted for ScreenUtil
-            ),
-            child: Image.asset(
-              'assets/images/rock_dollar.png',
-              height: 65.h,
-              width: 65.w,
-              fit: BoxFit.contain,
-            ),
-          ),
-
+          RockDollarsTotal(rockDollarTotal: rockDollarTotal),
           // Large background boulder
           Align(
             alignment: Alignment(1.0, -0.8),
@@ -106,59 +95,66 @@ class Screen5 extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 80.w,
-                    height: 37.h,
-                    margin: EdgeInsets.all(30.w),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFD9D9D9),
-                      borderRadius: BorderRadius.circular(10.r), // Adjusted for ScreenUtil
-                    ),
-                    child: Text(
-                      'Forfeit 1',
-                      style: TextStyle(
-                        fontFamily: 'KyivTypeTitling',
-                        fontSize: 16.sp, // Adjusted for ScreenUtil
-                        fontWeight: FontWeight.bold,
+                  Flexible(
+                    child: Container(
+                      width: 80.w,
+                      height: 37.h,
+                      margin: EdgeInsets.all(30.w),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFD9D9D9),
+                        borderRadius: BorderRadius.circular(
+                            10.r), // Adjusted for ScreenUtil
+                      ),
+                      child: Text(
+                        'Forfeit 1',
+                        style: TextStyle(
+                          fontFamily: 'KyivTypeTitling',
+                          fontSize: 16.sp, // Adjusted for ScreenUtil
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
-
-                  Container(
-                    width: 80.w,
-                    height: 37.h,
-                    margin: EdgeInsets.all(30.w),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFD9D9D9),
-                      borderRadius: BorderRadius.circular(10.r), // Adjusted for ScreenUtil
-                    ),
-                    child: Text(
-                      'Forfeit 2',
-                      style: TextStyle(
-                        fontFamily: 'KyivTypeTitling',
-                        fontSize: 16.sp, // Adjusted for ScreenUtil
-                        fontWeight: FontWeight.bold,
+                  Flexible(
+                    child: Container(
+                      width: 80.w,
+                      height: 37.h,
+                      margin: EdgeInsets.all(30.w),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFD9D9D9),
+                        borderRadius: BorderRadius.circular(
+                            10.r), // Adjusted for ScreenUtil
+                      ),
+                      child: Text(
+                        'Forfeit 2',
+                        style: TextStyle(
+                          fontFamily: 'KyivTypeTitling',
+                          fontSize: 16.sp, // Adjusted for ScreenUtil
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
-
-                  Container(
-                    width: 80.w,
-                    height: 37.h,
-                    margin: EdgeInsets.all(30.w),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFD9D9D9),
-                      borderRadius: BorderRadius.circular(10.r), // Adjusted for ScreenUtil
-                    ),
-                    child: Text(
-                      'Forfeit 3',
-                      style: TextStyle(
-                        fontFamily: 'KyivTypeTitling',
-                        fontSize: 16.sp, // Adjusted for ScreenUtil
-                        fontWeight: FontWeight.bold,
+                  Flexible(
+                    child: Container(
+                      width: 80.w,
+                      height: 37.h,
+                      margin: EdgeInsets.all(30.w),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFD9D9D9),
+                        borderRadius: BorderRadius.circular(
+                            10.r), // Adjusted for ScreenUtil
+                      ),
+                      child: Text(
+                        'Forfeit 3',
+                        style: TextStyle(
+                          fontFamily: 'KyivTypeTitling',
+                          fontSize: 16.sp, // Adjusted for ScreenUtil
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
@@ -183,7 +179,8 @@ class Screen5 extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: const Color(0xFFD9D9D9),
-                        borderRadius: BorderRadius.circular(10.r), // Adjusted for ScreenUtil
+                        borderRadius: BorderRadius.circular(
+                            10.r), // Adjusted for ScreenUtil
                       ),
                       child: Text(
                         'Profile',
@@ -195,7 +192,6 @@ class Screen5 extends StatelessWidget {
                       ),
                     ),
                   ),
-
                   Flexible(
                     child: Container(
                       width: 172.w,
@@ -204,7 +200,8 @@ class Screen5 extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: const Color(0xFFD9D9D9),
-                        borderRadius: BorderRadius.circular(10.r), // Adjusted for ScreenUtil
+                        borderRadius: BorderRadius.circular(
+                            10.r), // Adjusted for ScreenUtil
                       ),
                       child: Text(
                         'Forfeit 1',
@@ -216,7 +213,6 @@ class Screen5 extends StatelessWidget {
                       ),
                     ),
                   ),
-
                   Flexible(
                     child: Container(
                       width: 172.w,
@@ -225,7 +221,8 @@ class Screen5 extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: const Color(0xFFD9D9D9),
-                        borderRadius: BorderRadius.circular(10.r), // Adjusted for ScreenUtil
+                        borderRadius: BorderRadius.circular(
+                            10.r), // Adjusted for ScreenUtil
                       ),
                       child: Text(
                         'Forfeit 2',
@@ -237,7 +234,6 @@ class Screen5 extends StatelessWidget {
                       ),
                     ),
                   ),
-
                   Flexible(
                     child: Container(
                       width: 172.w,
@@ -246,7 +242,8 @@ class Screen5 extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: const Color(0xFFD9D9D9),
-                        borderRadius: BorderRadius.circular(10.r), // Adjusted for ScreenUtil
+                        borderRadius: BorderRadius.circular(
+                            10.r), // Adjusted for ScreenUtil
                       ),
                       child: Text(
                         'Forfeit 3',
@@ -263,7 +260,7 @@ class Screen5 extends StatelessWidget {
             ),
           ),
 
-         // Spools boulder, text and link
+          // Spools boulder, text and link
           Align(
             alignment: Alignment(-1.25, 1.0),
             child: Stack(
@@ -281,7 +278,8 @@ class Screen5 extends StatelessWidget {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => const Screen7()),
+                        MaterialPageRoute(
+                            builder: (context) => const Screen7()),
                       );
                     },
                     child: Text(
@@ -307,9 +305,6 @@ class Screen5 extends StatelessWidget {
             ),
           ),
 
-
-
-
           // Play boulder, text and link
           Align(
             alignment: Alignment(1.0, 1.0),
@@ -328,7 +323,9 @@ class Screen5 extends StatelessWidget {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => const Screen6()), // Ensure it navigates back to LandScreen
+                        MaterialPageRoute(
+                            builder: (context) =>
+                                const GameCountDown()), // Ensure it navigates back to LandScreen
                       );
                     },
                     child: Text(
@@ -353,7 +350,7 @@ class Screen5 extends StatelessWidget {
               ],
             ),
           ),
-   
+
           //Rules boulder
           Align(
             alignment: Alignment(0.1, 1.0),
@@ -394,10 +391,6 @@ class Screen5 extends StatelessWidget {
                     ),
                   ),
                 ),
-
-
-           
-            
               ],
             ),
           ),
@@ -406,4 +399,3 @@ class Screen5 extends StatelessWidget {
     );
   }
 }
-
