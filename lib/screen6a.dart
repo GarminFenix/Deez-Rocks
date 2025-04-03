@@ -210,7 +210,7 @@ class _Screen6aState extends State<Screen6a> {
                       onTap: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const Screen5()),
+                          MaterialPageRoute(builder: (context) => Screen5(uid: FirebaseAuth.instance.currentUser!.uid)),
                         );
                       },
                       child: Text(

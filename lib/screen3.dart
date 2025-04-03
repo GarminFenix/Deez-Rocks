@@ -330,7 +330,7 @@ void _nextPage() async {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => const Screen5(),
+            builder: (context) => Screen5(uid: FirebaseAuth.instance.currentUser!.uid),
           ),
         );
         break;
@@ -407,7 +407,7 @@ Future<void> _saveForfeits(String forfeit1, String forfeit2, String forfeit3) as
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const Screen5(),
+          builder: (context) => Screen5(uid: FirebaseAuth.instance.currentUser!.uid),
         ),
       );
     }
@@ -475,7 +475,7 @@ Future<void> _saveForfeits(String forfeit1, String forfeit2, String forfeit3) as
               Navigator.pushReplacement(
                 _storedContext, // Use stored context
                 MaterialPageRoute(
-                  builder: (context) => const Screen5(),
+                  builder: (context) =>  Screen5(uid: FirebaseAuth.instance.currentUser!.uid),
                 ),
               );
             },

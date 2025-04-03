@@ -19,7 +19,8 @@ class Wrapper extends StatelessWidget {
     if (wuser == null) {    
       return LandScreen();                               
       } else {
-      return Screen5();
+      return Screen5(uid: wuser.uid!); // pass the uid to Screen5
+      
     }
   }
 }
