@@ -20,7 +20,11 @@ class DatabaseService{
     List<String> spoolsMade,
     List <String> spoolsToVerify,
     List <String> previousOpponents,
-    List <String> comments 
+    List <String> comments,
+    bool isAvailable,
+    bool isSearching,
+    String status,
+    String matchedWith 
     )  async {
         return await playerProfiles.doc(uid).set({
           'username' : username,
@@ -33,7 +37,12 @@ class DatabaseService{
           'spoolsMade' : spoolsMade,
           'spoolsToVerify' : spoolsToVerify,
           'previousOpponents' : previousOpponents,
-          'comments' : comments
+          'comments' : comments,
+          'status' : status,
+          'isSearching' : isSearching,
+          'isAvailable' : isAvailable,
+          'matchedWith' : matchedWith,
+          'lastActive' : DateTime.now().toUtc().toIso8601String(),
 
         });
     }

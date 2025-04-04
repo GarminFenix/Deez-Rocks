@@ -48,22 +48,24 @@ class _Screen7State extends State<Screen7> {
                         // loading and playing videos from firebase logic
   Future<void> _initializeVideo() async {
   try {
-    // Get current user's UID
     final userId = FirebaseAuth.instance.currentUser?.uid;
     if (userId == null) {
       throw Exception('No user is logged in.');
     }
 
-    //  Get current user's profile
+    // Fetch the current user's profile and spoolsToVerify list
     final userDoc = await FirebaseFirestore.instance
         .collection('player profiles')
         .doc(userId)
         .get();
 
-    //  Get spools from SpoolsToVerify list
-    final spoolsToVerify = (userDoc.data() as Map<String, dynamic>)['spoolsToVerify'] as List<dynamic>?;
-    if (spoolsToVerify != null && spoolsToVerify.isNotEmpty) {
-      final videoUrl = spoolsToVerify[currentVideoIndex]; 
+    final spoolsToVerify =
+        (userDoc.data() as Map<String, dynamic>)['spoolsToVerify']
+            as List<dynamic>?;
+
+    if (spoolsToVerify != null && currentVideoIndex < spoolsToVerify.length) {
+      // Load video from spoolsToVerify
+      final videoUrl = spoolsToVerify[currentVideoIndex];
       print('Loading video URL from spoolsToVerify: $videoUrl');
 
       _controller = VideoPlayerController.networkUrl(Uri.parse(videoUrl));
@@ -76,19 +78,21 @@ class _Screen7State extends State<Screen7> {
       });
 
       await _controller?.initialize();
-      setState(() {}); 
+      setState(() {});
       _controller?.play();
     } else {
-      // If 'spoolsToVerify' is empty, play videos in bucket
+      // Load video from Firebase Storage bucket
       print('No videos in spoolsToVerify. Falling back to Firebase Storage bucket.');
 
-      videoFiles = await FirebaseStorage.instance.ref('testfolder').list(const ListOptions(maxResults: 10)); // Load 10 files at a time
+      videoFiles = await FirebaseStorage.instance
+          .ref('testfolder')
+          .list(const ListOptions(maxResults: 10));
       videoReferences.addAll(videoFiles?.items ?? []);
       nextPageToken = videoFiles?.nextPageToken;
 
       if (videoReferences.isNotEmpty) {
-        // Get the download URL for the first video in the bucket
-        final videoUrl = await videoReferences[currentVideoIndex].getDownloadURL();
+        final videoUrl = await videoReferences[0].getDownloadURL();
+        currentVideoIndex = 0;
 
         _controller = VideoPlayerController.networkUrl(Uri.parse(videoUrl));
         _controller?.addListener(() {
@@ -100,11 +104,11 @@ class _Screen7State extends State<Screen7> {
         });
 
         await _controller?.initialize();
-        setState(() {}); 
+        setState(() {});
         _controller?.play();
       } else {
         setState(() {
-          isLoading = false; 
+          isLoading = false;
         });
       }
     }
@@ -118,36 +122,139 @@ class _Screen7State extends State<Screen7> {
 
 
 
+
   @override                   // stops video playback, releases resources, ensuring no memory leaks
   void dispose() {
     _controller?.dispose();
     super.dispose();
   }
                               // video player logic cont.
-  Future<void> _playNextVideo() async {
-    if (currentVideoIndex < videoReferences.length - 1) {
+ Future<void> _playNextVideo() async {
+  try {
+    _controller?.dispose();
+    _controller = null;
+
+    // Check for videos in spoolsToVerify first
+    final userId = FirebaseAuth.instance.currentUser?.uid;
+    if (userId == null) throw Exception('No user is logged in.');
+
+    final userDoc = await FirebaseFirestore.instance
+        .collection('player profiles')
+        .doc(userId)
+        .get();
+
+    final spoolsToVerify =
+        (userDoc.data() as Map<String, dynamic>)['spoolsToVerify']
+            as List<dynamic>?;
+
+    if (spoolsToVerify != null && currentVideoIndex < spoolsToVerify.length) {
       currentVideoIndex++;
-      final nextVideoUrl = await videoReferences[currentVideoIndex].getDownloadURL();
-      _controller = VideoPlayerController.networkUrl(Uri.parse(nextVideoUrl));
+      final videoUrl = spoolsToVerify[currentVideoIndex];
+      print('Playing next video from spoolsToVerify: $videoUrl');
+
+      // Initialize the next video
+      _controller = VideoPlayerController.networkUrl(Uri.parse(videoUrl));
       await _controller?.initialize();
       setState(() {});
       _controller?.play();
-    } else if (nextPageToken != null) {
-      // Load more videos if available
-      videoFiles = await FirebaseStorage.instance.ref('testfolder').list(ListOptions(maxResults: 10, pageToken: nextPageToken));
-      videoReferences.addAll(videoFiles?.items ?? []);
-      nextPageToken = videoFiles?.nextPageToken;
-
-      if (videoReferences.isNotEmpty && currentVideoIndex < videoReferences.length - 1) {
-        currentVideoIndex++;
-        final nextVideoUrl = await videoReferences[currentVideoIndex].getDownloadURL();
-        _controller = VideoPlayerController.networkUrl(Uri.parse(nextVideoUrl));
-        await _controller?.initialize();
-        setState(() {});
-        _controller?.play();
-      }
+    } else {
+      print('Switching to testfolder bucket videos.');
+      currentVideoIndex = 0;
+      await _initializeVideo();
     }
+  } catch (e) {
+    print("Error playing next video: $e");
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Error loading the next video.")),
+    );
   }
+}
+
+
+
+
+
+// logic to credit 15 rockdollars to maker's account and remove from viewer's spoolstoverify list
+
+Future<void> onVerify() async {
+  try {
+    final userId = FirebaseAuth.instance.currentUser?.uid;
+    if (userId == null) {
+      throw Exception("No user is logged in.");
+    }
+
+    // Fetch the current user's profile
+    final userDoc = await FirebaseFirestore.instance
+        .collection('player profiles')
+        .doc(userId)
+        .get();
+
+    final spoolsToVerify =
+        (userDoc.data() as Map<String, dynamic>)['spoolsToVerify']
+            as List<dynamic>?;
+    if (spoolsToVerify == null || spoolsToVerify.isEmpty) {
+      print("No more videos to verify.");
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("No more videos to verify.")),
+      );
+
+      // Play next video from the `testfolder` bucket
+      await _playNextVideo();
+      return;
+    }
+
+    final videoUrl = spoolsToVerify[currentVideoIndex];
+
+    // Get creator UID from the video metadata
+    final videoMeta = await FirebaseFirestore.instance
+        .collection('videos')
+        .doc(videoUrl)
+        .get();
+
+    if (!videoMeta.exists) {
+      print("Video metadata not found for URL: $videoUrl");
+      throw Exception("Video metadata not found.");
+    }
+
+    final creatorUid = videoMeta['creatorUid'] as String?;
+    if (creatorUid == null) {
+      print("Creator UID is missing in video metadata.");
+      throw Exception("Creator UID is missing.");
+    }
+
+    // Credit 15 rockdollars to the creator
+    await FirebaseFirestore.instance
+        .collection('player profiles')
+        .doc(creatorUid)
+        .update({
+      'rockDollars': FieldValue.increment(15),
+    });
+    print("Credited 15 rockdollars to $creatorUid");
+
+    // Remove video from the user's spoolsToVerify list
+    await FirebaseFirestore.instance
+        .collection('player profiles')
+        .doc(userId)
+        .update({
+      'spoolsToVerify': FieldValue.arrayRemove([videoUrl]),
+    });
+    print("Removed video $videoUrl from spoolsToVerify list.");
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Video Verified! 15 rockdollars credited to the creator.")),
+    );
+
+    // Increment index and load next video
+    currentVideoIndex++;
+    await _initializeVideo();
+  } catch (e) {
+    print("Error verifying video: $e");
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Error verifying video.")),
+    );
+  }
+}
+
 
 
   // Logic to flag and move videos from testfolder to flagged bucket. Does this by deleting and uploading
@@ -513,7 +620,7 @@ Widget commentChild() {
           ),
 
 
-          // Verify boulder, text and link to the next video
+          // Verify boulder, text, and link to the next video
           Positioned(
             right: -13.0.w,
             bottom: -10.0.h,
@@ -528,11 +635,42 @@ Widget commentChild() {
                   top: 75.h,
                   left: 75.w,
                   child: GestureDetector(
-                    onTap: () {
-                      _playNextVideo();                               // plays the next video in the bucket when verified
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Video Verified!')),
-                      );
+                    onTap: () async {
+                      try {
+                        // Fetch the current user ID
+                        final userId = FirebaseAuth.instance.currentUser?.uid;
+                        if (userId == null) {
+                          throw Exception("Error: User not logged in.");
+                        }
+
+                        // Fetch the user's profile and spoolsToVerify list
+                        final userDoc = await FirebaseFirestore.instance
+                            .collection('player profiles')
+                            .doc(userId)
+                            .get();
+
+                        final spoolsToVerify =
+                            (userDoc.data() as Map<String, dynamic>)['spoolsToVerify']
+                                as List<dynamic>?;
+
+                        if (spoolsToVerify != null &&
+                            spoolsToVerify.isNotEmpty &&
+                            spoolsToVerify.contains(currentVideoIndex)) {
+                          // Video is in the spoolsToVerify list, perform verification logic
+                          await onVerify();
+                        } else {
+                          // Play the next video in the bucket if not in spoolsToVerify
+                          await _playNextVideo();
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Video Verified!')),
+                          );
+                        }
+                      } catch (e) {
+                        print("Error in Verify button logic: $e");
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text("Error: Unable to process verification.")),
+                        );
+                      }
                     },
                     child: Text(
                       "Verify",
@@ -541,12 +679,11 @@ Widget commentChild() {
                         color: const Color.fromARGB(255, 255, 255, 255),
                         fontSize: 24.sp,
                         fontWeight: FontWeight.bold,
-                        // drop shadow effect
                         shadows: [
                           Shadow(
                             offset: Offset(2.0.w, 2.0.h),
                             blurRadius: 3.0.sp,
-                            color: Color.fromARGB(255, 0, 0, 0),
+                            color: const Color.fromARGB(255, 0, 0, 0),
                           ),
                         ],
                       ),
@@ -556,6 +693,9 @@ Widget commentChild() {
               ],
             ),
           ),
+
+            
+          
 
           // Home rock, text and link
           Positioned(
@@ -633,18 +773,7 @@ Widget commentChild() {
 
 
 
-          // TEMP BUTTON TO NAV TO UPLOAD
-          Positioned(
-            child: ElevatedButton(
-              onPressed:(){
-                Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const Screen6a()), 
-              );
-              },
-              child: Text('Temp upload button'),
-              ),
-            ),
+          
         ],
       ),
     );
