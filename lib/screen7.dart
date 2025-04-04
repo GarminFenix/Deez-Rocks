@@ -576,7 +576,7 @@ Widget commentChild() {
                       _controller?.pause();                   // pauses video when home pressed
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => const Screen5()), // Ensure it navigates back to home screen
+                        MaterialPageRoute(builder: (context) => Screen5(uid: FirebaseAuth.instance.currentUser?.uid ?? '')), // Ensure it navigates back to home screen
                       );
                     },
                     child: Text(
