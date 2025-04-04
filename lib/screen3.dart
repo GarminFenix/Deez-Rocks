@@ -627,7 +627,7 @@ Future<bool> _uploadPictureToFirebase(File image) async {
 
           
          
-        //TEMPORARY BUTTON TO VIEW PAGES- NEEDS TO BE REMOVED    
+        /*//TEMPORARY BUTTON TO VIEW PAGES- NEEDS TO BE REMOVED    
              ElevatedButton(
               onPressed: () async {
                 if (_currentPageIndex < 2) {
@@ -643,7 +643,7 @@ Future<bool> _uploadPictureToFirebase(File image) async {
               }
               },
           child: Text("Temporary"),
-         ),
+         ),*/
           
           
             Align(
@@ -659,6 +659,10 @@ Future<bool> _uploadPictureToFirebase(File image) async {
                       Positioned(
                         top: 75.h,
                         left: 75.w,
+                        child: Semantics(
+                          label: 'Back button',
+                          hint: 'Press to go back to home screen',
+                          button: true,
                         child: ElevatedButton(
                           onPressed: _previousPage,
                           style: ElevatedButton.styleFrom(
@@ -683,6 +687,7 @@ Future<bool> _uploadPictureToFirebase(File image) async {
                           ),
                         ),
                       ),
+                      ),
                 ],
               ),
             ),
@@ -702,6 +707,14 @@ Future<bool> _uploadPictureToFirebase(File image) async {
                         Positioned(
                           top: 75.h,
                           left: 75.w,
+                          child: Semantics(
+                            label: 'Next button',
+                            hint: 'Press to go to the next step',
+                            button: true,
+                            child: Semantics(
+                              label: 'Next button',
+                              hint: 'Press to go to the next step',
+                              button: true,
                           child: ElevatedButton(
                             onPressed: _nextPage,
                             style: ElevatedButton.styleFrom(
@@ -727,6 +740,8 @@ Future<bool> _uploadPictureToFirebase(File image) async {
                       ),
                     ),
                    ),
+                        ),
+                        ),
                   ],
                  ),
                ),
@@ -771,7 +786,11 @@ Future<bool> _uploadPictureToFirebase(File image) async {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  Container(
+                  Semantics(
+                    label: 'Email input box',
+                    hint: 'Enter your email address',
+                    textField: true,
+                  child: Container(
                     width: 330.w,
                     height: 50.h,
                     padding: EdgeInsets.all(16.0),
@@ -782,7 +801,7 @@ Future<bool> _uploadPictureToFirebase(File image) async {
                         color: Colors.white)),
 
 
-                    child: TextFormField(
+                     child: TextFormField(
                       textAlign: TextAlign.center,
                       controller: widget.emailController,
                       decoration: InputDecoration(
@@ -798,11 +817,15 @@ Future<bool> _uploadPictureToFirebase(File image) async {
                       },
                     ),
                    ),
+                  ),
                
                   SizedBox(height: 40.h),
 
-
-                  Container(
+                  Semantics(
+                    label: 'Username input box',
+                    hint: 'Enter your username',
+                    textField: true,
+                  child: Container(
                     width: 330.w,
                     height: 50.h,
                     padding: EdgeInsets.all(16.0),
@@ -829,12 +852,16 @@ Future<bool> _uploadPictureToFirebase(File image) async {
                       },
                     ),
                    ),
+                  ),
 
 
                    SizedBox(height: 40.h),
 
-
-                    Container(
+                Semantics(
+                  label: 'Password input box',
+                  hint: 'Enter your password here',
+                  textField: true,
+                    child: Container(
                       width: 330.w,
                       height: 50.h,
                       padding: EdgeInsets.all(16.0),
@@ -862,6 +889,7 @@ Future<bool> _uploadPictureToFirebase(File image) async {
                                   },
                               ),
                     ),
+                ),
                   ],
                 ),
               ),
@@ -932,6 +960,9 @@ class _UploadProfilePictureState extends State<UploadProfilePicture> {
       children: [
         Align(
           alignment: Alignment(0.0, -0.7),
+          child: Semantics(
+            label: 'Upload your profile picture here',
+            hint: 'You can upload a profile picture here or later',
           child: const Text(
             "   Upload your\n profile picture",
             style: TextStyle(
@@ -941,6 +972,7 @@ class _UploadProfilePictureState extends State<UploadProfilePicture> {
               fontWeight: FontWeight.w500,
             ),
           ),
+        ),
         ),
         Align(
           alignment: Alignment.center,
@@ -966,20 +998,30 @@ class _UploadProfilePictureState extends State<UploadProfilePicture> {
                   ),
                   child: Row(
                     children: [
-                      IconButton(
+                      Semantics(
+                        label: 'upload from gallery',
+                        hint: 'Tap here to upload a picture from your gallery',
+                        button: true,
+                      child: IconButton(
                         icon: const Icon(Icons.search),
                         onPressed: () async {
                           await uploadProfilePicture(ImageSource.gallery);
                         },
                       )
+                      ),
                     ],
                   ),
                 ),
-                IconButton(
+                Semantics(
+                  label: 'upload from camera',
+                  hint: 'Tap here to upload a picture from your camera',
+                  button: true,
+                child: IconButton(
                   icon: const Icon(Icons.upload),
                   onPressed: () async {
                     await uploadProfilePicture(ImageSource.camera);
                   },
+                ),
                 ),
               ],
             ),
@@ -1041,8 +1083,11 @@ class EnterForfeits extends StatefulWidget {
              ),
            ),
           ),
-        
-        Container(
+        Semantics(
+          label: 'Forfeit 1 input box',
+          hint: 'Enter your forfeit here',
+          textField: true,
+        child: Container(
             width: 330.w,
             height: 80.h,
             padding: EdgeInsets.all(16.0),
@@ -1064,12 +1109,16 @@ class EnterForfeits extends StatefulWidget {
                 )
               )
         ),
+        ),
 
         SizedBox(height: 10.h),
 
 
-
-        Container(
+        Semantics(
+          label: 'Forfeit 2 input box',
+          hint: 'Enter your second forfeit here',
+          textField: true,
+        child: Container(
             width: 330.w,
             height: 80.h,
             padding: EdgeInsets.all(16.0),
@@ -1091,12 +1140,16 @@ class EnterForfeits extends StatefulWidget {
                 )
               )
         ),
+        ),
 
         SizedBox(height: 10.h),
 
 
-
-        Container(
+      Semantics(
+          label: 'Forfeit 3 input box',
+          hint: 'Enter your third forfeit here',
+          textField: true,
+        child: Container(
             width: 330.w,
             height: 80.h,
             padding: EdgeInsets.all(16.0),
@@ -1117,6 +1170,7 @@ class EnterForfeits extends StatefulWidget {
                 )
                 )
               )
+        ),
         ),
 
         if (_errorMessage != null)
