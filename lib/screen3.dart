@@ -211,11 +211,16 @@ Future<UserCredential?> _signUp() async {
           "Forfeit placeholder 2",
           "Forfeit placeholder 3",
           "last opponent placeholder",
-          0, //  rockDollars
+          30, //  rockDollars
           [], // spoolsMade 
           [], // spoolsToVerify 
           [], // previousOpponents 
           [], // comments
+          false, // isAvailable
+          false, // isSearching
+          "", // status
+          "" //matchedwith
+
         );
 
         return userCredential;
@@ -290,8 +295,12 @@ void _nextPage() async {
             "Forfeit placeholder 2",
             "Forfeit placeholder 3",
             "last opponent placeholder",
-            0,
+            30,
             [], [], [], [],
+            false, // isAvailable
+      false, // isSearching
+      "", // status
+      "" //matchedwith
           );
           _currentPageIndex++;
         }
@@ -396,11 +405,15 @@ Future<void> _saveForfeits(String forfeit1, String forfeit2, String forfeit3) as
         forfeit2,
         forfeit3,
         "last opponent placeholder",
-        0, // rockDollars
+        30, // rockDollars
         [], // Placeholder for spoolsMade
         [], 
         [], 
         [],
+        false, // isAvailable
+      false, // isSearching
+      "", // status
+      "" //matchedwith
       );
 
       print('Forfeits saved successfully.');
@@ -526,11 +539,16 @@ Future<bool> _uploadPictureToFirebase(File image) async {
       _forfeit2,
       _forfeit3,
       "LastOpponentPlaceholder",
-      0,
+      30,
       [],
       [],
       [],
       [],
+      false, // isAvailable
+      false, // isSearching
+      "", // status
+      "" //matchedwith
+      
     );
 
     setState(() {

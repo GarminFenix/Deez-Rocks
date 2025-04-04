@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+/*import 'package:flutter/material.dart';
 import 'package:deez_nuts_build_1/screen6.dart';
 
 // final int score;
@@ -35,3 +35,4 @@ import 'package:deez_nuts_build_1/screen6.dart';
 //   });
 // }
 
+*/

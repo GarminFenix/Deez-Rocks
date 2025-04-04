@@ -10,6 +10,8 @@ import 'database.dart';
 import 'package:provider/provider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'dart:math';
+import 'myuser.dart';
 
 
 
@@ -26,6 +28,64 @@ class _Screen6aState extends State<Screen6a> {
   PlatformFile? pickedFile;
   UploadTask? uploadTask;
   bool isUploading = false;
+
+  String forfeitText = "Loading forfeit...";
+  bool isLoading = true;
+
+@override
+  void initState() {
+    super.initState();
+    fetchOpponentForfeit();
+  }
+
+  Future<void> fetchOpponentForfeit() async {
+    try {
+      // Fetch the current user's profile
+      final MyUser? myUser = Provider.of<MyUser?>(context, listen: false);
+      final String playerUid = myUser?.uid ?? '';
+      if (playerUid.isEmpty) throw Exception("User UID is null or empty");
+
+      // Get the player's profile data
+      DocumentSnapshot playerProfile = await FirebaseFirestore.instance
+          .collection('player profiles')
+          .doc(playerUid)
+          .get();
+
+      if (!playerProfile.exists) throw Exception("Player profile not found");
+
+      // Get the opponent's UID from the `lastOpponent` field
+      String lastOpponentUid = playerProfile['lastOpponent'];
+      if (lastOpponentUid.isEmpty) throw Exception("Opponent UID is missing");
+
+      // Fetch the opponent's profile data
+      DocumentSnapshot opponentProfile = await FirebaseFirestore.instance
+          .collection('player profiles')
+          .doc(lastOpponentUid)
+          .get();
+
+      if (!opponentProfile.exists) throw Exception("Opponent profile not found");
+
+      // Randomly select one of the forfeits
+      List<String> forfeits = [
+        opponentProfile['forfeit1'],
+        opponentProfile['forfeit2'],
+        opponentProfile['forfeit3'],
+      ];
+      String randomForfeit = forfeits[Random().nextInt(forfeits.length)];
+
+      // Update the forfeit text
+      setState(() {
+        forfeitText = randomForfeit;
+        isLoading = false;
+      });
+    } catch (error) {
+      print("Error fetching opponent forfeit: $error");
+      setState(() {
+        forfeitText = "Error loading forfeit";
+        isLoading = false;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,37 +106,56 @@ class _Screen6aState extends State<Screen6a> {
               ),
             ),
       
-            // "Forfeit" text
-            Positioned(
-              top: 145.h,
-              left: 120.5.w,
-              child: Text(
-                "Forfeit",
-                style: TextStyle(
-                  fontFamily: 'KyivTypeTitling',
-                  color: const Color.fromARGB(255, 255, 255, 255),
-                  fontSize: 48.sp,
-                  fontWeight: FontWeight.bold,
-                  decoration: TextDecoration.underline,
-                  decorationColor: Color.fromARGB(255, 255, 255, 255),
-                  decorationThickness: 1.0.sp,
-                  shadows: [
-                    Shadow(
-                      offset: Offset(2.0.w, 2.0.h),
-                      blurRadius: 3.0.sp,
-                      color: Color.fromARGB(255, 0, 0, 0),
+                  // "Forfeit" text inside a styled box
+              Positioned(
+                top: 145.h,
+                left: 55.w,
+                child: Container(
+                  width: 300.w, // Define the box width
+                  height: 150.h, // Define the box height
+                  decoration: BoxDecoration(
+                    color: const Color.fromARGB(255, 0, 0, 0).withOpacity(0.5), // Semi-transparent black background
+                    borderRadius: BorderRadius.circular(10), // Rounded corners
+                    border: Border.all(
+                      color: const Color.fromARGB(255, 255, 255, 255), // White border
+                      width: 2.0,
                     ),
-                  ],
+                  ),
+                  padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 15.w), // Add padding inside the box
+                  child: Center(
+                    child: Text(
+                      isLoading ? "Loading forfeit..." : forfeitText,
+                      textAlign: TextAlign.center, // Centers the text within the box
+                      maxLines: 3, // Allow up to 3 lines
+                      overflow: TextOverflow.ellipsis, // Handles overflow text gracefully
+                      style: TextStyle(
+                        fontFamily: 'KyivTypeTitling',
+                        color: const Color.fromARGB(255, 255, 255, 255),
+                        fontSize: 30.sp, // Adjusted to ensure readability with multiline text
+                        fontWeight: FontWeight.bold,
+                        decoration: TextDecoration.underline,
+                        decorationColor: const Color.fromARGB(255, 255, 255, 255),
+                        decorationThickness: 1.0.sp,
+                        shadows: [
+                          Shadow(
+                            offset: Offset(2.0.w, 2.0.h),
+                            blurRadius: 3.0.sp,
+                            color: const Color.fromARGB(255, 0, 0, 0),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
               ),
-            ),
-      
+
+
                         
             
             // Button that opens the spool rules dialogue box and when confirmed calls the method for capturing video
             Positioned(
-              top: 300.0.h,
-              left: 120.5.w,
+              top: 350.0.h,
+              left: 130.5.w,
               child: ElevatedButton(
                 onPressed: () => showDialog<String>(                     // alert pop up box when pressed
                   context: context,
@@ -275,107 +354,93 @@ class _Screen6aState extends State<Screen6a> {
     );
   }
 
-    // custom method to capture video from camera and upload it
-Future<void> cameraFile() async {
-  final picker = ImagePicker();
-  final XFile? pickedFile = await picker.pickVideo(
-    source: ImageSource.camera,
-    maxDuration: Duration(seconds: 60), // limits duration of video to 60 seconds
-  );
-  if (pickedFile == null) return;
 
-  setState(() {
-    isUploading = true; // Show a progress indicator
-  });
+    // custom method to upload and navigate to home
+  Future<void> cameraFile() async {
+    final picker = ImagePicker();
+    final XFile? pickedFile = await picker.pickVideo(
+      source: ImageSource.camera,
+      maxDuration: Duration(seconds: 60), // Limits duration of video to 60 seconds
+    );
+    if (pickedFile == null) return;
 
-  // Upload the video to Firebase Storage
-  final filePath = 'testfolder/${pickedFile.name}';
-  final file = File(pickedFile.path);
+    setState(() {
+      isUploading = true; // Show a progress indicator
+    });
 
-  final ref = FirebaseStorage.instance.ref().child(filePath);
+    // Upload the video to Firebase Storage
+    final filePath = 'testfolder/${pickedFile.name}';
+    final file = File(pickedFile.path);
 
-  final uploadTask = ref.putFile(
-    file,
-    SettableMetadata(
-      cacheControl: 'public, max-age=3600',
-      contentType: 'video/mp4',
-    ),
-  );
+    final ref = FirebaseStorage.instance.ref().child(filePath);
 
-  final snapshot = await uploadTask.whenComplete(() {});
-  final urlDownload = await snapshot.ref.getDownloadURL();
-  print('Download Link: $urlDownload');
+    final uploadTask = ref.putFile(
+      file,
+      SettableMetadata(
+        cacheControl: 'public, max-age=3600',
+        contentType: 'video/mp4',
+      ),
+    );
 
-  try {
-    // Update current user's profile with the uploaded video URL
-    final userId = FirebaseAuth.instance.currentUser?.uid;
-    if (userId != null) {
-      final databaseService = DatabaseService(uid: userId);
+    final snapshot = await uploadTask.whenComplete(() {});
+    final urlDownload = await snapshot.ref.getDownloadURL();
+    print('Download Link: $urlDownload');
 
-      // Add the video URL to the 'spoolsMade' field in the current user's profile
-      await databaseService.playerProfiles.doc(userId).update({
-        'spoolsMade': FieldValue.arrayUnion([urlDownload]), // Append the video URL
-      });
+    try {
+      // Update current user's profile with the uploaded video URL
+      final userId = FirebaseAuth.instance.currentUser?.uid;
+      if (userId != null) {
+        final databaseService = DatabaseService(uid: userId);
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Video URL added to your profile successfully.')),
-      );
-
-      // Fetch 'lastOpponent' field from the current user's profile
-      final userDoc = await databaseService.playerProfiles.doc(userId).get();
-      final lastOpponentId = (userDoc.data() as Map<String, dynamic>)['lastOpponent'];
-
-
-      if (lastOpponentId != null) {
-        // Update the last opponent's 'spoolsToVerify' field
-        await databaseService.playerProfiles.doc(lastOpponentId).update({
-          'spoolsToVerify': FieldValue.arrayUnion([urlDownload]),
+        // Add the video URL to the 'spoolsMade' field in the current user's profile
+        await databaseService.playerProfiles.doc(userId).update({
+          'spoolsMade': FieldValue.arrayUnion([urlDownload]),
         });
 
-        print('Video URL added to last opponent\'s spoolsToVerify field.');
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Video URL added to opponent\'s profile successfully.')),
-        );
-      } else {
-        print('Error: No opponent found for current user.');
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('No opponent found to update.')),
-        );
+        // Fetch 'lastOpponent' field from the current user's profile
+        final userDoc = await databaseService.playerProfiles.doc(userId).get();
+        final lastOpponentId = (userDoc.data() as Map<String, dynamic>)['lastOpponent'];
+
+        if (lastOpponentId != null) {
+          // Update the last opponent's 'spoolsToVerify' field
+          await databaseService.playerProfiles.doc(lastOpponentId).update({
+            'spoolsToVerify': FieldValue.arrayUnion([urlDownload]),
+          });
+        }
       }
-    } else {
-      print('Error: User ID is null');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to find user profile.')),
-      );
+    } catch (e) {
+      print('Failed to update user or opponent profile: $e');
     }
-  } catch (e) {
-    print('Failed to update user or opponent profile: $e');
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Failed to update profiles.')),
+
+    setState(() {
+      isUploading = false; // Hide the progress indicator
+    });
+
+    // Show success dialog
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Upload Successful'),
+          content: Text('Your video has been uploaded and added to your profile and opponent\'s profile.'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // Dismiss the dialog
+                // Navigate to Screen5 after dialog is dismissed
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        Screen5(uid: FirebaseAuth.instance.currentUser?.uid ?? ''),
+                  ),
+                );
+              },
+              child: Text('OK'),
+            ),
+          ],
+        );
+      },
     );
   }
-
-  setState(() {
-    isUploading = false; // Hide the progress indicator
-  });
-
-  // Show success dialog
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        title: Text('Upload Successful'),
-        content: Text('Your video has been uploaded and added to your profile and opponent\'s profile.'),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-            child: Text('OK'),
-          ),
-        ],
-      );
-    },
-  );
-}
 }

@@ -1,4 +1,4 @@
-import 'package:deez_nuts_build_1/screen5.dart';
+/*import 'package:deez_nuts_build_1/screen5.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart'; // Import flutter_screenutil
 import 'package:deez_nuts_build_1/screen6.dart';
@@ -360,4 +360,4 @@ class CountThree extends StatelessWidget {
       ),
     );
   }
-}
+}*/

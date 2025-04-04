@@ -11,6 +11,7 @@ import 'screen2.dart';
 import 'package:deez_nuts_build_1/auth.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'database.dart';
+import 'screen6_start_countdown.dart';
 
 // screen 5 is the Home (in terms of the game) screen!!!
 
@@ -2947,7 +2948,7 @@ void startGame(String opponentId) async {
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) => Screen6(opponentId: opponentId),
+        builder: (context) => StartCountDown(opponentId: opponentId),
       ),
     );
   }
