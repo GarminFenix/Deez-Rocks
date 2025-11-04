@@ -29,15 +29,23 @@ class LandScreen extends StatelessWidget {
             alignment: Alignment(-2.4, -1.0),
             child: Stack(
               children: [
-                Image.asset(
-                  'assets/images/boulder_link_sc1.png',
-                  width: 301.6.w, // w scales to different screen sizes
-                  height: 301.6.h, // h scales to different screen sizes
+                Semantics(
+                  label: 'Boulder with link to Rules',
+                  excludeSemantics: true,
+                  child: Image.asset(
+                    'assets/images/boulder_link_sc1.png',
+                    width: 301.6.w, // w scales to different screen sizes
+                    height: 301.6.h, // h scales to different screen sizes
+                  ),
                 ),
                 Positioned(
                   top: 110.h,
                   left: 125.w,
                   // link to take to screen2 ie Rules page
+                  child: Semantics(
+                    label: 'Rules Button',
+                    hint: 'Tap to view the rules page',
+                    button: true,
                   child: GestureDetector(
                     onTap: () {
                       Navigator.push(
@@ -64,6 +72,7 @@ class LandScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+                ),
               ],
             ),
           ),
@@ -73,16 +82,24 @@ class LandScreen extends StatelessWidget {
             alignment: Alignment(1.5, -1),
             child: Stack(
               children: [
-                Image.asset(
-                  'assets/images/boulder_link_sc1.png',
-                  width: 301.6.w,
-                  height: 301.6.h,
+                Semantics(
+                  label: 'Boulder image',
+                  excludeSemantics: true,
+                  child: Image.asset(
+                    'assets/images/boulder_link_sc1.png',
+                    width: 301.6.w,
+                    height: 301.6.h,
+                  ),
                 ),
                 Positioned(
                   top: 110.h,
                   left: 115.w,
                   // link to screen 7 spools
-                  child: GestureDetector(
+                  child: Semantics(
+                    label: 'Spool button',
+                    hint: 'Tap to view the spools page',
+                    button: true,
+                    child: GestureDetector(
                     onTap: () {
                       Navigator.push(
                         context,
@@ -108,6 +125,7 @@ class LandScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+                ),
               ],
             ),
           ),
@@ -117,15 +135,24 @@ class LandScreen extends StatelessWidget {
             alignment: Alignment(1.5, 1.1),
             child: Stack(
               children: [
-                Image.asset(
+                Semantics(
+                  label: 'Boulder image',
+                  excludeSemantics: true,
+                  child: Image.asset(
                   'assets/images/boulder_link_sc1.png',
                   width: 301.6.w,
                   height: 301.6.h,
+                ),
                 ),
                 Positioned(
                   top: 125.h,
                   left: 125.w,
                   // link to screen 4 login
+                  child: Semantics(
+                    label: 'Login button',
+                    hint: 'Tap to view the login page',
+                    button: true,
+                  
                   child: GestureDetector(
                     onTap: () {
                       Navigator.push(
@@ -152,6 +179,7 @@ class LandScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+                ),
               ],
             ),
           ),
@@ -161,15 +189,23 @@ class LandScreen extends StatelessWidget {
             alignment: Alignment(-2.4, 1.1),
             child: Stack(
               children: [
-                Image.asset(
+                Semantics(
+                  label: 'Boulder image',
+                  excludeSemantics: true,
+                  child: Image.asset(
                   'assets/images/boulder_link_sc1.png',
                   width: 301.6.w,
                   height: 301.6.h,
+                  ),
                 ),
                 Positioned(
                   top: 125.h,
                   left: 98.w,
                   // link to screen 3 register
+                  child: Semantics(
+                    label: 'Register button',
+                    hint: 'Tap to view the register page',
+                    button: true,
                   child: GestureDetector(
                     onTap: () {
                       Navigator.push(
@@ -196,6 +232,7 @@ class LandScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+                ),
               ],
             ),
           ),
@@ -205,6 +242,15 @@ class LandScreen extends StatelessWidget {
             alignment: Alignment(0.0, 0.0),
             child: Stack(
               children: [
+                Semantics(
+                  label: 'Deez Rocks logo on boulder image',
+                  excludeSemantics: true,
+                  child: Image.asset(
+                    'assets/images/deez_rocks.png',
+                    width: 376.0.w,
+                    height: 376.0.h,
+                  ),
+                ),
                 Image.asset(
                   'assets/images/deez_rocks.png',
                   width: 376.0.w,

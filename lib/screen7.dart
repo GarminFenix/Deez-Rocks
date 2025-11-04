@@ -46,122 +46,89 @@ class _Screen7State extends State<Screen7> {
 
 
                         // loading and playing videos from firebase logic
-  Future<void> _initializeVideo() async {
+Future<void> _initializeVideo() async {
   try {
     final userId = FirebaseAuth.instance.currentUser?.uid;
-    if (userId == null) {
-      throw Exception('No user is logged in.');
-    }
+    if (userId == null) throw Exception('No user is logged in.');
 
-    // Fetch the current user's profile and spoolsToVerify list
+    // Fetch user profile and spoolsToVerify list
     final userDoc = await FirebaseFirestore.instance
         .collection('player profiles')
         .doc(userId)
         .get();
 
-    final spoolsToVerify =
-        (userDoc.data() as Map<String, dynamic>)['spoolsToVerify']
-            as List<dynamic>?;
+    final spoolsToVerify = 
+        (userDoc.data()?['spoolsToVerify'] as List<dynamic>?) ?? [];
 
-    if (spoolsToVerify != null && currentVideoIndex < spoolsToVerify.length) {
+    if (spoolsToVerify.isNotEmpty && currentVideoIndex < spoolsToVerify.length) {
       // Load video from spoolsToVerify
       final videoUrl = spoolsToVerify[currentVideoIndex];
-      print('Loading video URL from spoolsToVerify: $videoUrl');
+      print('Playing video from spoolsToVerify: $videoUrl');
 
-      _controller = VideoPlayerController.networkUrl(Uri.parse(videoUrl));
-      _controller?.addListener(() {
-        if (_controller != null && _controller!.value.isInitialized) {
-          setState(() {
-            isLoading = false;
-          });
-        }
-      });
-
-      await _controller?.initialize();
-      setState(() {});
-      _controller?.play();
+      await _loadVideo(videoUrl);
     } else {
-      // Load video from Firebase Storage bucket
-      print('No videos in spoolsToVerify. Falling back to Firebase Storage bucket.');
-
-      videoFiles = await FirebaseStorage.instance
-          .ref('testfolder')
-          .list(const ListOptions(maxResults: 10));
-      videoReferences.addAll(videoFiles?.items ?? []);
-      nextPageToken = videoFiles?.nextPageToken;
-
-      if (videoReferences.isNotEmpty) {
-        final videoUrl = await videoReferences[0].getDownloadURL();
-        currentVideoIndex = 0;
-
-        _controller = VideoPlayerController.networkUrl(Uri.parse(videoUrl));
-        _controller?.addListener(() {
-          if (_controller != null && _controller!.value.isInitialized) {
-            setState(() {
-              isLoading = false;
-            });
-          }
-        });
-
-        await _controller?.initialize();
-        setState(() {});
-        _controller?.play();
-      } else {
-        setState(() {
-          isLoading = false;
-        });
-      }
+      // Fallback to Firebase Storage bucket
+      await _loadNextVideoFromStorage();
     }
   } catch (e) {
-    print('Error loading video: $e');
+    print('Error initializing video: $e');
     setState(() {
       isLoading = false;
     });
   }
 }
 
+Future<void> _loadVideo(String videoUrl) async {
+  try {
+    _controller = VideoPlayerController.networkUrl(Uri.parse(videoUrl));
+    _controller?.addListener(() {
+      if (_controller!.value.isInitialized) {
+        setState(() {
+          isLoading = false;
+        });
+      }
+    });
 
-
-
-  @override                   // stops video playback, releases resources, ensuring no memory leaks
-  void dispose() {
-    _controller?.dispose();
-    super.dispose();
+    await _controller?.initialize();
+    setState(() {});
+    _controller?.play();
+  } catch (e) {
+    print('Error loading video: $e');
   }
-                              // video player logic cont.
- Future<void> _playNextVideo() async {
+}
+
+Future<void> _loadNextVideoFromStorage() async {
+  try {
+    if (videoReferences.isEmpty) {
+      // Fetch videos if not already loaded
+      videoFiles = await FirebaseStorage.instance
+          .ref('testfolder')
+          .list(const ListOptions(maxResults: 10));
+      videoReferences.addAll(videoFiles?.items ?? []);
+      nextPageToken = videoFiles?.nextPageToken;
+    }
+
+    if (currentVideoIndex < videoReferences.length) {
+      final videoUrl = await videoReferences[currentVideoIndex].getDownloadURL();
+      print('Playing video from storage: $videoUrl');
+
+      await _loadVideo(videoUrl);
+      currentVideoIndex++; // Increment index after successful loading
+    } else {
+      print('No more videos to play in storage.');
+    }
+  } catch (e) {
+    print('Error loading video from storage: $e');
+  }
+}
+
+Future<void> _playNextVideo() async {
   try {
     _controller?.dispose();
     _controller = null;
 
-    // Check for videos in spoolsToVerify first
-    final userId = FirebaseAuth.instance.currentUser?.uid;
-    if (userId == null) throw Exception('No user is logged in.');
-
-    final userDoc = await FirebaseFirestore.instance
-        .collection('player profiles')
-        .doc(userId)
-        .get();
-
-    final spoolsToVerify =
-        (userDoc.data() as Map<String, dynamic>)['spoolsToVerify']
-            as List<dynamic>?;
-
-    if (spoolsToVerify != null && currentVideoIndex < spoolsToVerify.length) {
-      currentVideoIndex++;
-      final videoUrl = spoolsToVerify[currentVideoIndex];
-      print('Playing next video from spoolsToVerify: $videoUrl');
-
-      // Initialize the next video
-      _controller = VideoPlayerController.networkUrl(Uri.parse(videoUrl));
-      await _controller?.initialize();
-      setState(() {});
-      _controller?.play();
-    } else {
-      print('Switching to testfolder bucket videos.');
-      currentVideoIndex = 0;
-      await _initializeVideo();
-    }
+    currentVideoIndex++;
+    await _initializeVideo(); // Re-initialize to play the next video
   } catch (e) {
     print("Error playing next video: $e");
     ScaffoldMessenger.of(context).showSnackBar(
@@ -170,18 +137,10 @@ class _Screen7State extends State<Screen7> {
   }
 }
 
-
-
-
-
-// logic to credit 15 rockdollars to maker's account and remove from viewer's spoolstoverify list
-
 Future<void> onVerify() async {
   try {
     final userId = FirebaseAuth.instance.currentUser?.uid;
-    if (userId == null) {
-      throw Exception("No user is logged in.");
-    }
+    if (userId == null) throw Exception("No user is logged in.");
 
     // Fetch the current user's profile
     final userDoc = await FirebaseFirestore.instance
@@ -189,16 +148,16 @@ Future<void> onVerify() async {
         .doc(userId)
         .get();
 
-    final spoolsToVerify =
-        (userDoc.data() as Map<String, dynamic>)['spoolsToVerify']
-            as List<dynamic>?;
-    if (spoolsToVerify == null || spoolsToVerify.isEmpty) {
+    final spoolsToVerify = 
+        (userDoc.data()?['spoolsToVerify'] as List<dynamic>?) ?? [];
+
+    if (spoolsToVerify.isEmpty || currentVideoIndex >= spoolsToVerify.length) {
       print("No more videos to verify.");
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text("No more videos to verify.")),
       );
 
-      // Play next video from the `testfolder` bucket
+      // Play the next video from the `testfolder` bucket
       await _playNextVideo();
       return;
     }
@@ -211,16 +170,10 @@ Future<void> onVerify() async {
         .doc(videoUrl)
         .get();
 
-    if (!videoMeta.exists) {
-      print("Video metadata not found for URL: $videoUrl");
-      throw Exception("Video metadata not found.");
-    }
+    if (!videoMeta.exists) throw Exception("Video metadata not found.");
 
     final creatorUid = videoMeta['creatorUid'] as String?;
-    if (creatorUid == null) {
-      print("Creator UID is missing in video metadata.");
-      throw Exception("Creator UID is missing.");
-    }
+    if (creatorUid == null) throw Exception("Creator UID is missing.");
 
     // Credit 15 rockdollars to the creator
     await FirebaseFirestore.instance
@@ -254,6 +207,7 @@ Future<void> onVerify() async {
     );
   }
 }
+
 
 
 

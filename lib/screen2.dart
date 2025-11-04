@@ -10,12 +10,12 @@ class Screen2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ScrollController _scrollController = ScrollController();
+    
 
     return Scaffold(
       backgroundColor: Color.fromRGBO(13, 169, 253, 1.0),
       body: Stack(
         children: [
-
           // Large background boulder. 
           Positioned(
             top: -50.h,
@@ -25,7 +25,6 @@ class Screen2 extends StatelessWidget {
               height: 700.h,
               child: Image.asset(
                 'assets/images/large_back_boulder.png',
-                
               ),
             ),
           ),
@@ -34,6 +33,9 @@ class Screen2 extends StatelessWidget {
           Positioned(
             top: 100.h,
             left: 140.w,
+            child: Semantics(
+              label: 'Rules title',
+              hint: 'Describes the rules of the game',
             child: Text(
               "Rules",
               style: TextStyle(
@@ -54,12 +56,16 @@ class Screen2 extends StatelessWidget {
                 ],
               ),
             ),
+            ),
           ),
 
           // Scrolling Rules text container
           Positioned(
             top: 170.h,
             left: 30.w,
+            child: Semantics(
+              label: 'Rules',
+              hint: 'Detailed information about the rules of the game',
             child: Container(
               width: 350.w, 
               height: 300.h, 
@@ -77,6 +83,7 @@ class Screen2 extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
+
                       // rule 1 text
                       Text(
                         "1. Each player starts with 30 Rock Dollars",
@@ -190,6 +197,7 @@ class Screen2 extends StatelessWidget {
               ),
             ),
           ),
+          ),
 
           // Back boulder, text, and link
           Positioned(
@@ -205,6 +213,10 @@ class Screen2 extends StatelessWidget {
                 Positioned(
                   top: 75.h,
                   left: 75.w,
+                  child: Semantics(
+                    label: 'Back button to home screen',
+                    hint: 'Link to go back to the home screen',
+                    button: true,
                   child: GestureDetector(
                     onTap: () {
                       Navigator.push(
@@ -230,6 +242,7 @@ class Screen2 extends StatelessWidget {
                       ),
                     ),
                   ),
+                ),
                 ),
               ],
             ),

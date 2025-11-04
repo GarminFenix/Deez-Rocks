@@ -1,112 +1,82 @@
-<<<<<<< HEAD
-# deez_nuts_build_1
-
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-=======
 # Deez Rocks
 
+A multiplayer mobile game built with Flutter and Firebase. Players challenge each other to best-of-three rock‑paper‑scissors matches, wager and earn an in‑game currency called Rock Dollars, and enforce light social‑verification through short video "spools" submitted by losers to prove forfeits.
 
+> ⚠️ **Concept Notice**  
+> The game mechanics, social verification system, and branding of Deez Rocks are original creations. While the code is open-source under the MIT License, commercial use of the game idea — including the “spool” mechanic and Rock Dollar system — requires explicit permission from the creator.
 
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.cis.strath.ac.uk/wrb24158/deez-rocks.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.cis.strath.ac.uk/wrb24158/deez-rocks/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
+Brief highlights:
+- Real‑time matchmaking with Firestore documents for pending/confirmed matches
+- Per‑game state stored in Firestore (choices, round winners, scores)
+- Profile registration (email/password), profile pictures stored in Firebase Storage
+- Spool upload, community verification and moderation workflow
+- Responsive UI using flutter_screenutil for different screen sizes
+________________________________________
+## Features
+•	Authentication: Email/password and anonymous sign in using Firebase Auth
+•	Profiles: Username, profile picture, three forfeits, Rock Dollars balance stored in Firestore
+•	Matchmaking: Search, invite/accept/decline flows using a matchingRoom collection; safe checks to ensure both players accept before starting a match
+•	Gameplay: Best of three rock paper scissors rounds; per round choices written to Firestore; winner determined server side logic in app via Firestore sync
+•	Spools: Loser records a video spool (up to 60s), uploads to Firebase Storage; creator gets credited, opponent verifies and community can flag content
+•	Moderation & Reporting: Flagging videos moves them to a flagged storage area and a forfeit report collection for manual review
+•	Comments & Sharing: Comment stream and ability to share spools (local temp download + share)
+•	Device permissions: Camera and storage access via permission_handler and image_picker
+________________________________________
+## Quick start (development)
+Prerequisites
+•	Flutter (stable) installed and configured
+•	Firebase project with Auth, Firestore, Storage enabled
+•	Android/iOS SDKs configured for your device/emulator
+Setup steps
+1.	Clone the repository and open it in your IDE.
+2.	Add your Firebase config using the FlutterFire CLI or replace the generated DefaultFirebaseOptions entries with your project values (current project constants are present in the code but should be replaced with your own project credentials).
+3.	Run: 
+o	flutter pub get
+o	flutter run
+Important local configuration
+•	Ensure google-services.json (Android) and GoogleService-Info.plist (iOS) are placed in their respective platform folders if you reconfigure Firebase outside the generated options.
+•	Storage paths used in the code: profilePictures/<uid>/..., testfolder/ (spools), flagged/ (flagged spools).
+________________________________________
+## Project structure (key files)
+•	lib/ 
+o	auth.dart — AuthService for sign in/out and auth stream
+o	database.dart — DatabaseService for player profiles
+o	game_play_data.dart — GamePlayDataService (per-game document)
+o	screen2.dart — Rules screen
+o	screen3.dart — Registration pages (profile, picture, forfeits)
+o	screen4.dart — Login screen
+o	screen5.dart — Home / profile / start matchmaking
+o	screen6_start_countdown.dart, screen6.dart — Match countdown and gameplay
+o	screen6a.dart — Spool upload (loser upload)
+o	screen6winner.dart — Winner screen
+o	screen7.dart — Spools review, verify, flag, comment, share
+o	landscreen.dart, wrapper.dart, main.dart — App bootstrap & routing
+o	myuser.dart — Lightweight user model for Provider
+Notes on important collections/paths in Firestore
+•	player profiles (collection name: player profiles) — user profile documents
+•	matchingRoom — per-match documents with player1/player2 and response fields
+•	game play data (collection name: game play data) — per game state
+•	comments — public comment stream
+•	forfeit_reports — reports submitted by users about spools
+•	videos — (optional) metadata collection referenced by spool verification
+________________________________________
+## Development notes & gotchas
+•	Match confirmation safety: The app contains multiple checks to ensure both players explicitly accepted a match before navigating to gameplay. Do not bypass these checks when testing.
+•	Firestore queries: Some queries use compound where clauses (e.g., whereIn) — ensure your Firestore rules and index configuration allow these. You may need to add composite indexes in the Firebase console.
+•	Real time listeners: Many screens create Firestore listeners for match and player updates; remember to cancel subscriptions on dispose to avoid leaks.
+•	Storage rules & content moderation: Uploaded videos are public by default in this code. In production, lock down Storage rules and add server side moderation workflows for flagged content.
+•	Platform permissions: camera and storage permission flows are present. On iOS you must add the required keys to Info.plist; on Android update AndroidManifest.xml with camera/storage permissions.
+•	Firebase options: The repo includes a generated DefaultFirebaseOptions file; if you reconfigure Firebase use the FlutterFire CLI to generate correct values for your project.
+________________________________________
+## Testing
+•	Unit/widget tests: There are simple widget tests for registration components in the repo (see example test files in the uploaded code). Run tests with: 
+o	flutter test
+•	Manual testing: Recommended to test multi device flows on physical devices or multiple emulators (matchmaking, spool upload/verify, flagging).
+________________________________________
 ## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
+•	Open issues for bugs or feature requests
+•	For major changes: create a feature branch, open a merge request, and include a short description of the change and any required Firebase configuration or index updates
+•	Keep Firestore collection names and field names consistent; many parts of the app depend on specific field names (player1Response, isSearching, spoolsToVerify, etc.)
+________________________________________
 ## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
->>>>>>> origin/main
+Pick a license and add it to the repo (e.g., MIT). If you want, I can generate a suggested LICENSE file text for you.
