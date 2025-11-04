@@ -1,0 +1,20 @@
+# Force Dart detection
+*.dart linguist-language=Dart
+
+# Exclude platform-specific folders that may contain non-Dart code
+android/* linguist-vendored
+ios/* linguist-vendored
+linux/* linguist-vendored
+macos/* linguist-vendored
+windows/* linguist-vendored
+web/* linguist-vendored
+
+# Exclude build and tool folders
+build/* linguist-generated
+dart_tool/* linguist-generated
+.flutter-plugins/* linguist-generated
+.flutter-plugins-dependencies/* linguist-generated
+
+# Exclude IDE config folders
+.idea/* linguist-generated
+.vscode/* linguist-generated
